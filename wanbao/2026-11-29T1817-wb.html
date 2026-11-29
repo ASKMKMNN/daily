@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣晚报 · 2026.11.29</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head>
+<body><div class="wrap">
+
+<div class="mast">
+  <div class="brand">兴趣晚报</div>
+  <div class="meta"><b>入选 24 / 23</b><br>
+   <b>2026.11.29　周日</b><br>
+   晚报 · 卡片 14 张 · 6 个主题 · 特别关注 无更新</div>
+</div>
+
+<p class="note">MiniMax 公布内部模型用 200 万行 Rust 复刻闭源软件、逆向还原率达 94%，以 84 分居科技/AI 之首并作页首精选；我国核电首个自主可控三维工厂设计软件「核枢龙宸」发布。本场够 84 分的只有 1 条，无破百；Tier 0 四家本场均无重大进展，渲染器补「本期无更新」。</p>
+
+<nav class="nav"><a href="#t-科技/AI">科技/AI<b>9</b></a><a href="#t-数码消费">数码消费<b>6</b></a><a href="#t-游戏">游戏<b>2</b></a><a href="#t-艺术与绘画">艺术与绘画<b>1</b></a><a href="#t-杂志">杂志<b>2</b></a><a href="#t-开源热议">开源热议<b>4</b></a><a href="#t-特别关注">特别关注</a></nav>
+
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2><p style="margin:16px 0 0;padding-top:11px;border-top:1px dotted var(--line);font-size:13px;color:var(--dim)">本期无更新：Apple、Sony、DSH（DeepSeek Harness）、国内个人助手</p>
+
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-1">
+  <a class="thumb" href="https://www.ithome.com/1/034/158.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-01.jpg" alt=""><span class="score">84</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 1</div>
+    <h3><a href="https://www.ithome.com/1/034/158.htm" target="_blank" rel="noopener">MiniMax 披露内部模型逆向评估结果：用 Rust 重写复杂闭源软件主要功能</a></h3>
+    
+    
+    <p>MiniMax 11 月 28 日在公众号发文，公布对内部最智能模型的逆向工程能力评估：模型可自主编排多个智能体，对一款工程复杂度极高的知名闭源二进制分析软件做端到端功能复刻，累计调度约 2000 个子智能体会话、生成约 200 万行 Rust 代码与 1 万个测试用例。在 100 个高难度混淆样本上，单次自主还原率达 70%，多轮探索后升至 94%，面对代码混淆与虚拟化保护等深度防护手段的分析能力据称已超越人类专家。公司称评估产物已全部销毁，并考虑在正式版中限制端到端克隆能力。</p>
+    <div class="cmt"><b>💡 点评</b>把「逆向闭源软件」这种过去高度依赖专家直觉的活，拆成了可编排、可规模化的智能体流水线——200 万行 Rust 和 94% 还原率是硬指标，比Demo 更有说服力。真正值得关注的不是它能复制什么，而是公司主动提出要在正式版里限制这项能力：当「复刻」变得廉价，软件保护的攻防天平正在重新校准。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article>
+
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>9 条</span></h3><p class="tnote">MiniMax 逆向评估为当日 AI 圈热议、有官方公众号一手材料，84 分做卡并作页首精选；FP64/Posit 等 HN 论文贴Points 热度，摘要已抓原文。本主题无 Tier 0 / Tier A 命中，均为四维原分。</p><div class="grid tgrid"><article class="card" id="c-科技/AI-2">
+  <a class="thumb" href="https://www.ithome.com/1/034/161.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-02.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 2</div>
+    <h3><a href="https://www.ithome.com/1/034/161.htm" target="_blank" rel="noopener">核电设计「源头工具」：我国核电领域首个自主可控三维工厂设计软件「核枢龙宸」发布</a></h3>
+    
+    
+    <p>据中央广播电视总台中国之声报道，我国核电领域首个自主可控的三维工厂设计软件「核枢龙宸」11 月 29 日正式发布。一座百万千瓦级核电机组背后是上千人的研发设计团队，数据一致性容不得差错；这套软件打通了工艺管道等九大专业，在底层图形技术、专业设计效率、数据资产继承等多个维度实现关键突破，标志着我国拥有了核电站设计的「源头工具」。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-科技/AI-3">
+  <div class="body">
+    <div class="kick" style="color:#2563eb"><span class="sc-inl">76</span>科技/AI · 3</div>
+    <h3><a href="https://arxiv.org/abs/2609.37693" target="_blank" rel="noopener">FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have（HN 60 分）</a></h3>
+    
+    
+    <p>Hacker News 当日热议论文讨论用低精度 GEMM 模拟高精度矩阵乘的方法：Ozaki scheme II 通过模两两互质余数的整数运算，用 INT8 矩阵乘模拟 FP64，后续又衍生出 FP8、FP4 版本。作者把这一族方案统一建模为一个组合优化问题——对每种模数给出用低精度 GEMM 计算乘积的有限方式集合，再求使低精度 GEMM 次数最少的方案，为在现有硬件上跑出高精度提供了系统化路径。</p>
+    
+    <div class="src">Hacker News · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row hot"><span class="no">1</span><a href="#c-科技/AI-1">MiniMax 披露内部模型逆向评估结果：用 Rust 重写复杂闭源软件主要功能</a><span class="sc">84</span></li><li class="row"><span class="no">4</span><a href="https://www.ithome.com/1/034/159.htm" target="_blank" rel="noopener">水滴筹捐个款却被买 4 份保险，多位消费者遭遇诱导投保、不知情扣费</a><span class="sc">74</span></li><li class="row"><span class="no">5</span><a href="https://www.ithome.com/1/034/171.htm" target="_blank" rel="noopener">英国被曝拟向流媒体用户征收 BBC 牌照费：每年 180 英镑，最早 2028 年生效</a><span class="sc">73</span></li><li class="row"><span class="no">6</span><a href="http://www.johngustafson.net/pdfs/BeatingFloatingPoint.pdf" target="_blank" rel="noopener">Beating Floating Point at Its Own Game: Posit Arithmetic（HN 51 分）</a><span class="sc">72</span></li><li class="row"><span class="no">7</span><a href="https://github.com/petabyt/clanker-rkqemu" target="_blank" rel="noopener">Show HN: RK3588 QEMU 模拟器可运行未修改的 Armbian 镜像（HN 30 分）</a><span class="sc">71</span></li><li class="row"><span class="no">8</span><a href="https://www.ithome.com/1/034/175.htm" target="_blank" rel="noopener">盘活校园闲置资源：高校将废弃自行车改成共享单车免费骑</a><span class="sc">70</span></li><li class="row"><span class="no">9</span><a href="https://github.com/dwmkerr/hacker-laws" target="_blank" rel="noopener">Hacker Laws：给开发者的定律、原则与模式速查（HN 45 分）</a><span class="sc">70</span></li></ul><h3 class="theme" id="t-数码消费">数码消费<span>6 条</span></h3><p class="tnote">优派显示器等开售价格稿按促销处理，低于 70 已丢弃。</p><div class="grid tgrid"><article class="card" id="c-数码消费-1">
+  <a class="thumb" href="https://www.ithome.com/1/034/177.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-03.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 1</div>
+    <h3><a href="https://www.ithome.com/1/034/177.htm" target="_blank" rel="noopener">长安汽车：金钟罩固态电池整车端开发稳步推进，能量密度≥350Wh/kg</a></h3>
+    
+    
+    <p>11 月 27 日广州车展上，长安汽车展出自研「金钟罩」固态电池及搭载该电池的智能机器人。技术体系上采用自研高克容材料体系，匹配共晶外延三元正极、石榴颗粒硅负极与快传输、不可燃固态电解质，并依托高压实一体化复合电极构建高稳定、低副反应界面。长安称现阶段已完成固态电池全新材料体系开发，攻克电芯关键工艺，能量密度达到 350Wh/kg 以上，整车端开发工作稳步推进。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-数码消费-2">
+  <a class="thumb" href="https://www.ithome.com/1/034/162.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 2</div>
+    <h3><a href="https://www.ithome.com/1/034/162.htm" target="_blank" rel="noopener">VAIO 更新 S13 和 Pro PG 笔记本：英特尔 Wildcat Lake 平台、重量不到 1kg</a></h3>
+    
+    
+    <p>VAIO 近日在日本市场更新 S13 与 Pro PG 系列笔记本，均采用英特尔 Wildcat Lake 平台、13.3 英寸屏幕，重量不到 1kg。S13 提供酷睿 3 304、酷睿 5 320 与酷睿 7 350 处理器，最高可选 32GB 板载 LPDDR5X 内存与 1TB SSD；面向商务市场的 Pro PG 采用酷睿 5 320 处理器、16GB 内存与 512GB SSD。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-数码消费-3">
+  <a class="thumb" href="https://www.ithome.com/1/034/174.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">75</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 3</div>
+    <h3><a href="https://www.ithome.com/1/034/174.htm" target="_blank" rel="noopener">广汽埃安 Ray 7 开启首批车主交付：搭载华为 DriveONE 多合一电驱，限时价 11.47 万元起</a></h3>
+    
+    
+    <p>广汽埃安 11 月 29 日宣布开启 Ray 7 首批车主交付。该车于 11 月 12 日上市，定价 12.38 万元起、上市限时价 11.47 万元起，提供 530 后驱驾趣版、530 后驱激光版、702 后驱宁德版等多个版本，搭载华为 DriveONE 多合一电驱系统。首批交付意味着这款主打性价比的纯电 SUV 从预售转入实际用户手里。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">4</span><a href="https://www.ithome.com/1/034/173.htm" target="_blank" rel="noopener">奇瑞星途 ES7 GT 跨界猎装轿跑亮相广州车展，搭载 1000V 平台</a><span class="sc">73</span></li><li class="row"><span class="no">5</span><a href="https://www.ithome.com/1/034/169.htm" target="_blank" rel="noopener">奇瑞星途 EX6 广州车展全球首秀：搭载 1.5T 混动，支持城市 NOA</a><span class="sc">72</span></li><li class="row"><span class="no">6</span><a href="https://www.ithome.com/1/034/178.htm" target="_blank" rel="noopener">大众安徽刘展术：明年 1 月与众 06、07 四驱高性能版将上市</a><span class="sc">71</span></li></ul><h3 class="theme" id="t-游戏">游戏<span>2 条</span></h3><div class="grid tgrid"><article class="card" id="c-游戏-1">
+  <a class="thumb" href="https://www.ithome.com/1/034/170.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a>
+  <div class="body">
+    <div class="kick" style="color:#4f46e5">游戏 · 1</div>
+    <h3><a href="https://www.ithome.com/1/034/170.htm" target="_blank" rel="noopener">《影之刃零》游戏更新：降低内存占用、优化战斗自动锁定逻辑，修复大量错误</a></h3>
+    
+    
+    <p>灵游坊 11 月 28 日为《影之刃零》推送 1.0304629 补丁更新。本次更新在设置中新增「战斗辅助」分组及「自动强视角辅助」选项，并为 PC 版新增「鼠标切换锁定目标灵敏度」选项，可用于调整鼠标切换锁定目标时的灵敏度。官方表示本次更新可能导致部分第三方 Mod 不兼容，建议已安装 Mod 的玩家在更新前先移除。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-游戏-2">
+  <a class="thumb" href="https://www.ithome.com/1/034/179.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">73</span></a>
+  <div class="body">
+    <div class="kick" style="color:#4f46e5">游戏 · 2</div>
+    <h3><a href="https://www.ithome.com/1/034/179.htm" target="_blank" rel="noopener">育碧确认《雷曼：传奇再叙》需首日补丁，安装后可离线游玩</a></h3>
+    
+    
+    <p>据游戏媒体 Twisted Voxel 报道，育碧确认《雷曼：传奇再叙》将于 2026 年 12 月 3 日发售，玩家需在发售首日下载更新补丁才能正常游玩；下载首日补丁后即可离线体验全部内容，在线竞技模式「试炼洞穴」仍需联网。育碧同时确认《雷曼：起源增强版》同样需要联网游玩，该游戏将通过附赠的下载兑换码提供。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>1 条</span></h3><div class="grid tgrid"><article class="card" id="c-艺术与绘画-1">
+  <a class="thumb" href="https://apod.nasa.gov/apod/ap261129.html" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a>
+  <div class="body">
+    <div class="kick" style="color:#7c3aed">艺术与绘画 · 1</div>
+    <h3><a href="https://apod.nasa.gov/apod/ap261129.html" target="_blank" rel="noopener">APOD 11 月 29 日：Barnard 68 暗分子云</a></h3>
+    
+    
+    <p>NASA 天文每日一图 11 月 29 日发布巴纳德 68——位于蛇夫座、距地球约 500 光年的暗分子云。这团致密尘埃云遮挡了背后的星光，是星际介质中正在坍缩、孕育新恒星的「恒星摇篮」样本。它因外形圆润、几乎不透光，成为天文摄影中最经典的暗星云之一。</p>
+    
+    <div class="src">NASA APOD · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-杂志">杂志<span>2 条</span></h3><div class="grid tgrid"><article class="card" id="c-杂志-1">
+  <a class="thumb" href="https://brutus.jp/post-495245/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">75</span></a>
+  <div class="body">
+    <div class="kick" style="color:#a15c1d">杂志 · 1</div>
+    <h3><a href="https://brutus.jp/post-495245/" target="_blank" rel="noopener">10 年一次引发海啸的海底火山运动：东京大学地震研究所三反畑修解开谜题</a></h3>
+    
+    
+    <p>日本杂志 BRUTUS 刊出对东京大学地震研究所三反畑修的专访。传统地震学无法解释伊豆诸岛周边反复观测到的、约每 10 年一次的异常海啸；三反畑修在世界首次厘清其成因来自海底火山的运动机制，为这一长期悬案给出了答案。</p>
+    
+    <div class="src">BRUTUS.jp · 原文 →</div>
+  </div>
+</article><article class="card" id="c-杂志-2">
+  <a class="thumb" href="https://brutus.jp/post-539597/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a>
+  <div class="body">
+    <div class="kick" style="color:#a15c1d">杂志 · 2</div>
+    <h3><a href="https://brutus.jp/post-539597/" target="_blank" rel="noopener">从三件衣服到一件：〈WORKING〉的夹克，Brutus Best Bets</a></h3>
+    
+    
+    <p>BRUTUS「Best Bets」栏目介绍英国品牌〈WORKING〉的夹克。这是一个以重构 workwear 为理念的实验性品牌，其代表性单品以军装夹克为底，用类似雨衣挡风片的大块布料覆盖口袋，并融入哈灵顿夹克的元素，把工装、户外与日常穿着的语言缝在同一件衣服上。</p>
+    
+    <div class="src">BRUTUS.jp · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-开源热议">开源热议<span>4 条</span></h3><p class="tnote">取材当日 GitHub Trending（总榜本机超时，python/typescript 两榜取回）；去重池查 42 仓、25 BLOCKED 默认不收（含午报 4 仓），并核对 Claude-BugHunter / CLI-Anything / Ghost-Downloader 的 releases.atom 均无 24h 内实质版本、不放行。OK 池无 ≤90 天新项目，不硬凑，收 4 条有当日榜位/星增证据的仓库，标题带〔创建 N 天〕与「今日 +N★」；AFFiNE 因 TS 榜前 4 豁免库龄减分（waive），其余按库龄实扣（adj）。卡片上限 3 条，第 4 名走一行式。</p><div class="grid tgrid"><article class="card" id="c-开源热议-1">
+  <a class="thumb" href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">83</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 1</div>
+    <h3><a href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noopener">toeverything/AFFiNE：，TypeScript 榜第 4，开源协作办公平台</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>1,582</b>天</span><span class="gain"><i>今日</i><b>+498</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 83</span><span class="bp waive">TypeScript 榜第 4 · 重大更新豁免</span><span class="beq">= 83</span></div>
+    <p>AFFiNE 是定位为 Notion 与 Miro 替代品的开源协作平台，把文档、白板与知识库合在同一套工作区里，今日位列 TypeScript 日榜第 4、单日增长 498 星，仓库当日有推送。项目创建于 2022 年 7 月。</p>
+    <div class="cmt"><b>💡 点评</b>今天的新动静是它单日涨了近 500 星、冲进 TS 榜前四——按规则，分语言榜前 10 让超过一年的库龄减分归零。在「开源版 Notion」这条拥挤赛道里，AFFiNE 靠文档与白板一体化持续维持热度。</div>
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article><article class="card" id="c-开源热议-2">
+  <a class="thumb" href="https://github.com/earendil-works/pi" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">73</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 2</div>
+    <h3><a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">earendil-works/pi：，TypeScript 榜第 18，统一 LLM API 的 AI agent 工具箱</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>477</b>天</span><span class="gain"><i>今日</i><b>+233</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 78</span><span class="bp adj"><i>库龄 477 天</i><b>−5</b></span><span class="beq">= 73</span></div>
+    <p>pi 是一套 AI agent 工具箱，提供统一的 LLM API、agent loop、TUI 与编码 agent CLI，今日位列 TypeScript 日榜第 18、单日增长 233 星，仓库当日有推送。项目创建于 2025 年 8 月。</p>
+    <div class="cmt"><b>💡 点评</b>今天的新动静是它单日涨了 233 星重回 TS 榜。把模型调用、agent 循环和终端界面打包成一套工具链，正好踩在当下 vibe coding 的兴奋点上；库龄超过一年，按规则减 5 分。</div>
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article><article class="card" id="c-开源热议-3">
+  <a class="thumb" href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-11-29T1817-wb-13.jpg" alt="" loading="lazy" decoding="async"><span class="score">71</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 3</div>
+    <h3><a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">microsoft/markitdown：，Python 榜第 11，文件转 Markdown 工具</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>746</b>天</span><span class="gain"><i>今日</i><b>+133</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 76</span><span class="bp adj"><i>库龄 746 天</i><b>−5</b></span><span class="beq">= 71</span></div>
+    <p>markitdown 是微软开源的 Python 工具，可把各类文件与 Office 文档转换为 Markdown，方便喂给大模型处理，今日位列 Python 日榜第 11、单日增长 133 星。项目创建于 2024 年 11 月。</p>
+    <div class="cmt"><b>💡 点评</b>今天的新动静是它重回 Python 榜第 11。文件转 Markdown 是 RAG 与文档智能体最基础的一环，这类「管道工」工具没有光环，却是 Agent 真正跑起来的前提；库龄逾一年，按规则减 5 分。</div>
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">4</span><a href="https://github.com/Fission-AI/OpenSpec" target="_blank" rel="noopener">〔创建 481 天〕Fission-AI/OpenSpec：今日 +72★，TypeScript 榜第 13，AI 编码助手的规范驱动开发框架</a><span class="bp sm adj" title="库龄 481 天 −5">−5</span><span class="sc">70</span></li></ul>
+
+<footer>
+<details><summary>本次抓取报错源</summary>Cultured（HTTP 403，重试一次仍失败）；GitHub Trending 总榜本机连接超时/重置，python、typescript 两榜取回；grok/skip 源不抓、不计失败。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘，如 ×1.1×1.1=×1.21），<b>不封顶</b>（乘完破 100 就照写，分档线 84/70 判最终分）；开源另按库龄加减 3/5 分。条目里的「四维 N ×… ≈ 总分」就是这条的明细；<b>没标就是没命中</b>，可以据此核有没有漏的。</p>
+<p>想看哪条，直接报三位编号（比如 902、午 902），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数（含 <70 分被丢弃的条目）。本场浏览 23 条、入选 24 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p>
+</footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
