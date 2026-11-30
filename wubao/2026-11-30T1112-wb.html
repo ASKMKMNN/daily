@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣午报 · 2026.11.30</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head>
+<body><div class="wrap">
+
+<div class="mast">
+  <div class="brand">兴趣午报</div>
+  <div class="meta"><b>入选 38 / 92</b><br>
+   <b>2026.11.30　周一</b><br>
+   午报 · 卡片 22 张 · 9 个主题 · 特别关注 无更新</div>
+</div>
+
+<p class="note">开源项目 Claude-BugHunter 当日 +1221★ 登顶 GitHub 总榜、双条件豁免库龄并 +3，以 85 分居全场之首并作页首精选；《GTA 6》原声成为史上首张登顶 Billboard 200 的游戏原声，以 84 分紧随。Claude 帮业余天文学家从 12 年旧档案里找回一颗矮行星候选、NHK 文化中心 121 万学员信息泄露分别以 82、81 分列科技/AI 前三。国内个人助手方向今日检索到的腾讯 Chatterfly 属办公语音输入新品、非完整个人 Agent，四家基准线均为已报进展或分析稿，Tier 0 本场无重大进展。本场够 84 分的只有 2 条（Claude-BugHunter、GTA 6 原声）。</p>
+
+<nav class="nav"><a href="#t-科技/AI">科技/AI<b>12</b></a><a href="#t-数码消费">数码消费<b>3</b></a><a href="#t-国际时尚">国际时尚<b>8</b></a><a href="#t-建筑与设计">建筑与设计<b>4</b></a><a href="#t-艺术与绘画">艺术与绘画<b>0</b></a><a href="#t-游戏">游戏<b>3</b></a><a href="#t-旅行">旅行<b>2</b></a><a href="#t-杂志">杂志<b>2</b></a><a href="#t-开源热议">开源热议<b>4</b></a><a href="#t-特别关注">特别关注</a></nav>
+
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2><p style="margin:16px 0 0;padding-top:11px;border-top:1px dotted var(--line);font-size:13px;color:var(--dim)">本期无更新：Apple、Sony、DSH（DeepSeek Harness）、国内个人助手</p>
+
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-开源热议-1">
+  <a class="thumb" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-01.jpg" alt=""><span class="score">85</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 35</div>
+    <h3><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter： 登顶总榜，给 Claude Code 的找 bug 技能包</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>209</b>天</span><span class="gain"><i>今日</i><b>+1,221</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 82</span><span class="bp waive">库龄 209 天（已豁免：总榜第 1 + 单日 ≥1000★，双条件豁免）</span><span class="bp adj"><i>重大更新双条件满足（+3）</i><b>+3</b></span><span class="beq">= 85</span></div>
+    <p>今天的新动静是单日涨约 1,221 颗星、登顶 GitHub 总榜第 1，是当天涨幅最大的仓库。Claude-BugHunter 是一套给 Claude Code 使用的技能包，主打找 bug 与外部红队作业（描述称含 85 个技能），把漏洞挖掘流程打包成智能体可直接调用的技能。创建于今年 5 月、库龄约 209 天，本应按 91 天–1 年减 3 分；因同时满足当日总榜前 10 与单日新增 ≥1000★ 两条重大更新条件，库龄减分豁免并按规则 +3。</p>
+    
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article>
+
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>12 条</span></h3><div class="grid tgrid"><article class="card" id="c-科技/AI-1">
+  <a class="thumb" href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-02.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 1</div>
+    <h3><a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" target="_blank" rel="noopener">Claude 与业余天文学家从 12 年公共档案里找回一颗矮行星候选（HN 167 分）</a></h3>
+    
+    
+    <p>业余天文学家 Joshua Wolk 借助 Claude 在智利的鲁宾天文台 2025 年数据中，发现一个银河系拥挤带的天体轨迹；分析期间发布的 Fable 5.2 帮他找出轨道代码里的一个 bug。修正后，他用 495 亿条轨道去比对旧望远镜图像，在 2013 至 2019 年的 13 张档案照片里都找到了这个天体，形成 12 年观测链，所有位置拟合误差小于 0.08 角秒。该天体估计宽约 590 公里，是太阳系已知约第 50 大天体，成为矮行星的边缘候选。</p>
+    
+    <div class="src">Hacker News · 原文 →</div>
+  </div>
+</article><article class="card" id="c-科技/AI-2">
+  <a class="thumb" href="https://www.ithome.com/1/034/323.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-03.jpg" alt="" loading="lazy" decoding="async"><span class="score">81</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 2</div>
+    <h3><a href="https://www.ithome.com/1/034/323.htm" target="_blank" rel="noopener">NHK 文化中心遭黑客攻击，约 121 万学员个人信息泄露</a></h3>
+    
+    
+    <p>日本放送协会（NHK）旗下 NHK 文化中心 11 月 29 日通报，公司网站遭网络攻击，约 121 万名学员的个人信息被外部人员下载。泄露信息涉及过去 5 年内申请课程者及网站注册用户，包括姓名（汉字及片假名）、住址、电话、出生日期、性别、邮箱与会员编号，但不涉及银行账户和信用卡信息。11 月 28 日 20 时 30 分服务商发现攻击，当晚 21 时前关站；29 日确认网站存储的全部相关用户信息已被下载。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-科技/AI-3">
+  <a class="thumb" href="https://www.ithome.com/1/034/308.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 3</div>
+    <h3><a href="https://www.ithome.com/1/034/308.htm" target="_blank" rel="noopener">神舟二十三号载人飞行任务圆满成功，首次中外航天员联合飞行完成</a></h3>
+    
+    
+    <p>北京时间 11 月 30 日 5 时 21 分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，3 名航天员健康状态良好，首次中外航天员联合飞行顺利完成，央视财经公开了返回全记录视频。飞船 5 月 24 日从酒泉发射入轨，航天员张志远、黎家盈在轨驻留 189 天，完成 1 次出舱活动和大量空间科学实验。首名外籍航天员穆罕默德·齐尚·阿里以载荷专家身份参加飞行。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">4</span><a href="https://ailately.com/articles/chip-smuggling-route-to-china" target="_blank" rel="noopener">四起联邦案件追溯 9.74 亿美元英伟达芯片与服务器走私至中国（HN 240 分）</a><span class="sc">80</span></li><li class="row"><span class="no">5</span><a href="https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/" target="_blank" rel="noopener">「我没法卖给你 1 欧元邮箱」：欧洲隐私法卡住了小出版商的邮箱生意（HN 694 分）</a><span class="sc">78</span></li><li class="row"><span class="no">6</span><a href="https://www.ithome.com/1/034/318.htm" target="_blank" rel="noopener">日本经济新闻：第三方服务 KARTE 遭未授权访问，540 万条用户记录泄露</a><span class="sc">76</span></li><li class="row"><span class="no">7</span><a href="https://www.ithome.com/1/034/309.htm" target="_blank" rel="noopener">教育部印发中小学人工智能素养框架，AI 素养纳入质量评估体系</a><span class="sc">76</span></li><li class="row"><span class="no">8</span><a href="https://bannedfromgoogle.com/" target="_blank" rel="noopener">bannedfromgoogle：一份被封号后如何替换谷歌各项服务的迁移指南（HN 303 分）</a><span class="sc">76</span></li><li class="row"><span class="no">9</span><a href="https://arxiv.org/abs/2611.33896" target="_blank" rel="noopener">循环模型「Floodgates」：无损解码最高提速 7.5 倍</a><span class="sc">76</span></li><li class="row"><span class="no">10</span><a href="https://vedder.io/misc/end_of_robot_learning.html" target="_blank" rel="noopener">「机器人学习的终结」与最后一份研究议程（HN 47 分）</a><span class="sc">74</span></li><li class="row"><span class="no">11</span><a href="https://twitter.com/AndrewCurran_/status/2127127873802911864" target="_blank" rel="noopener">Anthropic 据称在理论密码分析取得重大突破（HN 259 分）</a><span class="sc">72</span></li><li class="row"><span class="no">12</span><a href="https://www.ithome.com/1/034/310.htm" target="_blank" rel="noopener">传联发科天玑 9700 将复用 9600 Pro 的 SoC Die</a><span class="sc">72</span></li></ul><h3 class="theme" id="t-数码消费">数码消费<span>3 条</span></h3><div class="grid tgrid"><article class="card" id="c-数码消费-1">
+  <a class="thumb" href="https://www.ithome.com/1/034/319.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 13</div>
+    <h3><a href="https://www.ithome.com/1/034/319.htm" target="_blank" rel="noopener">联想推出 Watch Sport 2 智能手表：eSIM、双频五星定位，1199 元</a></h3>
+    
+    
+    <p>联想在京东上架 Lenovo Watch Sport 2 智能手表，定价 1199 元。产品为 47.8mm、重 40g，配 1.43 英寸 466×466 AMOLED 屏与康宁大猩猩 3 代玻璃、9H 纳米陶瓷表圈，具 IP68 认证。采用 MCU+4G 双芯片架构，支持 eSIM 一号双终端独立通话短信、L1+L5 双频五星定位与 7 天离线星历；内置 8 项 GPS 专业模式、支持 100 余种训练，含 VO2max、训练负荷、心率五区与 24 小时心率血氧睡眠监测。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-数码消费-2">
+  <a class="thumb" href="https://www.ithome.com/1/034/314.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 14</div>
+    <h3><a href="https://www.ithome.com/1/034/314.htm" target="_blank" rel="noopener">Omdia：支持主动隐私视图的 OLED 出货量 2033 年将破 9000 万块</a></h3>
+    
+    
+    <p>Omdia 预测，支持主动隐私视图（APV）功能的 OLED 屏出货量将从今年的 1,650 万块增长到 2033 年的 9,170 万块，期末占整体 OLED 出货量 6.6%。APV 目前仍属小众，仅见于个别高端产品：三星 Galaxy S26 Ultra 用三星显示 APV 面板、华为 Mate XT2 与 Matebook Pro S 基于京东方方案、小米 18 Pro/Pro Max 的供应商是 TCL 华星。技术核心是两种黑矩阵的高度差异，分有偏光片 CPL 与无偏光片 COE 两条路线。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-数码消费-3">
+  <a class="thumb" href="https://www.ithome.com/1/034/317.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 15</div>
+    <h3><a href="https://www.ithome.com/1/034/317.htm" target="_blank" rel="noopener">鸿蒙智行问界新 M7 旗舰 SUV 设计细节公布</a></h3>
+    
+    
+    <p>鸿蒙智行问界汽车 11 月 30 日公开新 M7 旗舰 SUV 设计细节，预热图显示新车有全新迎宾电动踏板、HUAWEI Sound 音响系统，延续家族鲲鹏展翼设计。该车 11 月 23 日官宣登场，带来「翡冷翠」「暖阳金」两款配色，并升级面向 L3 的全域冗余架构与华为乾崑智驾 ADS 5；内饰采用环抱式对称座舱、更大副驾屏，提供纯电与增程、五/六座布局。</p>
+    
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-国际时尚">国际时尚<span>8 条</span></h3><p class="tnote">肯豆同款包黑五促销一条命中 Tier A 人物但属促销、不吃正系数，−5 后低于 70 丢弃；多条黑五/网络星期一美妆促销稿同样 −5 后不达 70 丢弃。</p><div class="grid tgrid"><article class="card" id="c-国际时尚-1">
+  <a class="thumb" href="https://www.vogue.com/article/keira-knightley-emerald-green-slip-dress-atonement" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a>
+  <div class="body">
+    <div class="kick" style="color:#b1456b">国际时尚 · 16</div>
+    <h3><a href="https://www.vogue.com/article/keira-knightley-emerald-green-slip-dress-atonement" target="_blank" rel="noopener">Keira Knightley《赎罪》翡翠绿吊带裙将上拍苏富比对手佳士得，估价六位数</a></h3>
+    
+    
+    <p>距离大银幕首映近二十年，Jacqueline Durran 为 Keira Knightley 在《赎罪》中设计的翡翠绿吊带裙将送往佳士得拍卖，估价达六位数。这条裙是电影史上最具辨识度的造型之一，此次上拍把戏服重新带回时尚与收藏市场的讨论中心。</p>
+    
+    <div class="src">Vogue · 原文 →</div>
+  </div>
+</article><article class="card" id="c-国际时尚-2">
+  <a class="thumb" href="https://www.vogue.com/article/rihanna-barbados-power-dressing-outfit-2026-11-29" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a>
+  <div class="body">
+    <div class="kick" style="color:#b1456b">国际时尚 · 17</div>
+    <h3><a href="https://www.vogue.com/article/rihanna-barbados-power-dressing-outfit-2026-11-29" target="_blank" rel="noopener">Rihanna 回巴巴多斯以定制 Ferragamo 演绎权力着装</a></h3>
+    
+    
+    <p>回到故乡巴巴多斯出席一场历史性活动时，被封为国家英雄的 Rihanna 身穿定制 Ferragamo，用一个出人意料的造型技巧重新演绎了权力着装。Harper's BAZAAR 也报道了她出席「被奴役者纪念碑」开幕的另一个造型——一条双腰带 Ferragamo 礼服。</p>
+    
+    <div class="src">Vogue · 原文 →</div>
+  </div>
+</article><article class="card" id="c-国际时尚-3">
+  <a class="thumb" href="https://www.vogue.com/article/oscar-ouyang-is-dressing-himself-and-a-new-generation-of-dandies" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a>
+  <div class="body">
+    <div class="kick" style="color:#b1456b">国际时尚 · 18</div>
+    <h3><a href="https://www.vogue.com/article/oscar-ouyang-is-dressing-himself-and-a-new-generation-of-dandies" target="_blank" rel="noopener">Oscar Ouyang 用线上商店重塑英伦纨绔风，带出新一代 dandy</a></h3>
+    
+    
+    <p>常驻伦敦的设计师 Oscar Ouyang 推出线上商店，邀请越来越多的「Oscar boys and girls」加入他对英伦传统着装顽皮式的颠覆。Vogue 借此观察新一代 dandy 如何在经典男装语汇里加入自己的玩心。</p>
+    
+    <div class="src">Vogue · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">19</span><a href="https://www.vogue.com.tw/galerie/studio-54-legendary-photos" target="_blank" rel="noopener">用 31 张旧照片重返 Studio 54：纽约最纸醉金迷的传奇夜店</a><span class="sc">74</span></li><li class="row"><span class="no">20</span><a href="https://www.vogue.com/slideshow/le-bal-des-debutantes-paris-2026" target="_blank" rel="noopener">巴黎名流舞会 Le Bal des Débutantes：19 位名门之后登场</a><span class="sc">72</span></li><li class="row"><span class="no">21</span><a href="https://www.vogue.com/slideshow/10-best-dressed-stars-hoyeon-rihanna-keke-palmer" target="_blank" rel="noopener">本周最佳着装明星：西装、礼服与钻石齐上阵</a><span class="sc">72</span></li><li class="row"><span class="no">22</span><a href="https://www.harpersbazaar.com/celebrity/red-carpet-dresses/a74556714/all-the-red-carpet-looks-2026-fashion-trust-arabia-awards-photos/" target="_blank" rel="noopener">2026 时装信托阿拉伯大奖全部红毯造型</a><span class="sc">72</span></li><li class="row"><span class="no">23</span><a href="https://www.vogue.com/article/eagle-eye-opulence" target="_blank" rel="noopener">Alex Eagle 谈本季为何「奢华感」又回来了</a><span class="sc">72</span></li></ul><h3 class="theme" id="t-建筑与设计">建筑与设计<span>4 条</span></h3><p class="tnote">建筑与设计主题 ×1.1 系数已在该主题条目上标注。</p><div class="grid tgrid"><article class="card" id="c-建筑与设计-1">
+  <a class="thumb" href="https://www.archdaily.cn/zh/1189369/ha-la-bu-jia-shang-ye-lou-zed-architects-zed-architects" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0f766e">建筑与设计 · 24</div>
+    <h3><a href="https://www.archdaily.cn/zh/1189369/ha-la-bu-jia-shang-ye-lou-zed-architects-zed-architects" target="_blank" rel="noopener">哈拉卜贾商业楼 / Zêd Architects：在化学武器袭击后的城市补上公共商业肌理</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>建筑与设计 ×1.1</i><b>×1.1</b></span><span class="beq">≈ 79</span></div>
+    <p>哈拉卜贾位于伊拉克与伊朗之间的动荡边境，经历数十年地缘冲突并于 1988 年遭化学武器袭击。灾后以应急为导向的快速重建在缺乏建筑导则与总体规划的情况下重塑了城市，几代人以来「物理庇护」替代了长期结构品质与城市美学，导致城市肌理支离破碎、缺少有设计感的商业街区。Zêd Architects 的商业楼试图在这块空白上补回公共商业空间。</p>
+    
+    <div class="src">ArchDaily 中文 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-建筑与设计-2">
+  <a class="thumb" href="https://www.archdaily.cn/zh/1189359/zong-zhuan-zhu-zhai" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">77</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0f766e">建筑与设计 · 25</div>
+    <h3><a href="https://www.archdaily.cn/zh/1189359/zong-zhuan-zhu-zhai" target="_blank" rel="noopener">棕砖住宅：轻盈悬浮于山坡、顺应等高线的线性住宅</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 70</span><span class="bp mul"><i>建筑与设计 ×1.1</i><b>×1.1</b></span><span class="beq">≈ 77</span></div>
+    <p>「棕砖住宅」轻盈地悬浮于山坡之上，修长线性的平面轮廓顺应山体等高线延伸，纤细支柱把基座缓缓抬高。这种选址与抬升既完整保留原有地形，也保护了既有雨水径流路径；住宅三面朝向深邃带遮蔽的廊道，与周围景观构筑起宽敞的过渡边界。</p>
+    
+    <div class="src">ArchDaily 中文 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-建筑与设计-3">
+  <a class="thumb" href="https://www.archdaily.cn/zh/1174749/be-advisor-zong-bu-depaolidefranceschibaldan-architetti" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-13.jpg" alt="" loading="lazy" decoding="async"><span class="score">77</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0f766e">建筑与设计 · 26</div>
+    <h3><a href="https://www.archdaily.cn/zh/1174749/be-advisor-zong-bu-depaolidefranceschibaldan-architetti" target="_blank" rel="noopener">Be Advisor 总部 / depaolidefranceschibaldan：威尼托乡野中的财务咨询办公室</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 70</span><span class="bp mul"><i>建筑与设计 ×1.1</i><b>×1.1</b></span><span class="beq">≈ 77</span></div>
+    <p>BeAdvisor 总部源于一位企业家与威尼托乡村景观的相遇：那里由整齐耕地、笔直林荫道、绿篱、葡萄藤以及堤坝运河构成。项目占地约 10,000 平方米，位于住宅区与开阔田野交界处；这家财务咨询公司的创始人决定把原先位于历史城中心的办公室迁至此地。</p>
+    
+    <div class="src">ArchDaily 中文 · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">27</span><a href="https://www.archdaily.cn/zh/1189336/muhle-qi-jian-dian-atelier-st-atelier-st" target="_blank" rel="noopener">Mühle 旗舰店 / Atelier ST：柏林选帝侯大街的雕塑感剃须空间</a><span class="bp sm mul" title="建筑与设计 ×1.1 ×1.1">×1.1</span><span class="sc">77</span></li></ul><h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>0 条</span></h3><h3 class="theme" id="t-游戏">游戏<span>3 条</span></h3><div class="grid tgrid"><article class="card" id="c-游戏-1">
+  <a class="thumb" href="https://www.ithome.com/1/034/312.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a>
+  <div class="body">
+    <div class="kick" style="color:#4f46e5">游戏 · 28</div>
+    <h3><a href="https://www.ithome.com/1/034/312.htm" target="_blank" rel="noopener">《GTA 6》原声专辑登顶 Billboard 200，成史上首张夺冠游戏原声</a></h3>
+    
+    
+    <p>Billboard 宣布《Grand Theft Auto VI: The Album》登上 12 月 5 日刊 Billboard 200 专辑榜榜首，这是史上第一张拿下该榜冠军的游戏原声专辑，也是首张闯入前二十的游戏原声。据 Luminate 统计，截至 11 月 26 日的一周内它在美国收获 16.5 万张专辑等效销量。专辑全部曲目均为首次发行、也是游戏内收录歌曲，合作艺人包括 Lana Del Rey、Dua Lipa、Future、Travis Scott、SZA 与 Morgan Wallen 等，标准版共 34 首。</p>
+    <div class="cmt"><b>💡 点评</b>游戏音乐终于越过「附属品」的天花板：一张游戏原声把流行天后与说唱顶流聚在一起，还能在实体与流媒体时代空降 Billboard 冠军，说明《GTA 6》本身已是一个能独立运作的流行文化 IP。其余游戏厂商接下来大概都会认真做原声了。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-游戏-2">
+  <div class="body">
+    <div class="kick" style="color:#4f46e5"><span class="sc-inl">72</span>游戏 · 29</div>
+    <h3><a href="https://9to5google.com/2026/11/29/star-wars-galactic-racer-free-amazon-black-friday/" target="_blank" rel="noopener">《Star Wars: Galactic Racer》：作者称 2026 年最停不下来的游戏，还能免费玩</a></h3>
+    
+    
+    
+    
+    <div class="src">9to5Google · 原文 →</div>
+  </div>
+</article><article class="card" id="c-游戏-3">
+  <a class="thumb" href="https://blog.gingerbeardman.com/2026/11/29/porting-old-llamasoft-games-to-ios/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">70</span></a>
+  <div class="body">
+    <div class="kick" style="color:#4f46e5">游戏 · 30</div>
+    <h3><a href="https://blog.gingerbeardman.com/2026/11/29/porting-old-llamasoft-games-to-ios/" target="_blank" rel="noopener">把 Llamasoft 老游戏移植到 iOS（HN 18 分）</a></h3>
+    
+    
+    
+    
+    <div class="src">Hacker News · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-旅行">旅行<span>2 条</span></h3><p class="tnote">旅行主题 ×1.1 系数已在该主题条目上标注。</p><div class="grid tgrid"><article class="card" id="c-旅行-1">
+  <a class="thumb" href="https://www.vogue.com/article/public-west-hollywood-hotel-ian-schrager-interview" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-16.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0d9488">旅行 · 31</div>
+    <h3><a href="https://www.vogue.com/article/public-west-hollywood-hotel-ian-schrager-interview" target="_blank" rel="noopener">Ian Schrager 的洛杉矶新酒店 Public West Hollywood：把「人人可享的奢华」带来日落大道</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>旅行 ×1.1</i><b>×1.1</b></span><span class="beq">≈ 79</span></div>
+    <p>Studio 54 创始人、精品酒店之王 Ian Schrager 在新开的 Public West Hollywood 把他「luxury for all」的理念带到日落大道一处中世纪地标。这家酒店延续了他把夜生活、设计与大众可负担价格结合的路子，是洛杉矶本季最受关注的新开业酒店之一。</p>
+    
+    <div class="src">Vogue · 原文 →</div>
+  </div>
+</article><article class="card" id="c-旅行-2">
+  <div class="body">
+    <div class="kick" style="color:#0d9488"><span class="sc-inl">77</span>旅行 · 32</div>
+    <h3><a href="https://www.vogue.com.tw/article/sōzai-by-laylow-2026" target="_blank" rel="noopener">台中 sōzai by LayLow 两周年新菜单：把百年铁道化作当代餐酒艺术</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 70</span><span class="bp mul"><i>旅行 ×1.1</i><b>×1.1</b></span><span class="beq">≈ 77</span></div>
+    <p>在 Threads 上洗版的 Teapsy「福、禄、寿」茶酒现在走进台中勤美商圈就能喝到。擅长把台湾风土转译为当代美学的餐酒馆 sōzai by LayLow 迎来开幕两周年，引进这款话题茶酒，并由台南出身的新任执行主厨 Rain 推出以「轨迹」为题的全新 FUN Dining 季节菜单。</p>
+    
+    <div class="src">Vogue Taiwan · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-杂志">杂志<span>2 条</span></h3><div class="grid tgrid"><article class="card" id="c-杂志-1">
+  <a class="thumb" href="https://brutus.jp/post-542886/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a>
+  <div class="body">
+    <div class="kick" style="color:#a15c1d">杂志 · 33</div>
+    <h3><a href="https://brutus.jp/post-542886/" target="_blank" rel="noopener">森山大道摄影作品印上卫生纸：THE TOKYO TOILET 推出艺术周边</a></h3>
+    
+    
+    <p>BRUTUS 今日礼物推荐〈THE TOKYO TOILET〉卫生纸，每卷 2,090 日元，印有摄影师森山大道的纪实摄影。东京涩谷区 17 座公共厕所的更新项目 THE TOKYO TOILET 始于 2018 年，也是维姆·文德斯电影《完美的日子》（2023）的舞台；森山大道自 2022 年起为项目拍摄作品并在米兰家具展发表，2025 年更以厕所本身为场域做装置。</p>
+    
+    <div class="src">BRUTUS.jp · 原文 →</div>
+  </div>
+</article><article class="card" id="c-杂志-2">
+  <a class="thumb" href="https://brutus.jp/post-521579/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">70</span></a>
+  <div class="body">
+    <div class="kick" style="color:#a15c1d">杂志 · 34</div>
+    <h3><a href="https://brutus.jp/post-521579/" target="_blank" rel="noopener">BRUTUS CITY JOURNAL：你所在的国家最近流行什么激辣美食</a></h3>
+    
+    
+    
+    
+    <div class="src">BRUTUS.jp · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-开源热议">开源热议<span>4 条</span></h3><p class="tnote">取材当日 GitHub Trending 三榜（all/python/typescript，本机代理直连取回）；去重池近 3 天已报的 24 仓全部 BLOCKED 不收。收录 4 库：Claude-BugHunter（总榜第 1、单日 +1221★，双条件首次上榜豁免库龄并 +3）、superpowers（总榜第 2，前 10 豁免）、last30days-skill（总榜第 10，前 10 豁免）为前三卡，openvino（总榜第 8，前 10 豁免）第 4 名一行式。OK 池里无 ≤90 天新项目，不硬凑老项目填卡；标题「今日 +N★」为当日星增证据，〔创建 N 天〕由 createdAt 实算。开源卡片上限 3 条。</p><div class="grid tgrid"><article class="card" id="c-开源热议-2">
+  <a class="thumb" href="https://github.com/obra/superpowers" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 36</div>
+    <h3><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers： 总榜第 2，智能体技能框架与开发方法论</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>417</b>天</span><span class="gain"><i>今日</i><b>+826</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 78</span><span class="bp waive">库龄 417 天（已豁免：总榜前 10）</span><span class="beq">= 78</span></div>
+    <p>今天的新动静是单日涨约 826 颗星、位列 GitHub 总榜第 2。superpowers 是一套智能体技能框架与软件开发方法论，把「技能」组织成可复用的开发流程供编码智能体遵循。创建于去年 10 月、库龄约 417 天，本应按 &gt;1 年减 5 分；因进入当日总榜前 10，减分按规则豁免。</p>
+    
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article><article class="card" id="c-开源热议-3">
+  <a class="thumb" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-11-30T1112-wb-20.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 37</div>
+    <h3><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill： 总榜第 10，跨 Reddit/X/YouTube/HN 调研技能</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>311</b>天</span><span class="gain"><i>今日</i><b>+552</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 76</span><span class="bp waive">库龄 311 天（已豁免：总榜前 10）</span><span class="beq">= 76</span></div>
+    <p>今天的新动静是单日涨约 552 颗星、位列 GitHub 总榜第 10。last30days-skill 是一个 AI 智能体技能，能对任意话题跨 Reddit、X、YouTube、Hacker News、Polymarket 等平台做近 30 天调研并汇总。创建于今年 1 月、库龄约 311 天，本应按 91 天–1 年减 3 分；因进入当日总榜前 10，减分豁免。</p>
+    
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row hot"><span class="no">35</span><a href="#c-开源热议-1">〔创建 209 天〕elementalsouls/Claude-BugHunter：今日 +1221★ 登顶总榜，给 Claude Code 的找 bug 技能包</a><span class="bp sm waive" title="库龄 209 天（已豁免：总榜第 1 + 单日 ≥1000★，双条件豁免）；重大更新双条件满足（+3） +3">豁免+3</span><span class="sc">85</span></li><li class="row"><span class="no">38</span><a href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener">〔创建 2968 天〕openvinotoolkit/openvino：今日 +101★ 总榜第 8，AI 推理优化部署工具包</a><span class="bp sm waive" title="库龄 2968 天（已豁免：总榜前 10）">豁免</span><span class="sc">72</span></li></ul>
+
+<footer>
+<details><summary>本次抓取报错源</summary>Cultured（HTTP 403，重试一次仍失败）；grok/skip 源不抓、不计失败。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘，如 ×1.1×1.1=×1.21），<b>不封顶</b>（乘完破 100 就照写，分档线 84/70 判最终分）；开源另按库龄加减 3/5 分。条目里的「四维 N ×… ≈ 总分」就是这条的明细；<b>没标就是没命中</b>，可以据此核有没有漏的。</p>
+<p>想看哪条，直接报三位编号（比如 902、午 902），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数（含 <70 分被丢弃的条目）。本场浏览 92 条、入选 38 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p>
+</footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
