@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣晚报 · 2026.12.07</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head>
+<body><div class="wrap">
+
+<div class="mast">
+  <div class="brand">兴趣晚报</div>
+  <div class="meta"><b>入选 36 / 0</b><br>
+   <b>2026.12.07　周一</b><br>
+   晚报 · 卡片 21 张 · 8 个主题 · 特别关注 无更新</div>
+</div>
+
+<p class="note">周一午后焦点是酷狗开源鸿蒙转译工作台（迁移人力省 80%）、OpenAI 密码学国安表态与开云入股 Willy Chavarria；建筑与设计、旅行两组各带 ×1.1 系数上榜。本场够 84 分的只有 2 条。</p>
+
+<nav class="nav"><a href="#t-科技/AI">科技/AI<b>11</b></a><a href="#t-数码消费">数码消费<b>3</b></a><a href="#t-国际时尚">国际时尚<b>7</b></a><a href="#t-建筑与设计">建筑与设计<b>2</b></a><a href="#t-艺术与绘画">艺术与绘画<b>3</b></a><a href="#t-旅行">旅行<b>2</b></a><a href="#t-杂志">杂志<b>2</b></a><a href="#t-开源热议">开源热议<b>6</b></a><a href="#t-特别关注">特别关注</a></nav>
+
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2><p style="margin:16px 0 0;padding-top:11px;border-top:1px dotted var(--line);font-size:13px;color:var(--dim)">本期无更新：Apple、Sony、DSH（DeepSeek Harness）、国内个人助手</p>
+
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-1">
+  <a class="thumb" href="https://www.ithome.com/1/038/199.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-01.jpg" alt=""><span class="score">88</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 101</div>
+    <h3><a href="https://www.ithome.com/1/038/199.htm" target="_blank" rel="noopener">酷狗开源鸿蒙转译研发工作台：Android 迁移人力投入节省约 80%</a></h3>
+    
+    
+    <p>据「HarmonyOS 开发者技术」公众号 12 月 7 日发文，开源鸿蒙转译研发工作台正式放出，将 Android 应用迁移至鸿蒙的人力投入节省约 80%，单需求还原度约 95%。工作台把资料检索、源码解析与转译开发收拢到同一平台，解决接口组装逻辑、页面状态、换肤规则分散在代码与文档中、前期调研耗时长的问题，同时支持驻场开发落地。</p>
+    <div class="cmt"><b>💡 点评</b>这条的价值在于把 Android 到鸿蒙的迁移从人力密集型变成工具链驱动——80% 的人力节省若属实，会明显加快鸿蒙生态的应用补齐速度。不过数字出自官方公众号，仍要看真实项目验证。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article>
+
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>11 条</span></h3><div class="grid tgrid"><article class="card" id="c-科技/AI-2">
+  <a class="thumb" href="https://www.ithome.com/1/038/106.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-02.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 102</div>
+    <h3><a href="https://www.ithome.com/1/038/106.htm" target="_blank" rel="noopener">OpenAI 奥尔特曼：密码学是“重大国家安全议题”，美国政府有权监管</a></h3>
+    
+    
+    <p>OpenAI 首席执行官奥尔特曼在《The a16z Show》播客中表示，密码学是「重大的国家安全议题」，美国政府应该在这一领域制定规则。他认为美国政府会对密码学研究在哪里开展、以何种方式开展持强烈意见，开发新型加密算法需要政府与企业间建立更紧密的合作关系。此前路透社报道称，美国国家安全局正考虑实施多项相关举措。</p>
+    <div class="cmt"><b>💡 点评</b>把密码学从学术议题抬到国家安全层级，意味着加密算法的研发可能进入政府与企业深度绑定的阶段。这与 OpenAI 同日被曝在测试未发布模型时发现密码学底层弱点形成呼应，值得连起来看。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-科技/AI-3">
+  <a class="thumb" href="https://www.ithome.com/1/038/178.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-03.jpg" alt="" loading="lazy" decoding="async"><span class="score">81</span></a>
+  <div class="body">
+    <div class="kick" style="color:#2563eb">科技/AI · 103</div>
+    <h3><a href="https://www.ithome.com/1/038/178.htm" target="_blank" rel="noopener">龙芯中科：目标龙芯 6600 系列 CPU 通过二进制翻译流畅运行 X86 / Windows 及其应用</a></h3>
+    
+    
+    <p>龙芯中科 12 月 7 日在互动平台表示，公司持续优化二进制翻译效率，目前已实现 3A6000 运行 Windows 7 可用、Windows 10 基本可用。公司称目标是让龙芯 6600 系列 CPU 通过二进制翻译流畅运行 X86 / Windows 及其应用，并持续关注 AI 大模型对翻译效率的助力。</p>
+    <div class="cmt"><b>💡 点评</b>国产 CPU 的生态短板一直在软件兼容，二进制翻译是绕开这一短板的关键路径。从「基本可用」到「流畅运行」仍有距离，但把 6600 系列作为明确目标，说明路线已经收敛。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row hot"><span class="no">101</span><a href="#c-科技/AI-1">酷狗开源鸿蒙转译研发工作台：Android 迁移人力投入节省约 80%</a><span class="sc">88</span></li><li class="row"><span class="no">104</span><a href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3" target="_blank" rel="noopener">FreeCAD 26.3 released, moving to three releases a year</a><span class="sc">81</span></li><li class="row"><span class="no">105</span><a href="https://www.ithome.com/1/038/105.htm" target="_blank" rel="noopener">我国自主研制的新一代军用大型运输机运-20B 首次亮相中国航展，首次公开飞行展示并开放货舱参观</a><span class="sc">78</span></li><li class="row"><span class="no">106</span><a href="https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the" target="_blank" rel="noopener">I spent $715 trying to claim the Pangram bounty using the LessWrong corpus</a><span class="sc">75</span></li><li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/038/163.htm" target="_blank" rel="noopener">消息称三星电子放弃 SiC / GaN 功率半导体市场，CSS 团队核心高管悉数离任</a><span class="sc">75</span></li><li class="row"><span class="no">108</span><a href="https://www.cnas.org/publications/reports/sovereign-agents" target="_blank" rel="noopener">Sovereign Agents: The Pathway to Irreversible Loss of Control</a><span class="sc">74</span></li><li class="row"><span class="no">109</span><a href="https://www.ithome.com/1/038/197.htm" target="_blank" rel="noopener">Meta 将在英国推出防网络诱骗措施，隐藏青少年用户好友、关注列表</a><span class="sc">73</span></li><li class="row"><span class="no">110</span><a href="https://www.ithome.com/1/038/122.htm" target="_blank" rel="noopener">C909 灭火机首次亮相中国航展：能装 10 吨灭火介质，首架机交付工作正式启动</a><span class="sc">77</span></li><li class="row"><span class="no">111</span><a href="https://defensesindepth.bio/quantifying-the-mathocalypse/" target="_blank" rel="noopener">Quantifying the Mathocalypse</a><span class="sc">70</span></li></ul><h3 class="theme" id="t-数码消费">数码消费<span>3 条</span></h3><div class="grid tgrid"><article class="card" id="c-数码消费-1">
+  <a class="thumb" href="https://www.ithome.com/1/038/134.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 201</div>
+    <h3><a href="https://www.ithome.com/1/038/134.htm" target="_blank" rel="noopener">一加 Turbo 7 Pro 本月登场，确认全局 165Hz + 游戏 185Hz 刷新率</a></h3>
+    
+    
+    <p>一加中国区总裁李杰 12 月 7 日放出一加 Turbo 7 Pro 游戏截图，确认新机支持全局 165Hz 超高刷与游戏 185Hz 刷新率，并称「准备了一项前所未见的散热黑科技」。李杰此前表示，这会是 Turbo 档首个、也是未来一段时间唯一支持全局 165Hz 超高刷的手机。</p>
+    <div class="cmt"><b>💡 点评</b>把 165Hz 下放到 Turbo 档，高刷正在从旗舰卖点变成中端标配。真正要看的是那项「散热黑科技」能不能让高刷持续稳定，而不是跑几分钟就降频。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-数码消费-2">
+  <a class="thumb" href="https://www.ithome.com/1/038/154.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 202</div>
+    <h3><a href="https://www.ithome.com/1/038/154.htm" target="_blank" rel="noopener">LG 40U99C 显示器获认证：5K2K 120Hz HDR600，雷电 5 支持 140W 输出</a></h3>
+    
+    
+    <p>LG 电子显示器新品 40U990C 已获 Thunderbolt 认证，采用 39.7 英寸 2500R IPS Blast 面板，分辨率 5120×2160（5K2K）、刷新率 120Hz，通过 VESA DisplayHDR 600 认证，亮度 450 尼特，雷电 5 支持 140W 输出。整体配置与已发售的 UltraFine evo 40U990A 类似。</p>
+    <div class="cmt"><b>💡 点评</b>5K2K 加 120Hz 加雷电 5 140W 供电，基本把生产力显示器的关键规格凑齐了。与在售的 40U990A 高度重叠，差别要等上市价格才能判断。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-数码消费-3">
+  <a class="thumb" href="https://www.ithome.com/1/038/194.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0e7c86">数码消费 · 203</div>
+    <h3><a href="https://www.ithome.com/1/038/194.htm" target="_blank" rel="noopener">奥迪 E7X 获批 L3 级路试牌照，Momenta L3 级自动驾驶能力全球首发</a></h3>
+    
+    
+    <p>上汽奥迪宣布奥迪 E7X 获批 L3 级自动驾驶路试牌照，Momenta 的 L3 级自动驾驶能力全球首发，E7X 也成为奥迪品牌首款 L3 级公共道路测试车型。此前上汽奥迪高管在广州车展表示，对 Momenta 的要求最高——既要智能，也要安全和操控。</p>
+    <div class="cmt"><b>💡 点评</b>拿到 L3 路试牌照是从辅助驾驶迈向责任转移的实质一步，比发布会上喊 L3 口号更有分量。真正的考验是路测数据能否支撑后续量产落地。</div>
+    <div class="src">IT之家 · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-国际时尚">国际时尚<span>7 条</span></h3><div class="grid tgrid"><article class="card" id="c-国际时尚-1">
+  <a class="thumb" href="https://www.vogue.com/article/kering-takes-minority-stake-in-willy-chavarria" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a>
+  <div class="body">
+    <div class="kick" style="color:#b1456b">国际时尚 · 301</div>
+    <h3><a href="https://www.vogue.com/article/kering-takes-minority-stake-in-willy-chavarria" target="_blank" rel="noopener">开云集团入股美国品牌 Willy Chavarria（少数股权）</a></h3>
+    
+    
+    <p>法国奢侈品集团开云（Kering）已对美国设计师品牌 Willy Chavarria 进行少数股权投资，投资在今年早些时候悄悄完成，Vogue 12 月 7 日报道披露。这是开云在美国设计师品牌上的又一次布局。</p>
+    <div class="cmt"><b>💡 点评</b>开云在 Lululemon、Valentino 之外继续押注美国新生设计力量，说明它想把增长 story 从欧洲经典大牌转向更有话题性的新品牌。低调入股也符合其一贯打法。</div>
+    <div class="src">Vogue · 原文 →</div>
+  </div>
+</article><article class="card" id="c-国际时尚-2">
+  <a class="thumb" href="https://www.vogue.com.tw/article/zendaya-dune-part-three-red-carpet" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#b1456b">国际时尚 · 302</div>
+    <h3><a href="https://www.vogue.com.tw/article/zendaya-dune-part-three-red-carpet" target="_blank" rel="noopener">《沙丘：第三部》首映Zendaya紅毯戰袍再創傳奇！身著Jean Paul Gaultier訂製禮服亮相</a></h3>
+    
+    
+    <p>《沙丘：第三部》宣传巡展启动，Zendaya 身着 Jean Paul Gaultier 定制礼服亮相首映红毯。Vogue 报道称，她与造型师 Law Roach 此次的红毯造型再度成为焦点，延续了此前多次被载入时尚史的战袍传统。</p>
+    <div class="cmt"><b>💡 点评</b>Zendaya 加 Law Roach 加 Jean Paul Gaultier 的组合，已经成了红毯造型的稳定输出源。这次的重点是定制礼服对「沙丘」世界观的设计转译，而不仅是明星穿搭。</div>
+    <div class="src">Vogue Taiwan · 原文 →</div>
+  </div>
+</article><article class="card" id="c-国际时尚-3">
+  <a class="thumb" href="https://www.vogue.com/article/gen-zs-latest-jewelry-obsession-loose-gems" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">75</span></a>
+  <div class="body">
+    <div class="kick" style="color:#b1456b">国际时尚 · 303</div>
+    <h3><a href="https://www.vogue.com/article/gen-zs-latest-jewelry-obsession-loose-gems" target="_blank" rel="noopener">Gen Z’s Latest Jewelry Obsession? Loose Gems</a></h3>
+    
+    
+    <p>Vogue 报道 Z 世代对松散宝石（loose gemstones）的收藏热潮：FOMO 心理、亲自去矿区、灵性疗愈师、直播拍卖等玩法交织，让裸石成为年轻人新的珠宝执念。</p>
+    <div class="cmt"><b>💡 点评</b>从成品首饰转向裸石，反映的是消费者对「来源故事」和参与感的需求超过品牌本身。这个趋势对传统珠宝零售的冲击值得留意。</div>
+    <div class="src">Vogue · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">304</span><a href="https://www.vogue.com/article/how-new-balance-scouts-the-next-generation-of-talent" target="_blank" rel="noopener">How New Balance Scouts the Next Generation of Talent</a><span class="sc">74</span></li><li class="row"><span class="no">305</span><a href="https://www.vogue.com.tw/article/what-nordic-women-do-before-bed-to-improve-sleep-quality" target="_blank" rel="noopener">北歐女性睡前提升睡眠品質的10分鐘習慣，不是冥想也非護膚，竟是「開窗通風」？醫學專家也認可</a><span class="sc">74</span></li><li class="row"><span class="no">306</span><a href="https://www.vogue.com.tw/article/2026-chanel-dance-talk" target="_blank" rel="noopener">學校以外，藝術還在：香奈兒攜手臺北表演藝術中心舉辦「Dance Talk」</a><span class="sc">72</span></li><li class="row"><span class="no">307</span><a href="https://www.vogue.com.tw/article/2027年12星座運勢" target="_blank" rel="noopener">2027年12星座整體運勢：不再只是等待好運，機會正推著你走向全新的可能</a><span class="sc">70</span></li></ul><h3 class="theme" id="t-建筑与设计">建筑与设计<span>2 条</span></h3><p class="tnote">本主题命中 Tier A 主题系数 ×1.1（建筑与设计），已标在每条徽章上。</p><div class="grid tgrid"><article class="card" id="c-建筑与设计-1">
+  <a class="thumb" href="https://www.archdaily.cn/zh/1189637/cong-mo-si-ke-de-gui-hua-dao-fu-si-te-de-xiao-guo-tu-ha-sa-ke-si-tan-wai-bao-guo-jia-ren-tong-de-bai-nian" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0f766e">建筑与设计 · 401</div>
+    <h3><a href="https://www.archdaily.cn/zh/1189637/cong-mo-si-ke-de-gui-hua-dao-fu-si-te-de-xiao-guo-tu-ha-sa-ke-si-tan-wai-bao-guo-jia-ren-tong-de-bai-nian" target="_blank" rel="noopener">从莫斯科规划到福斯特效果图：哈萨克斯坦「外包」国家认同的一百年</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">≈ 84</span></div>
+    <p>ArchDaily 中文长文梳理哈萨克斯坦过去一百年的建筑与国家认同建构：从莫斯科强加的苏维埃城市规划指令，到独立后邀请福斯特等国际建筑事务所改造新首都，建筑始终被动员来展现由掌权者定义的现代化形象。文章指出建筑从来不是中立的，其纪念性、功能定位与服务对象都根植于政治、经济和文化诉求。</p>
+    <div class="cmt"><b>💡 点评</b>这篇的价值在于把「建筑为国家叙事服务」讲成了一个具体的百年案例。哈萨克斯坦用外包给国际事务所的方式快速建立国家形象，这条路径对其他新兴国家同样有参照意义。</div>
+    <div class="src">ArchDaily 中文 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-建筑与设计-2">
+  <a class="thumb" href="https://www.archdaily.cn/zh/1189784/moira-bie-shu-abraham-john-architects" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0f766e">建筑与设计 · 402</div>
+    <h3><a href="https://www.archdaily.cn/zh/1189784/moira-bie-shu-abraham-john-architects" target="_blank" rel="noopener">Moira 别墅 / Abraham John Architects：62 棵古树原地保留</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">≈ 79</span></div>
+    <p>Abraham John Architects 在印度果阿莫伊拉设计的 Moira 别墅建成：住宅围绕场地内现存的 62 棵成年古树展开，所有古树均完整保留。六间卧室、占地 2500 平方米的坡地上，房间、庭院与遮阴通道围绕芒果树与榕树布局，顺应自然地形是核心设计原则。</p>
+    <div class="cmt"><b>💡 点评</b>把 62 棵成年古树当作布局的约束条件而非要清除的障碍，是这栋房子最值得看的地方。它示范了高密度居住与既有生态共存的一种解法。</div>
+    <div class="src">ArchDaily 中文 · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>3 条</span></h3><div class="grid tgrid"><article class="card" id="c-艺术与绘画-1">
+  <div class="body">
+    <div class="kick" style="color:#7c3aed"><span class="sc-inl">80</span>艺术与绘画 · 501</div>
+    <h3><a href="https://chetaslua.github.io/pelican-ride/" target="_blank" rel="noopener">Pelican Ride：单个 &lt;pre&gt; 标签渲染的 3D ASCII 鹈鹕（HN 470 分）</a></h3>
+    
+    
+    <p>开发者 chetaslua 用单个 HTML &lt;pre&gt; 标签渲染出一只骑自行车的 3D ASCII 鹈鹕动画「Pelican Ride」，全部画面由纯文本字符构成。作品在 Hacker News 拿到 470 分、96 条评论，是当日讨论最热的技术艺术项目之一。</p>
+    <div class="cmt"><b>💡 点评</b>用纯字符做出有体积感和运动的 3D 场景，本身就是对渲染边界的一次漂亮挑衅。它更像极客艺术而非实用工具，但创意和技术含量都很高。</div>
+    <div class="src">Hacker News（hnrss） · 原文 →</div>
+  </div>
+</article><article class="card" id="c-艺术与绘画-2">
+  <a class="thumb" href="https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div>
+    <h3><a href="https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/" target="_blank" rel="noopener">APOD 12 月 7 日：Deep Andromeda 深空仙女座</a></h3>
+    
+    
+    <p>NASA 天文每日一图（APOD）12 月 7 日发布「Deep Andromeda」：以仙女座星系的深空影像为主角，展示这一距离地球约 250 万光年的邻近大型旋涡星系的细节结构。</p>
+    <div class="cmt"><b>💡 点评</b>仙女座是肉眼可见的最远天体之一，也是理解星系演化的关键样本。APOD 这期把深空长曝的细节呈现出来，适合当作观赏与科普两用的入口。</div>
+    <div class="src">NASA · 原文 →</div>
+  </div>
+</article><article class="card" id="c-艺术与绘画-3">
+  <a class="thumb" href="https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-13.jpg" alt="" loading="lazy" decoding="async"><span class="score">75</span></a>
+  <div class="body">
+    <div class="kick" style="color:#7c3aed">艺术与绘画 · 503</div>
+    <h3><a href="https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/" target="_blank" rel="noopener">NASA 地球观测：阿纳塔汉火山喷发 20 年后重现绿色</a></h3>
+    
+    
+    <p>NASA 地球观测站 12 月 7 日发布「A Greener Anatahan」：北马里亚纳群岛的阿纳塔汉火山在首次有记录的喷发 20 多年后，山体重新被植被覆盖、再现绿色。</p>
+    <div class="cmt"><b>💡 点评</b>火山岛从裸露到复绿，是生态自我恢复的直观样本。卫星影像的时间对比是这组图最有价值的地方。</div>
+    <div class="src">NASA · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-旅行">旅行<span>2 条</span></h3><p class="tnote">本主题命中 Tier A 主题系数 ×1.1（旅行），已标在每条徽章上。</p><div class="grid tgrid"><article class="card" id="c-旅行-1">
+  <a class="thumb" href="https://brutus.jp/post-532840/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#0d9488">旅行 · 701</div>
+    <h3><a href="https://brutus.jp/post-532840/" target="_blank" rel="noopener">BRUTUS：矿物圣地亚利桑那图森指南，专业主编带路</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">≈ 79</span></div>
+    <p>日本《BRUTUS》杂志推出亚利桑那州图森矿物圣地指南，由《Mineralogical Record》次期主编、地质学博士 Christopher J. Stefano 带队，深入这座全球矿物爱好者聚集的城市的标本收藏世界。文章介绍他如何将矿物科学的乐趣压缩进缩略图尺寸的标本收藏中。</p>
+    <div class="cmt"><b>💡 点评</b>图森每年一度的矿物展是全球收藏圈的朝圣地，这篇由专业主编带路的指南信息密度很高。对矿物爱好者是实用的旅行清单，对普通读者也是猎奇好读的题材。</div>
+    <div class="src">BRUTUS.jp · 原文 →</div>
+  </div>
+</article><article class="card" id="c-旅行-2">
+  <div class="body">
+    <div class="kick" style="color:#0d9488"><span class="sc-inl">77</span>旅行 · 702</div>
+    <h3><a href="https://www.vogue.com.tw/article/跨年-台北板橋馥華艾美酒店" target="_blank" rel="noopener">Vogue 去哪玩：板桥高空秘境，步行 10 分钟到新北耶诞城</a></h3>
+    
+    <div class="bline"><span class="bhead">四维 70</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">≈ 77</span></div>
+    <p>Vogue 台湾推荐新北板桥馥华艾美酒店：距离新北耶诞城主灯区约 10 分钟步行，携手 MALIN+GOETZ 在大厅打造四米高包豪斯几何艺术装置，高层景观客房可远眺台北 101 跨年烟火。</p>
+    <div class="cmt"><b>💡 点评</b>想避开信义区人潮又能看烟火，板桥这间酒店的地理位置确实是个务实选项。文章偏旅游推广口吻，但信息具体可用。</div>
+    <div class="src">Vogue Taiwan · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-杂志">杂志<span>2 条</span></h3><div class="grid tgrid"><article class="card" id="c-杂志-1">
+  <a class="thumb" href="https://sspai.com/post/120120" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a>
+  <div class="body">
+    <div class="kick" style="color:#a15c1d">杂志 · 801</div>
+    <h3><a href="https://sspai.com/post/120120" target="_blank" rel="noopener">少数派：工作多年后，还有必要再读一个硕士吗？</a></h3>
+    
+    
+    <p>少数派作者写下一篇关于「工作多年后还有必要再读一个硕士吗」的个人思考：从对学生身份的想象出发，讨论重返校园背后的时间、金钱与机会成本。</p>
+    <div class="cmt"><b>💡 点评</b>这是典型的个人经验类长文，没有标准答案，但把「再读一个学位」的代价摆到台面上讲清楚了。适合正在犹豫要不要重返校园的人对照阅读。</div>
+    <div class="src">少数派 · 原文 →</div>
+  </div>
+</article><article class="card" id="c-杂志-2">
+  <a class="thumb" href="https://brutus.jp/post-543312/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-16.jpg" alt="" loading="lazy" decoding="async"><span class="score">71</span></a>
+  <div class="body">
+    <div class="kick" style="color:#a15c1d">杂志 · 802</div>
+    <h3><a href="https://brutus.jp/post-543312/" target="_blank" rel="noopener">BRUTUS Best Bets：VAGUE WATCH 的 1920 年代靠垫形小表</a></h3>
+    
+    
+    <p>《BRUTUS》「Brutus Best Bets」栏目介绍 VAGUE WATCH COMPANY 的 COUSSIN 腕表：由古董表经销商推出的原创款，采用 1920 年代风格的靠垫形表壳、50 年代美式伸缩表带，32mm 小表盘，定价各 41,800 日元。</p>
+    <div class="cmt"><b>💡 点评</b>用新品价格买到古董表的造型语言，是这系列最直接的卖点。32mm 的小尺寸与伸缩表带决定了它更偏饰品而非工具表。</div>
+    <div class="src">BRUTUS.jp · 原文 →</div>
+  </div>
+</article></div><h3 class="theme" id="t-开源热议">开源热议<span>6 条</span></h3><p class="tnote">取材当日 GitHub Trending 三榜；3 天去重池 BLOCKED 7 仓已剔除；热度证据为当日榜位与单日新增星数；库龄按 createdAt 实测，前 10 项目豁免库龄减分。卡片上限 3 条。</p><div class="grid tgrid"><article class="card" id="c-开源热议-1">
+  <a class="thumb" href="https://github.com/Hao0321/Editkin" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">83</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 901</div>
+    <h3><a href="https://github.com/Hao0321/Editkin" target="_blank" rel="noopener">Editkin：，TS 榜第 7 的本地优先视频编辑器</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>75</b>天</span><span class="gain"><i>今日</i><b>+269</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 78</span><span class="bp adj"><i>库龄 75 天 · ≤90 天 +5</i><b>+5</b></span><span class="beq">= 83</span></div>
+    <p>Editkin 是本地优先的视频编辑器，主打可编辑的时间线，当日登上 GitHub Trending TypeScript 榜第 7 位，单日新增 269 星，仓库创建仅 75 天。项目公开源码，强调数据留在本地与可编辑工作流的结合。</p>
+    <div class="cmt"><b>💡 点评</b>今天的新动静是它首次冲上 TS 日榜就拿到第 7 位——75 天的新项目做到这个位置并不常见。本地优先加可编辑时间线这个组合，正好切中当下对云端视频工具的不信任情绪。</div>
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article><article class="card" id="c-开源热议-2">
+  <a class="thumb" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 902</div>
+    <h3><a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">openclaw：，TS 榜第 2 的跨平台个人 AI 智能体</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>378</b>天</span><span class="gain"><i>今日</i><b>+103</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 80</span><span class="bp waive">库龄 378 天 · 已豁免（TS 榜第 2）</span><span class="beq">= 80</span></div>
+    <p>openclaw 是一个跨平台个人 AI 智能体项目，口号是「真正能办事的 AI，任何系统、任何平台都能跑」，当日位列 GitHub Trending TypeScript 榜第 2，单日新增 103 星，累计约 39.6 万星，仓库创建 378 天。</p>
+    <div class="cmt"><b>💡 点评</b>今天的新动静是它回到 TS 日榜第 2——在一个已有近 40 万星的老项目上还能维持这种日增量，说明社区活跃度没有衰减。它也是「本地可执行个人助手」这条线上最受关注的开源实现之一。</div>
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article><article class="card" id="c-开源热议-3">
+  <a class="thumb" href="https://github.com/jundot/omlx" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-07T1814-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a>
+  <div class="body">
+    <div class="kick" style="color:#15803d">开源热议 · 903</div>
+    <h3><a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">omlx：，总榜第 4 的 Apple Silicon 推理服务器</a></h3>
+    <div class="rmeta"><span class="age"><i>创建</i><b>297</b>天</span><span class="gain"><i>今日</i><b>+306</b><em>★</em></span></div>
+    <div class="bline"><span class="bhead">四维 79</span><span class="bp waive">库龄 297 天 · 已豁免（总榜第 4）</span><span class="beq">= 79</span></div>
+    <p>omlx 是为 Apple Silicon 优化的 LLM 推理服务器，支持连续批处理与 SSD 缓存，当日位列 GitHub Trending 总榜第 4，单日新增 306 星，累计约 2.5 万星，仓库创建 297 天。</p>
+    <div class="cmt"><b>💡 点评</b>今天的新动静是它冲上总榜第 4——Mac 本地推理这块过去工具分散，连续批处理和 SSD 缓存正好解决显存与吞吐的痛点。对想在 Mac 上自建推理服务的人，这是值得盯的项目。</div>
+    <div class="src">GitHub Trending · 原文 →</div>
+  </div>
+</article></div><ul class="rows"><li class="row"><span class="no">904</span><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">〔创建 372 天〕ui-ux-pro-max-skill：今日 +606★，PY 榜第 5 的设计智能技能包</a><span class="bp sm waive" title="库龄 372 天 · 已豁免（Python 榜第 5）">豁免</span><span class="sc">78</span></li><li class="row"><span class="no">905</span><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">〔创建 1585 天〕Infisical：今日 +702★，总榜第 6 的开源密钥管理平台</a><span class="bp sm waive" title="库龄 1585 天 · 已豁免（总榜第 6）">豁免</span><span class="sc">78</span></li><li class="row"><span class="no">906</span><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">〔创建 1104 天〕unsloth：今日 +476★，总榜第 9 的本地 LLM 训练 UI</a><span class="bp sm waive" title="库龄 1104 天 · 已豁免（总榜第 9）">豁免</span><span class="sc">77</span></li></ul>
+
+<footer>
+<details><summary>本次抓取报错源</summary>Cultured 403 拒爬（重试仍败）；其余失败源单线程重试后恢复（Hacker News / ELLE / Vogue / Ribs And Dust Lookbook）。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘，如 ×1.1×1.1=×1.21），<b>不封顶</b>（乘完破 100 就照写，分档线 84/70 判最终分）；开源另按库龄加减 3/5 分。条目里的「四维 N ×… ≈ 总分」就是这条的明细；<b>没标就是没命中</b>，可以据此核有没有漏的。</p>
+<p>想看哪条，直接报三位编号（比如 902、午 902），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数（含 <70 分被丢弃的条目）。本场浏览 0 条、入选 36 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p>
+</footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
