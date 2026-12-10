@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣午报 · 2026.12.10</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣午报</div><div class="meta"><b>入选 43 / 217</b><br><b>2026.12.10　周四</b><br>午报 · 卡片 28 张 · 9 个主题 · 特别关注 无更新</div></div>
+<p class="note">今天真正能核对的是标准与数字：Anthropic 联合 OpenAI、Okta 把智能体授权做成 IETF 草案，OpenAI 给出 textGrain 水印在删改 20% 单词后的检出率，英国 AISI 测出 Kimi K3.1 Pro 在攻击性网络安全靶场上追平 Claude Mythos 5。戴安娜王妃的「复仇洋装」以 720 万美元刷新时装拍卖纪录；建筑与设计章的瓦伦西亚农舍翻新、约书亚树荒漠小屋，以及旅行章的维也纳自然酒，是今天最值得点开原文慢读的三条。今日无条目破百，最高 88 分。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>14</b></a>
+<a href="#t-数码消费">数码消费<b>6</b></a>
+<a href="#t-国际时尚">国际时尚<b>3</b></a>
+<a href="#t-建筑与设计">建筑与设计<b>5</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>3</b></a>
+<a href="#t-游戏">游戏<b>3</b></a>
+<a href="#t-旅行">旅行<b>3</b></a>
+<a href="#t-杂志">杂志<b>3</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/039/665.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-01.png" alt=""><span class="score">88</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/039/665.htm" target="_blank" rel="noopener">Anthropic 联手 OpenAI 编写 WAG 标准，为 AI 智能体配“专属工作证”</a></h3><p>Anthropic 12 月 9 日联合 OpenAI、Okta、Ping、Defakto 等发布「工作负载授权授予」（WAG）标准，并向 IETF 提交草案 draft-carleton-workload-authz-grant。这是一套基于 OAuth 的开放标准：智能体平台为每个 agent 签发短期凭证， agent 向目标系统出示后换取访问 token，全程不用共享密钥。它解决的是智能体共用服务账号带来的身份不可追溯、权限过大、撤销一个要换全部密钥三个问题。</p><div class="cmt"><b>💡 点评</b>真正的变化在授权模型：过去系统默认每个请求背后都有真人，智能体普及后这套假设失效。WAG 把「哪个 agent 在调用」变成可验证的身份，是多智能体进入企业系统时必须先补的基础设施——标准能不能被 IETF 接纳，比哪家厂商先支持更值得盯。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>14 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.ithome.com/1/039/655.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-02.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.ithome.com/1/039/655.htm" target="_blank" rel="noopener">OpenAI 公开 AI 文本水印 textGrain 研究：改动 20% 单词，识别率降至 47.26%</a></h3><p>OpenAI 联合宾夕法尼亚大学、耶鲁大学公布文本水印方法 textGrain，把水印建模为熵正则化最优传输问题，给「多样性损失」设可连续调节的预算。在未经编辑的 GPT-5.4 文本上检测率约 90%，随机删除 20% 单词后仍有 47.26%，高于 SynthID-Text 的 43.45% 和 TextSeal 的 38.78%。</p><div class="cmt"><b>💡 点评</b>比“AI 生成内容加水印”更重要的是这份论文给了可核对的数字：抗改写的下降幅度、对任务能力与自然度的影响（自然度差异小于 0.021）都写清楚了。欧盟已对符合条件的 ChatGPT/Codex 输出启用，这个水印方案会不会被更多平台采用，值得盯后续。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-03.png" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener">Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges</a></h3><p>英国 AI 安全研究所（AISI）12 月 8 日公布测试：月之暗面 Kimi K3.1 Pro（2026 年 10 月发布、11 月开放权重）在三个新建的攻击性网络安全靶场上，表现与 Anthropic 2026 年 6 月的 Claude Mythos 5 相当，是首个达到这一能力水平的开放权重模型。在“Doing Life”靶场上 Kimi 完成 3/10 次端到端攻击（Mythos 5 为 2/10），但两者都没攻破最难的 Zero Energy。</p><div class="cmt"><b>💡 点评</b>关键不是“又一个模型跑分”，而是开放权重与闭源前沿的差距窗口正在变成真实可用能力——AISI 估算这个差距约 4–7 个月，且 Kimi 没有拒绝任何测试任务、无需越狱。同一测试中 OpenAI 的 GPT-6 Astra 已能攻破 Zero Energy，说明前沿又在往前走了。</div><div class="src">Hacker News（hnrss） · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-104"><a class="thumb" href="https://www.ithome.com/1/039/621.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-04.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 104</div><h3><a href="https://www.ithome.com/1/039/621.htm" target="_blank" rel="noopener">一键二创：Anthropic 推出 Explore 页面，别人做好的 AI 工具直接拿来改</a></h3><p>Anthropic 12 月 10 日推出 Explore 页面：用户可发现他人用 Claude 做好的工具，点“Make your own”即可生成私有副本再让 Claude 按自己需求改。团队版与企业版有专属页面，管理员可置顶常用工具；公开页面无需登录即可浏览，但暂未向欧盟和英国开放。</p><div class="cmt"><b>💡 点评</b>它把 Claude Code 内部“工程师做了个小演示、发给同事用”的协作习惯产品化了——从零造工具变成基于他人成果二创。目前仍在测试，是否真能沉淀出可复用的工具生态，要看公开页面后来的内容质量。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/039/665.htm" target="_blank" rel="noopener">Anthropic 联手 OpenAI 编写 WAG 标准，为 AI 智能体配“专属工作证”</a><span class="sc">88</span></li>
+<li class="row"><span class="no">105</span><a href="https://www.ithome.com/1/039/597.htm" target="_blank" rel="noopener">博通看好 AI 业务前景，CEO 陈福阳称自家芯片正快速抢占英伟达份额</a><span class="sc">82</span></li>
+<li class="row"><span class="no">106</span><a href="https://www.ithome.com/1/039/661.htm" target="_blank" rel="noopener">AI 帮你预约餐厅等：OpenAI 正测试让 ChatGPT dots 替你开口打电话</a><span class="sc">82</span></li>
+<li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/039/603.htm" target="_blank" rel="noopener">OpenAI 联合马自达：多 AI 智能体仿真优化，将 CX-5 风阻降低 9.3%</a><span class="sc">82</span></li>
+<li class="row"><span class="no">108</span><a href="https://www.ithome.com/1/039/579.htm" target="_blank" rel="noopener">OpenAI 公布 ChatGPT 单次查询能耗数据：耗电中位数约 0.33 瓦时</a><span class="sc">80</span></li>
+<li class="row"><span class="no">109</span><a href="https://twitter.com/i/trending/2130681329087906197" target="_blank" rel="noopener">Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say</a><span class="sc">80</span></li>
+<li class="row"><span class="no">110</span><a href="https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/" target="_blank" rel="noopener">NASA’s Chandra Confirms Record-Breaking Black Hole Pair</a><span class="sc">78</span></li>
+<li class="row"><span class="no">111</span><a href="https://www.ithome.com/1/039/580.htm" target="_blank" rel="noopener">微软晒 2026 年 Win11 游戏改进成绩单：启动提速 10 倍、帧率可涨 15%</a><span class="sc">78</span></li>
+<li class="row"><span class="no">112</span><a href="https://www.ithome.com/1/039/596.htm" target="_blank" rel="noopener">苹果揭秘法国格勒诺布尔技术中心：iPhone 18 Pro 灵动岛缩小的幕后功臣</a><span class="sc">76</span></li>
+<li class="row"><span class="no">113</span><a href="https://www.ithome.com/1/039/604.htm" target="_blank" rel="noopener">一机难求成过去式：苹果首款折叠 iPhone Duo 库存回升，全美 99% 门店过去 24 小时有现货</a><span class="sc">76</span></li>
+<li class="row"><span class="no">114</span><a href="https://www.ithome.com/1/039/601.htm" target="_blank" rel="noopener">摩根大通成立 AI 实验室，研发预测价格走势的基础模型</a><span class="sc">76</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>6 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://9to5google.com/2026/12/09/kodak-slidetag-android-iphone-e-ink-tracker/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://9to5google.com/2026/12/09/kodak-slidetag-android-iphone-e-ink-tracker/" target="_blank" rel="noopener">Kodak SlideTag is a $35 Android &amp; iPhone tracker with an E-Ink display to show your photos and more [Gallery]</a></h3><p>柯达推出 SlideTag：一款 35 美元的 Android / iPhone 物品追踪器，最大不同是内置电子墨水屏，可显示照片和小组件，而不只是告诉你东西在哪。产品由 9to5Google 12 月 9 日报道并附实拍图库。</p><div class="src">9to5Google · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/039/652.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-06.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/039/652.htm" target="_blank" rel="noopener">小米 AI 眼镜 Pro 搭载先进眼动追踪系统：1 米视距识别误差小于 1.5°，今晚发布</a></h3><p>小米 AI 眼镜 Pro 将于 12 月 10 日晚 7 点发布，官方新预告其眼动追踪系统：鼻托内藏红外灯与微型高速镜头，观看 1 米距离物品识别误差小于 1.5°。它还有超低功耗环境感知摄像头（无需频繁唤醒小爱即可连续对话、按需启停不留痕）与首发第一人称 Vlog 相机（1/2.75 英寸大底、进光量+69%、支持 4K）。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/039/613.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-07.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/039/613.htm" target="_blank" rel="noopener">惠普带来世界最薄商用 Windows 平板电脑 ElitePad G2i ，搭载 &quot;PTL&quot;</a></h3><p>惠普在 Amplify 大会发布号称“世界最薄”的商用 Windows 平板 ElitePad G2i：13 英寸 OLED 触控屏、基于第三代酷睿 Ultra“Panther Lake”、支持 Wi-Fi 7 与可选 5G，配 13MP 后摄和 5MP 前摄。含键盘和手写笔的套装起价 2719 美元，预计 2027 年 1 月发售。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/039/608.htm" target="_blank" rel="noopener">惠普官宣 2 款搭载第 4 代英特尔酷睿 Ultra 处理器 &quot;Nova Lake&quot; 的笔电</a><span class="sc">78</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/039/607.htm" target="_blank" rel="noopener">YouTube 现已支持苹果 iPhone 和 Vision Pro 拍摄的 3D 视频</a><span class="sc">78</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/039/577.htm" target="_blank" rel="noopener">一年就“缩水”？三星 Galaxy S27 标准版手机恐重推 128GB 版本</a><span class="sc">74</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><a class="thumb" href="https://www.vogue.com.tw/article/diana-revenge-dress-auction" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">88</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 301</div><h3><a href="https://www.vogue.com.tw/article/diana-revenge-dress-auction" target="_blank" rel="noopener">一件洋裝如何改寫英國王室歷史？黛安娜王妃「復仇洋裝」以720萬美元天價成交</a></h3><div class="bline"><span class="bhead">四维 84</span><span class="bp mul"><i>跨源同一事件</i><b>×1.05</b></span><span class="beq">= 88</span></div><p>戴安娜王妃 1994 年的“复仇洋装”在苏富比拍卖以 720 万美元成交，刷新时装拍卖纪录。《Vogue》与《哈泼时尚》分别从现场目击、历史意义与工艺角度做了独立报道，Vogue 台湾则复盘这件黑裙如何从一张照片变成压过两个半小时电视专访的王室符号。</p><div class="cmt"><b>💡 点评</b>这件裙子的价值从来不在剪裁，而在它替一位王妃完成了电视专访没完成的表态——720 万美元买的是这个符号的版权位置。现场报道里“全场起立、匿名买家”的细节，比成交价本身更能说明它今天的地位。</div><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">80</span>国际时尚 · 302</div><h3><a href="https://www.vogue.com.tw/article/傲慢與偏見-珍奧斯汀-時尚品味" target="_blank" rel="noopener">《傲慢與偏見》之外：珍奧斯汀的時尚品味，從綠松石珠寶到貂皮披肩</a></h3><p>随着 Netflix 新版《傲慢与偏见》再度开播，Vogue 台湾编译英国《Vogue》专题：编辑 Hayley Maitland 从珍·奥斯汀留下的书信、服饰记录与小说细节出发，回溯她对绿松石戒指、貂皮披肩、色彩与流行趋势的讲究，还原这位小说家鲜为人知的时尚生活。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><a class="thumb" href="https://www.vogue.com/article/zendaya-alexander-mcqueen-armadillo-boots-dune-part-3-2026-12-09" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 303</div><h3><a href="https://www.vogue.com/article/zendaya-alexander-mcqueen-armadillo-boots-dune-part-3-2026-12-09" target="_blank" rel="noopener">Zendaya Brings McQueen’s Legendary Armadillo Boots Out of the Archive</a></h3><p>Timothée Chalamet 在《沙丘：第三部》伦敦首映以一身苔藓绿礼服亮相，Vogue 留意到他这次在色调与胸花上的讲究，认为他的红毯造型又上了一个台阶。</p><div class="src">Vogue · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-建筑与设计">建筑与设计<span>5 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-建筑与设计-401"><a class="thumb" href="https://www.archdaily.cn/zh/1189870/wa-lun-xi-ya-alqueria-zhu-zhai-fan-xin-mmarq-arquitectura-y-urbanismo" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 401</div><h3><a href="https://www.archdaily.cn/zh/1189870/wa-lun-xi-ya-alqueria-zhu-zhai-fan-xin-mmarq-arquitectura-y-urbanismo" target="_blank" rel="noopener">瓦伦西亚 Alqueria 住宅翻新 / mmarq arquitectura y urbanismo</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>ArchDaily 收录 mmarq 事务所对瓦伦西亚传统农舍（Alqueria）的翻新：设计从本土建筑价值及其融入当代“菜地（huerta）”景观的能力出发，把遗产修复理解为与既有建筑、材料和新生活方式的对话，而不是复制过去。</p><div class="cmt"><b>💡 点评</b>这批项目共同把“修复”重新定义成一次对话——保留农舍与菜地的关系，比复古立面更难也更值得看。想看具体怎么处理新旧材料衔接，建议点开原文的图纸与说明。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-402"><a class="thumb" href="https://www.archdaily.cn/zh/1189962/yan-wan-xiao-wu-brunner-architecture" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 402</div><h3><a href="https://www.archdaily.cn/zh/1189962/yan-wan-xiao-wu-brunner-architecture" target="_blank" rel="noopener">岩湾小屋 / Brunner Architecture</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>Brunner Architecture 在加州约书亚树国家公园周边“高海拔荒漠”地区设计岩湾小屋，是当地首批预设计住宅之一。它要同时回应地方审批、整体造价、可施工性和耐用性——在资源匮乏的偏远高荒漠里，这些限制本身就是设计题。</p><div class="cmt"><b>💡 点评</b>离网小屋常见的问题是效果图好看、落地困难；这栋的价值在于把审批、造价、施工与耐久当成前置条件，而不是建成后再补。适合想了解“预设计住宅”如何真正落地的人细读。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-403"><a class="thumb" href="https://www.archdaily.cn/zh/1189583/yuan-quan-neng-yuan-huan-jing-bao-yu-qu-jiao-liu-zhong-xin-pablo-patriota-arquitetos-associados" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 403</div><h3><a href="https://www.archdaily.cn/zh/1189583/yuan-quan-neng-yuan-huan-jing-bao-yu-qu-jiao-liu-zhong-xin-pablo-patriota-arquitetos-associados" target="_blank" rel="noopener">源泉能源环境保育区交流中心 / Pablo Patriota Arquitetos Associados</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>Pablo Patriota 事务所在巴西伯南布哥州荒漠地带、卡廷加群落与大西洋森林过渡区，为“源泉能源”生态保护区设计社区交流中心。设计以 Belchior 的诗句“将旧物化为新物”为思想源头，回应比图里河发源地对社区的滋养。</p><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">404</span><a href="https://www.archdaily.cn/zh/1189972/ting-yuan-zhu-zhai-biri" target="_blank" rel="noopener">庭院住宅 / BIRI</a><span class="sc">81</span></li>
+<li class="row"><span class="no">405</span><a href="https://www.archdaily.cn/zh/1189851/hei-se-zhu-zhai-garton-group-architecture" target="_blank" rel="noopener">黑色住宅 / Garton Group Architecture</a><span class="sc">81</span></li>
+</ul>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.vogue.com/article/virgil-abloh-the-codes-opens-in-new-york" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-13.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.vogue.com/article/virgil-abloh-the-codes-opens-in-new-york" target="_blank" rel="noopener">‘Virgil Abloh: The Codes’ Opens in New York</a></h3><p>展览“Virgil Abloh: The Codes”在纽约开幕，从 Virgil Abloh 档案馆选出 1000 多件展品，梳理这位已故设计师留下的持久影响。《Vogue》报道了这场对这位跨越时尚、建筑与艺术的设计师的大型回顾。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://www.vogue.com/article/adrienne-warren-whitney-white-lynn-nottage-john-legend-imitation-of-life" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://www.vogue.com/article/adrienne-warren-whitney-white-lynn-nottage-john-legend-imitation-of-life" target="_blank" rel="noopener">Adrienne Warren, Whitney White, Lynn Nottage, and John Legend on Bringing New Meaning to ‘Imitation of Life’</a></h3><p>《Vogue》提前探班百老汇新剧“Spring Awakening”：导演 Danya Taymor 谈她如何重新编排这部 Steven Sater 与 Duncan Sheik 的摇滚音乐剧，呈现这部成长题材作品的新舞台版本。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-503"><a class="thumb" href="https://www.vogue.com/slideshow/emily-in-paris-final-season-premiere-party" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 503</div><h3><a href="https://www.vogue.com/slideshow/emily-in-paris-final-season-premiere-party" target="_blank" rel="noopener">The Emily in Paris Cast Celebrated the Final Season with a Champagne-Filled Dance Party</a></h3><p>Netflix《艾米莉在巴黎》第六季暨最终季办完落幕活动，Lily Collins 与 Ashley Park 以 Elie Saab 礼服出席最后一场舞会，Vogue 记录了这场告别。</p><div class="src">Vogue · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-游戏">游戏<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/039/620.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-16.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/039/620.htm" target="_blank" rel="noopener">《街头霸王 6》全球销量突破 800 万份，追平前作《街头霸王 5》并列系列第一</a></h3><p>卡普空 12 月 9 日通过《街头霸王》官方 X 账号宣布，《街头霸王 6》全球销量突破 800 万份，追平前作《街头霸王 5》并列系列第一。距离 2026 年 6 月突破 700 万仅约半年，第四年角色通行证还有《最终幻想 7 重制版》的蒂法和 Bosch 两位角色将在 2027 年登场。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://www.ithome.com/1/039/583.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-17.png" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://www.ithome.com/1/039/583.htm" target="_blank" rel="noopener">《不义联盟 3》游戏剧情曝光：超人走向极端，蝙蝠侠重整抵抗军</a></h3><p>在 The Game Awards 2026 开幕前夕，NetherRealm Studios 的《不义联盟 3》剧情简介在网上流出：定位为 DC 格斗系列“电影化的最终章”，超人因失去露易丝、大都会被毁而走向“绝对统治”，蝙蝠侠则重整分崩离析的抵抗力量。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-603"><a class="thumb" href="https://9to5mac.com/2026/12/09/you-can-run-grand-theft-auto-v-on-an-m5-macbook-pro-but-have-to-really-want-to/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 603</div><h3><a href="https://9to5mac.com/2026/12/09/you-can-run-grand-theft-auto-v-on-an-m5-macbook-pro-but-have-to-really-want-to/" target="_blank" rel="noopener">You can run Grand Theft Auto V on an M5 MacBook Pro, but have to really want to</a></h3><p>9to5Mac 报道：在大家都在谈《GTA6》的时候，其实有一套办法能在 M5 MacBook Pro 上跑起前作《GTA V》——只是过程相当折腾。</p><div class="src">9to5Mac · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-旅行">旅行<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><a class="thumb" href="https://www.vogue.com/article/vienna-natural-wine-scene" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 701</div><h3><a href="https://www.vogue.com/article/vienna-natural-wine-scene" target="_blank" rel="noopener">How Vienna Became One of Europe’s Most Exciting Natural Wine Hotspots</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>《Vogue》带路走进维也纳：在当地酿酒师与创意创业者的带领下，走访正在改变这座城市饮酒方式的酒窖、小酒馆与瓶装店，梳理维也纳如何成为欧洲最令人兴奋的自然酒热点之一。</p><div class="cmt"><b>💡 点评</b>自然酒这类题目最常见的写法是榜单，这篇把镜头给到具体的人——酿酒师和开店的人，读起来更像一份可以照着走的路线。想找下一趟旅行的主题，它比“十大酒庄”更有用。</div><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-旅行-702"><a class="thumb" href="https://www.vogue.com/article/apres-ski-style" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-20.jpg" alt="" loading="lazy" decoding="async"><span class="score">81</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 702</div><h3><a href="https://www.vogue.com/article/apres-ski-style" target="_blank" rel="noopener">How to Nail the Après-Ski Look (Even if You Don’t Ski!)</a></h3><div class="bline"><span class="bhead">四维 74</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 81</span></div><p>《Vogue》给出七套“滑雪后（après-ski）”穿搭：即便你根本不滑雪，也能用这些造型拿到轻松又时髦的度假感。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-旅行-703"><a class="thumb" href="https://www.vogue.com/article/vogue-editors-travel-bags" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-21.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 703</div><h3><a href="https://www.vogue.com/article/vogue-editors-travel-bags" target="_blank" rel="noopener">12 Vogue Editors on the Travel Bags They Rely on for Every Trip</a></h3><div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 79</span></div><p>《Vogue》向 12 位编辑征集他们每次出行都依赖的旅行包，从能装的大号托特到趁手的周末包各有所选。</p><div class="src">Vogue · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-杂志">杂志<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://sspai.com/post/120224" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-22.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://sspai.com/post/120224" target="_blank" rel="noopener">当一套操作系统走上大众晚会，看鸿蒙一亿数字背后的人与事</a></h3><p>少数派复盘 12 月 5 日在深圳湾“春茧”落幕的 2026 鸿蒙星光盛典：由中央广播电视总台与广东省政府联合打造，连续第二年把“操作系统”这种藏在屏幕背后的底层工程搬上大众文艺晚会，文章聊的是鸿蒙“一亿数字”背后的人与事。</p><div class="src">少数派 · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://brutus.jp/post-478754/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-23.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://brutus.jp/post-478754/" target="_blank" rel="noopener">普遍的な魅力を備えた永遠の冬物語。日本映画、冬の名作5選</a></h3><p>BRUTUS“永远的冬日故事”专题选出五部日本冬日电影：从岩井俊二《情书》里小樽的雪景，到雪景与纯净恋情的呼应，用影像重温冬天独有的氛围。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://brutus.jp/post-540072/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-24.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://brutus.jp/post-540072/" target="_blank" rel="noopener">グルマン温故知新：溜池山王〈溜池なかむら〉プレゼン力抜群、本日のおまかせ六品！</a></h3><p>BRUTUS 第 14 期把格纹交给日本各地的手艺人：BEAMS JAPAN 与神户起家的老牌童装 familiar 合作十周年，围绕“日本”主题推出联名单品，从七味唐辛子到各地织造。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 三榜去重 32 仓，9 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位与单日 star 增量，库龄校正逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><a class="thumb" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-25.png" alt="" loading="lazy" decoding="async"><span class="score">85</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 901</div><h3><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">〔创建 406 天〕hindsight：今日 +1573★ 总榜第 4，一个会学习的 agent 记忆库</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>406</b>天</span><span class="gain"><i>今日</i><b>+1573</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 82</span><span class="bp waive"><i>库龄 406 天（&gt;1 年）−5 已豁免：总榜第 4 + 单日 +1573★ 两条证据</i></span><span class="bp adj"><i>当天两条重大更新证据 +3</i><b>+3</b></span><span class="beq">= 85</span></div><p>hindsightai/hindsight 是一个“会学习的智能体记忆”开源项目（Python，累计约 68,489 star），今日 GitHub 总榜第 4、Python 日榜第 3，单日 +1573★，最新 Release 为 12 月 2 日的 v1.3.1。它主打给 agent 提供可持续学习的长期记忆。</p><div class="cmt"><b>💡 点评</b>今天的新动静是单日 1573 星把它同时推上总榜第 4 和 Python 榜第 3——本项目首次进入去重池，老库龄减分按规则豁免，两条当日证据改记 +3。仓库创建于 2025 年 10 月 30 日，已不是新项目，热度能不能持续要看后续 release。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><a class="thumb" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-26.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 902</div><h3><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">〔创建 290 天〕context-mode：今日 +114★ 总榜第 6，让工具输出少占 99% 上下文</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>290</b>天</span><span class="gain"><i>今日</i><b>+114</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp waive"><i>库龄 290 天（91 天–1 年）−3 已豁免：总榜第 6</i></span><span class="beq">= 80</span></div><p>mksglu/context-mode 是一个免费本地插件，把工具输出挡在编码 agent 的上下文窗口之外：用沙箱加 SQLite FTS5 搜索，让进入上下文的字节数减少约 99%，支持 Claude Code、Codex、Gemini CLI、Copilot CLI 等十余种 agent，且零遥测。今日 GitHub 总榜第 6、单日 +114★。</p><div class="cmt"><b>💡 点评</b>今天的新动静是它进入总榜第 6——在大家都给 agent 加上下文的时候，它反过来做“减法”，正好踩中 vibe coding 里“上下文不够用”的痛点。仓库创建于 2026 年 2 月 23 日，老库龄减分按总榜前 10 豁免记 0。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><a class="thumb" href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-10T1114-wb-27.png" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 903</div><h3><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">〔创建 261 天〕locally-uncensored：今日 +504★ 总榜第 7，把聊天、生图与编码塞进一个本地应用</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>261</b>天</span><span class="gain"><i>今日</i><b>+504</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 78</span><span class="bp waive"><i>库龄 261 天（91 天–1 年）−3 已豁免：总榜第 7</i></span><span class="beq">= 78</span></div><p>PurpleDoubleD/locally-uncensored 是桌面端一体化本地 AI 工作室：聊天、图像与视频生成、编码 agent 合在一个免费开源应用里，Windows 与 Linux 可用，不需要 Docker、终端或云端。今日 GitHub 总榜第 7、单日 +504★。</p><div class="cmt"><b>💡 点评</b>今天的新动静是 +504 星把它推上总榜第 7——“全部本地、无审查”是它区别于普通 AI 工作室的卖点，也意味着模型与内容边界都由使用者自己负责。仓库创建于 2026 年 3 月 24 日，老库龄减分按总榜前 10 豁免记 0。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>1 个源 HTTP 403（清单中空标题的杂志源，重试仍失败）；其余 24 源正常</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。</p>
+<p>想看哪条，直接报三位编号（比如 101、晚 101），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 43 条、入选 43 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
