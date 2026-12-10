@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日博客 · 2026.12.10</title>
+<style>
+  :root {
+    --bg:#f6f5f2; --card:#fffefb; --tx:#1c1b19; --dim:#6d6a63; --line:#e3e0d8;
+    --pill:#f0eee8; --accent:#8a5a2b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121211; --card:#1b1b1a; --tx:#ecebe7; --dim:#9a978f;
+             --line:#2c2c2a; --pill:#262624; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+              "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  html, body { overflow-x:clip; }
+  a:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--accent);
+    outline-offset:3px; border-radius:4px; }
+  .meta b, .tags i { font-variant-numeric:tabular-nums; }
+  .wrap { max-width:720px; margin:0 auto; padding:28px 18px 60px; }
+  header h1 { font-size:26px; margin:0 0 6px; }
+  header .sub { color:var(--dim); font-size:13px; margin:0 0 4px; }
+  header .hint { color:var(--dim); font-size:13px; margin:14px 0 0; }
+  .bloghead { margin:34px 0 12px; font-size:14px; font-weight:600;
+               color:var(--dim); }
+  .bloghead span { border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px;
+           overflow:hidden; margin:0 0 18px; }
+  .cover { display:block; width:100%; aspect-ratio:16/10; object-fit:cover;
+            background:#ddd; }
+  /* 2026-11-10：无题图不再占 16/10 大块（一条 60px 窄带即可），
+     真图仍按 16/10。无图卡片不留大片空场。 */
+  .cover.ph { display:flex; align-items:center; justify-content:flex-start;
+               aspect-ratio:auto; height:60px; padding:0 18px; }
+  .cover.ph span { color:rgba(250,249,244,.9); font-size:13px;
+                    font-weight:600; letter-spacing:.02em; }
+  .body { padding:16px 18px 18px; }
+  .meta { display:flex; align-items:center; gap:10px; color:var(--dim); font-size:12px; }
+  .meta b { display:inline-flex; align-items:center; justify-content:center;
+             min-width:24px; padding:0 7px; height:22px; border-radius:11px; background:var(--pill);
+             color:var(--tx); font-weight:600; font-size:12px; letter-spacing:.03em; }
+  .meta .stk { font-style:normal; font-size:12px; color:var(--dim);
+                border:1px solid var(--line); border-radius:4px;
+                padding:0 5px; line-height:17px; }
+  h2 { font-size:20px; line-height:1.4; margin:8px 0 8px; }
+  h2 a { color:inherit; text-decoration:none; }
+  h2 a:hover { color:var(--accent); }
+  .body p { margin:0 0 12px; color:var(--tx); opacity:.86; font-size:15px; }
+  .take { list-style:none; margin:0 0 12px; padding:0; }
+  .take li { position:relative; padding-left:15px; margin:0 0 6px;
+              font-size:14.5px; line-height:1.62; color:var(--tx); opacity:.92; }
+  .take li::before { content:""; position:absolute; left:1px; top:.68em;
+                      width:6px; height:1px; background:var(--accent); opacity:.5; }
+  .quote { margin:0 0 14px; padding:1px 0 1px 13px;
+            border-left:2px solid var(--line); }
+  .quote blockquote { margin:0; font-size:14.5px; line-height:1.66; color:var(--dim); }
+  .quote figcaption { margin-top:5px; font-size:13px; line-height:1.6; color:var(--dim);
+                       opacity:.82; }
+  .tags i { font-style:normal; font-size:12px; color:var(--dim); background:var(--pill);
+             border-radius:999px; padding:3px 9px; margin-right:6px; }
+  footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--line);
+            color:var(--dim); font-size:13px; line-height:1.9; }
+  footer code { background:var(--pill); border-radius:5px; padding:1px 6px;
+                 font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  /* —— 合刊注入：一言章 —— */  .qy { margin:0; padding:56px 24px 52px; background:var(--card);
+        border-bottom:1px solid var(--line); text-align:center; }
+  .qy .rule { width:44px; height:2px; margin:0 auto 30px;
+              background:linear-gradient(90deg,#c9a227,#8a6a12); }
+  .qy p { margin:0 auto; max-width:30em; color:var(--tx);
+          font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+          font-size:21px; line-height:2; letter-spacing:.02em; }
+  .qy .dot { width:5px; height:5px; border-radius:50%; margin:30px auto 0;
+             background:#c9a227; }
+  .dg-chap { margin:44px 0 4px; font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+             font-size:13px; color:var(--dim); }
+  .dg-chap::after { content:""; display:block; width:100%; height:1px;
+                    background:var(--line); margin-top:9px; }
+
+
+  /* —— 合刊注入：稍后读整理 —— */
+  .rdsum { margin:38px 0 0; }
+  .rdsum .dg-chap { margin-top:0; }
+  .rdline { margin:0 0 8px; font-size:14px; line-height:1.75; color:var(--dim); }
+</style>
+</head>
+<body>
+<section class="qy">
+  <div class="rule"></div>
+  <p>Pay attention to your body's hunger signals and choose nutritious snacks that fuel you rather than drain your energy.<br>注意身体的饥饿信号，选那些给你能量、而不是消耗你的零食。<br>—— The Simplicity Habit</p>
+  <div class="dot"></div>
+</section>
+
+<div class="wrap">
+<header>
+  <h1>每日博客 · 2026.12.10</h1>
+  <p class="sub">本章 3 篇 · 谨供翻看</p>
+  <p class="hint">点标题看原文。回编号即可：<code>B101-2</code>，1 已读不收藏、2 已读并收藏、3 未读先留着。</p>
+</header>
+<p class="dg-chap">博客</p>
+<div class="bloghead"><span>The Simplicity Habit</span></div>
+<article class="card">
+  <img class="cover" src="../assets/issue/blog/2026-12-10T1151-wb-01.jpg" alt="">
+  <div class="body">
+    <div class="meta"><b>B101</b><span>2026-12-10</span></div>
+    <h2><a href="https://thesimplicityhabit.com/clutter-tolerance-when-have-too-much/" target="_blank" rel="noopener">杂乱容忍度：三条自测，判断家里东西是不是已经太多</a></h2>
+    <p>职业整理师讲怎么判断自己的「杂乱上限」，以及四条平时压住杂物的做法。</p>
+    <ul class="take"><li>用「找不到东西、开始重复购买」判断是否超线，不必数件数。</li><li>想买的非必需品先压 48 小时再决定，多数冲动会自己过去。</li><li>给每件要留的东西定一个固定的家，减少落在台面上的量。</li></ul>
+    <figure class="quote"><blockquote>When your space is cluttered, studies have shown it increases your cortisol levels, leaving you agitated, stressed, and anxious.</blockquote><figcaption>研究显示，空间一旦杂乱，皮质醇水平就会升高，人随之烦躁、紧张、焦虑。</figcaption></figure>
+    <div class="tags"><i>极简</i><i>生活</i><i>博客</i></div>
+  </div>
+</article>
+<article class="card">
+  <img class="cover" src="../assets/issue/blog/2026-12-10T1151-wb-02.jpg" alt="" loading="lazy" decoding="async">
+  <div class="body">
+    <div class="meta"><b>B102</b><span>2026-12-09</span></div>
+    <h2><a href="https://thesimplicityhabit.com/7-simple-habits-for-a-happier-holiday-season/" target="_blank" rel="noopener">七个简单习惯，让节日季过得不那么赶</a></h2>
+    <p>七条可照做的小习惯：感恩三件事、每天动一动、拒绝排满、留出无屏时间。</p>
+    <ul class="take"><li>每天早上写（或默念）三件值得感激的小事。</li><li>每晚花几分钟先定第二天最重要的两三件事，再睡。</li><li>睡前留一段不碰屏幕的时间，换成书、手写或聊天。</li><li>对不想去的聚会直接说不，预算不够就不交换礼物。</li></ul>
+    <figure class="quote"><blockquote>And stop when you feel satisfied – not overly full.</blockquote><figcaption>吃到满足就停，别吃到过饱。</figcaption></figure>
+    <div class="tags"><i>生活</i><i>健康</i><i>博客</i></div>
+  </div>
+</article>
+<div class="bloghead"><span>主唱死了</span></div>
+<article class="card">
+  <div class="cover ph" style="background:#2b2926"><span>无题图</span></div>
+  <div class="body">
+    <div class="meta"><b>B103</b><span>2026-12-09</span></div>
+    <h2><a href="https://zhuchangsile.xyz/digger-brief-2026-12-09" target="_blank" rel="noopener">掘墓晚报 · Scotch Rolex 新专辑，Movement Festival 2027 首批名单，TG50 五十周年｜2026-12-09</a></h2>
+    <p>十来条音乐资讯：Scotch Rolex 新专辑、Movement 2027 首批阵容、Vevo 将停运等。</p>
+    <ul class="take"><li>记下 Movement 2027 档期：5 月 29–31，底特律 Hart Plaza，首批阵容已公布。</li><li>把 NPR Music 2026 年度 50 首单曲收进年末补听清单。</li><li>Vevo 的销售与视频业务 3 月 30 日前停运，旧视频此后仍只在 YouTube 上找。</li></ul>
+    <figure class="quote"><blockquote>共识之所以难寻，会不会并非因为供给过剩，而是因为高手太多？</blockquote></figure>
+    <div class="tags"><i>音乐</i><i>博客</i></div>
+  </div>
+</article>
+<section class="rdsum">
+<p class="dg-chap">稍后读整理</p>
+<p class="rdline">已读待分类 0 条，本轮跳过。</p>
+<p class="rdline">收件箱 13 条标签本就在词表内、标题已是「中文（原文：…）」，未动；13 张封面仍取不到（Substack / Google Arts 本机不通），留空不拿站标顶替，列待确认。</p>
+<p class="rdline">博客收件箱今日入库 3 条，即本刊 B101–B103。</p>
+</section>
+<footer>
+  博客收件箱里一共还有 10 条未读。<br>
+  1 移入 Trash · 2 按内容归集 · 3 移到主收件箱
+</footer>
+</div>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body>
+</html>
