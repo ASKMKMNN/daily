@@ -1,13 +1,13 @@
 /* 公开栏目列表按期号日期分组，并在本机记下点开过的稿。
  * 不改期号 HTML。栏目 index 由 pub.py 重建，须在模板 </body> 前保留本脚本。
- * 图鉴 / 周末是密文，这里不请求、不解析。首页不加载本脚本。
+ * 图鉴是密文，这里不请求、不解析。首页不加载本脚本。
  * /daily/read.html 也加载本脚本：正文用 iframe 打开原期号页，「往期」列出该栏目全部期号。 */
 (function () {
   var KEY = "daily-read:v1";
-  var ISSUE = /(?:^|\/)(wubao|wanbao|blog)\/(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([a-z]{2})\.html$/;
+  var ISSUE = /(?:^|\/)(wubao|wanbao|blog|weekly)\/(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([a-z]{2})\.html$/;
   var REL = /^(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([a-z]{2})\.html$/;
-  var PATH = /^(wubao|wanbao|blog)\/(\d{4}-\d{2}-\d{2}T\d{4}-[a-z]{2}\.html)$/;
-  var COLS = { wubao: "午报", wanbao: "晚报", blog: "每日博客" };
+  var PATH = /^(wubao|wanbao|blog|weekly)\/(\d{4}-\d{2}-\d{2}T\d{4}-[a-z]{2}\.html)$/;
+  var COLS = { wubao: "午报", wanbao: "晚报", blog: "博客", weekly: "影视推荐" };
   var NARROW = "(max-width: 759px)";
   var off = false;
   var currentCol = "";
@@ -140,7 +140,7 @@
   }
 
   function knownCol() {
-    var m = /\/(wubao|wanbao|blog)(?:\/|$)/.exec(location.pathname);
+    var m = /\/(wubao|wanbao|blog|weekly)(?:\/|$)/.exec(location.pathname);
     if (m) document.body.setAttribute("data-col", m[1]);
   }
 

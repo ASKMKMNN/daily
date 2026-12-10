@@ -2,375 +2,118 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<script>/* 分享模式：非完整模式不开放加密栏目 */try{if((localStorage.getItem("daily-mode")||"share")!=="full"){location.replace("/daily/")}}catch(e){location.replace("/daily/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#181817">
-<meta name="robots" content="noindex, nofollow">
-<title>周末推荐 · 每日情报</title>
+<title>影视推荐 · 每日情报</title>
 <style>
   :root { color-scheme: dark; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #c8c5bc; outline-offset: 3px; border-radius: 4px; }
-  #gate {
-    background: #181817; color: #e8e6e1;
+  html, body { overflow-x: clip; }
+  a:focus-visible { outline: 2px solid #c8c5bc; outline-offset: 3px; border-radius: 4px; }
+  body {
+    background: #181817;
+    color: #e8e6e1;
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    padding: 40px 20px;
+    min-height: 100vh;
+    padding: 48px 20px;
   }
-  #gate .gate { width: 100%; max-width: 380px; }
-  #gate h1 { font-size: 21px; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px; }
-  #gate .tip { color: #8a877f; font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
-  #gate input {
-    width: 100%; padding: 14px 16px; font-size: 16px;
-    background: #22221f; color: #e8e6e1;
-    border: 1px solid #33322e; border-radius: 12px;
-    font-family: inherit; outline: none;
+  .hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 22px 0 36px;
   }
-  #gate input:focus { border-color: #55534a; outline: 2px solid #55534a; outline-offset: 2px; }
-  #gate button[type=submit] {
-    width: 100%; margin-top: 12px; padding: 14px;
-    background: #2c2b27; color: #e8e6e1; border: 1px solid #3d3c35;
-    border-radius: 12px; font-size: 15px; font-family: inherit; cursor: pointer;
-    transition: border-color .15s ease;
+  .hero img { width: 100%; height: 200px; object-fit: cover; display: block; opacity: .55; }
+  .hero .hero-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px 26px;
+    background: linear-gradient(180deg, rgba(24,24,23,0) 30%, rgba(24,24,23,.85) 100%);
   }
-  #gate button[type=submit]:hover { border-color: #6a6860; }
-  #gate button[type=submit]:disabled { opacity: .45; cursor: default; }
-  #gate .msg { margin-top: 16px; font-size: 13px; min-height: 20px; color: #c98d7d; }
-  #gate a.back { display: inline-block; margin-top: 28px; color: #8a877f; text-decoration: none; font-size: 13px; }
-  #gate a.back:hover { color: #c8c5bc; }
+  .hero h1 { font-size: 26px; letter-spacing: 2px; margin: 0; }
+  .hero p { margin: 6px 0 0; color: #c8c5bc; font-size: 14px; }
+  @media (max-width: 640px) { .hero img { height: 150px; } }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  a.back { color: #8a877f; text-decoration: none; font-size: 14px; }
+  a.back:hover { color: #c8c5bc; }
+  h1 { font-size: 26px; margin: 18px 0 6px; }
+  .sub { color: #8a877f; font-size: 14px; margin-bottom: 36px; }
 
-  :root { color-scheme: dark; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; background: #181817; color: #e8e6e1; }
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #c8c5bc; outline-offset: 3px; }
-  #reader-app { height: 100%; display: flex; flex-direction: column; min-height: 0; }
-  .reader-bar {
-    flex: none; height: 48px; display: flex; align-items: center; gap: 12px;
-    padding: 0 14px; background: #181817; border-bottom: 1px solid #33322e;
-    position: relative; z-index: 30;
+  a.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: #22221f;
+    border: 1px solid #33322e;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s ease, transform .15s ease;
   }
-  .reader-home { flex: none; color: #8a877f; text-decoration: none; font-size: 14px; }
-  .reader-home:hover { color: #c8c5bc; }
-  .reader-col {
-    margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-    white-space: nowrap; text-align: right; font-size: 15px; font-weight: 600;
-    letter-spacing: 1px; line-height: 1.2;
+  a.item:hover { border-color: #55534a; transform: translateY(-2px); }
+  a.item h2 { font-size: 17px; font-weight: 600; }
+  a.item span { color: #8a877f; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .newest { border-color: #55534a; }
+  .newest h2::after {
+    content: "最新";
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #c8c5bc;
+    border: 1px solid #3d3c35;
+    border-radius: 999px;
+    padding: 2px 8px;
+    vertical-align: 2px;
   }
-  .reader-toggle {
-    flex: none; font: inherit; font-size: 13px; line-height: 1.35; color: #e8e6e1;
-    background: transparent; border: 1px solid rgba(232,230,225,.28);
-    border-radius: 999px; padding: 4px 12px; cursor: pointer;
-  }
-  .reader-toggle:hover { border-color: #55534a; }
-  .reader-toggle[aria-expanded="true"] { border-color: #c8c5bc; background: #22221f; }
-  .reader-body { flex: 1; min-height: 0; display: flex; position: relative; background: #181817; }
-  .reader-backdrop { display: none; }
-  #reader-side {
-    width: 280px; flex: none; min-height: 0; display: flex; flex-direction: column;
-    background: #181817; border-right: 1px solid #33322e;
-  }
-  #reader-side[hidden] { display: none !important; }
-  .reader-side-head {
-    flex: none; display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; padding: 12px 12px 10px; color: #e8e6e1;
-    font-size: 14px; font-weight: 600; letter-spacing: 1px;
-  }
-  #reader-close {
-    font: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0;
-    color: #8a877f; background: transparent; border: 0; padding: 4px 2px; cursor: pointer;
-  }
-  #reader-close:hover { color: #c8c5bc; }
-  .reader-list { flex: 1; min-height: 0; overflow: auto; padding: 0 12px 12px; overscroll-behavior: contain; }
-  #reader-app .reader-list .day { margin: 14px 0 8px; font-size: 13px; font-weight: 600; color: #c8c5bc; }
-  #reader-app .entry .item {
-    display: flex; align-items: center; background: #22221f; border: 1px solid #33322e;
-    border-radius: 10px; padding: 10px 12px; margin: 0 0 8px;
-    text-decoration: none; color: inherit; min-width: 0;
-  }
-  #reader-app .entry .item h2 {
-    font-size: 14px; font-weight: 600; line-height: 1.35;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  #reader-app .entry .item:hover { border-color: #55534a; }
-  #reader-app .entry .item.is-active { border-color: #e8e6e1; background: #2a2926; }
-  #reader-app .entry.is-read .item h2 { color: #c8c5bc; }
-  .reader-note { color: #8a877f; font-size: 14px; line-height: 1.6; padding: 4px 2px 8px; }
-  .reader-all {
-    flex: none; display: block; text-align: center; padding: 14px 12px;
-    color: #c8c5bc; text-decoration: none; border-top: 1px solid #33322e; font-size: 14px;
-  }
-  .reader-all:hover { color: #e8e6e1; }
-  #reader-frame { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: #181817; }
-  #reader-frame[hidden] { display: none !important; }
-  .reader-empty {
-    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-    color: #8a877f; font-size: 15px; padding: 24px;
-  }
-  .reader-empty[hidden] { display: none !important; }
-  .reader-empty a { color: #c8c5bc; }
-  @media (max-width: 759px) {
-    #reader-side {
-      position: fixed; z-index: 21; top: 48px; bottom: 0; left: 0;
-      width: min(86vw, 320px); border-right: 1px solid #33322e;
-      box-shadow: 8px 0 24px rgba(0,0,0,.45);
-    }
-    .reader-backdrop:not([hidden]) {
-      display: block; position: fixed; z-index: 20; top: 48px; right: 0; bottom: 0;
-      left: min(86vw, 320px); background: rgba(0,0,0,.45); border: 0; padding: 0; cursor: pointer;
-    }
-  }
-  [hidden] { display: none !important; }
+  .none { color: #8a877f; font-size: 14px; }
+
 </style>
+<link rel="icon" type="image/png" sizes="48x48" href="/daily/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/daily/favicon-32.png">
+<link rel="apple-touch-icon" href="/daily/apple-touch-icon.png">
+<link rel="manifest" href="/daily/manifest.json">
+<meta name="theme-color" content="#181817">
 </head>
 <body>
-
-  <div id="gate">
-    <div class="gate">
-      <h1>这一期要密码</h1>
-      <p class="tip">内容是加密存放的，密码对了才解得开。这台设备记 30 天，期间不用再输。</p>
-      <form id="f">
-        <input id="pw" type="password" autocomplete="current-password" placeholder="密码" required>
-        <button id="go" type="submit">打开</button>
-      </form>
-      <p class="msg" id="msg"></p>
-      <a class="back" href="../">← 返回首页</a>
+  <div class="wrap">
+    <a class="back" href="../">← 返回首页</a>
+    <div class="hero">
+      <img src="../assets/card-weekly.jpg" alt="影视推荐">
+      <div class="hero-text">
+        <h1>影视推荐</h1>
+        <p>每周五更新，最新一期在最上面</p>
+      </div>
     </div>
+    <a class="item newest" href="2026-12-04T1455-lg.html">
+      <h2>2026-12-04 影视推荐</h2>
+      <span>灵光 14:55</span>
+    </a>
+    <a class="item" href="2026-12-04T1100-lg.html">
+      <h2>2026-12-04 影视推荐</h2>
+      <span>灵光 11:00</span>
+    </a>
+    <a class="item" href="2026-11-27T1127-wb.html">
+      <h2>2026-11-27 影视推荐</h2>
+      <span>WB 11:27</span>
+    </a>
+    <a class="item" href="2026-11-20T1117-wb.html">
+      <h2>2026-11-20 影视推荐</h2>
+      <span>WB 11:17</span>
+    </a>
+    <a class="item" href="2026-11-20T1053-gb.html">
+      <h2>2026-11-20 影视推荐</h2>
+      <span>Grok 10:53</span>
+    </a>
+    <a class="item" href="2026-11-13T1100-gb.html">
+      <h2>2026-11-13 影视推荐</h2>
+      <span>Grok 11:00</span>
+    </a>
   </div>
-
-  <div id="reader-app" hidden>
-    <header class="reader-bar">
-      <a class="reader-home" href="../">← 返回</a>
-      <button type="button" id="reader-toggle" aria-expanded="false" aria-controls="reader-side">往期</button>
-      <h1 class="reader-col" id="reader-col"></h1>
-    </header>
-    <div class="reader-body">
-      <button type="button" id="reader-backdrop" class="reader-backdrop" hidden aria-label="关闭往期"></button>
-      <aside id="reader-side" aria-label="往期" hidden>
-        <div class="reader-side-head">
-          <span>往期</span>
-          <button type="button" id="reader-close">关闭</button>
-        </div>
-        <div id="reader-list" class="reader-list"></div>
-        <a id="reader-all" class="reader-all" href="./list.html">查看全部</a>
-      </aside>
-      <p id="reader-empty" class="reader-empty" hidden>这一栏还没有期号。 <a href="../">回首页</a></p>
-      <iframe id="reader-frame" title="本期正文" hidden></iframe>
-    </div>
-  </div>
-<script>
-(function () {
-  var DATA = "B0v34HvXF99C0y2yidPueyJtVAONvFFjGRwGgSNgWv1NJrywhm/qZXBakZUVjGyJV0rq0IlbnZNZKLiFi0KP/mc2AAZDrcTplFUtyUoT2WX0cBF2N9kpjonLkJJ5HWL+YYS+qbKBw7wrkale4M2dVsMUm8KawUYhCu9T+jjMEykGNPvJ60TobgQqHgsbRZwVlg9u9Nsz9ttKHRTmWk/y7QImKQambY7Ej0CeC0AjIeTEVrNrtLtAVmCfSUZhs/XX0C+FLxTXDt+zgpsS489ybzCtPHCaQx1T3X25e6PmWpTKpT7lTQ0rYYCfrUpUenNAguUf+1rDfiNgZ7XkIzkxi2jRoHF8b7FwSne7dtN7C7bTrQmHc6HiJY31AWkS0ZCaYF2n+TeJqbFk+iEDLq/xbQcditTT2O6L2S+eqDotjXmDy5c7zepLXguAt02MkKQC8pBF3SxeZlxHwJMwTvOZ00fi7auZVBhZK1uSZHeRRj3SG2Y/ZKMvUuhgYKSCnoUdtUyfw7Xoo74+grkC9NvibV96DUW/d4mFJpsRR2PEhP17npgZ0NM0+4ZeF03s6KVIyKqkWe4N+2GyOScrP7M9sV3K3jsmcQIH4ItK0DT4Pf+Uq9VGB8lPldPJV9Sn3Zokuntfvk8iX9pn6QgZTOMIx5TdSMtEEJrZOvGa6koCtQR0+xTicCwIuxFU+oX7O4LpdrnIxLzjHh6k4P/NrFf5DxDGHrBGvY7yht/EEpcGCk0lv2yDJUBTp05TIW4iiw2OLYo2V94Odm42bprlFed42amnLyQKfrYJDi12eA5+Zk5LiZu20sZxro7OyowuaUwNUpOOV8id5da2Boq6dMpyyiBLWBdVb58jeSrq+C0XIVI4/n6dapZmKQGOYq0KrhMQGSJDTu3cpx2MuOdWYqJ/6DwU4sQD8Skjk677XjESkoWybrGnqfO9h7IzkDcTstsvKFLQOK1y0Yv1";
-  var COL = "weekly";
-  var NAME = "周末推荐";
-  var SLOT = 'daily-key:v2';
-  var TTL = 2592000000;
-  var ITER = 120000;
-  var READ = 'daily-read:v1';
-  var gate = document.getElementById('gate');
-  var app = document.getElementById('reader-app');
-  var frame = document.getElementById('reader-frame');
-  var empty = document.getElementById('reader-empty');
-  var listBox = document.getElementById('reader-list');
-  var label = document.getElementById('reader-col');
-  var msg = document.getElementById('msg');
-  var btn = document.getElementById('go');
-  var key = null, items = [], cur = '', boot = false;
-
-  function b64(s) {
-    var bin = atob(s), out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function today() {
-    var t = new Date(Date.now() + 8 * 3600 * 1000);
-    return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate();
-  }
-  function dayText(it) {
-    // 与公开三栏 reader.js 一致：同年只写「11月20日」，跨年才带年份。
-    var y = Math.floor(today() / 10000);
-    return it.y === y ? it.m + '月' + it.d + '日' : it.y + '年' + it.m + '月' + it.d + '日';
-  }
-  function readMap() {
-    try {
-      var o = JSON.parse(localStorage.getItem(READ) || '{}');
-      return o && typeof o === 'object' ? o : {};
-    } catch (e) { return {}; }
-  }
-  function markRead(p) {
-    try {
-      var m = readMap();
-      if (!m[p]) { m[p] = 1; localStorage.setItem(READ, JSON.stringify(m)); }
-    } catch (e) {}
-  }
-  function keyFrom(pass, salt) {
-    return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
-      .then(function (base) {
-        return crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' },
-          base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
-      });
-  }
-  function saveKey(k) {
-    return crypto.subtle.exportKey('raw', k).then(function (raw) {
-      var s = '', u = new Uint8Array(raw);
-      for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
-      localStorage.setItem(SLOT, JSON.stringify({ k: btoa(s), t: Date.now() }));
-    });
-  }
-  function drawList() {
-    while (listBox.firstChild) listBox.removeChild(listBox.firstChild);
-    if (!items.length) {
-      var p = document.createElement('p');
-      p.className = 'reader-note';
-      p.textContent = '这一栏还没有期号';
-      listBox.appendChild(p);
-      return;
-    }
-    var map = readMap(), groups = [], by = {};
-    items.forEach(function (it) {
-      var k = it.y * 10000 + it.m * 100 + it.d;
-      if (!by[k]) { by[k] = { it: it, list: [] }; groups.push(by[k]); }
-      by[k].list.push(it);
-    });
-    groups.forEach(function (g) {
-      var h = document.createElement('h2');
-      h.className = 'day';
-      h.textContent = dayText(g.it);
-      listBox.appendChild(h);
-      g.list.forEach(function (it) {
-        var entry = document.createElement('div');
-        entry.className = 'entry' + (map[COL + '/' + it.f] ? ' is-read' : '');
-        var a = document.createElement('a');
-        a.className = 'item' + (it.f === cur ? ' is-active' : '');
-        a.href = './index.html#' + it.f;
-        if (it.f === cur) a.setAttribute('aria-current', 'page');
-        var h2 = document.createElement('h2');
-        h2.textContent = it.label || it.f;
-        a.appendChild(h2);
-        if (it.title) a.setAttribute('title', it.title);
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          setOpen(false);
-          if (it.f !== cur) location.hash = it.f;
-        });
-        entry.appendChild(a);
-        listBox.appendChild(entry);
-      });
-    });
-  }
-  function setOpen(open) {
-    var side = document.getElementById('reader-side');
-    var tg = document.getElementById('reader-toggle');
-    var bd = document.getElementById('reader-backdrop');
-    if (!side || !tg) return;
-    side.hidden = !open;
-    tg.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (bd) bd.hidden = !open || !window.matchMedia('(max-width: 759px)').matches;
-    if (!open) return;
-    var act = side.querySelector('.item.is-active');
-    if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest' });
-  }
-  function showEmpty() {
-    if (frame) frame.hidden = true;
-    if (empty) empty.hidden = false;
-    label.textContent = NAME;
-  }
-  function openIssue(file) {
-    var it = null;
-    for (var i = 0; i < items.length; i++) if (items[i].f === file) it = items[i];
-    if (!it) { showEmpty(); return; }
-    cur = file;
-    label.textContent = NAME;
-    empty.hidden = true;
-    frame.hidden = false;
-    drawList();
-    markRead(COL + '/' + file);
-    fetch('./' + file, { cache: 'no-store' })
-      .then(function (r) { return r.text(); })
-      .then(function (shell) {
-        var m = /var DATA = "([^"]+)"/.exec(shell);
-        if (!m) throw new Error('no data');
-        var raw = b64(m[1]);
-        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(16, 28) }, key, raw.slice(28));
-      })
-      .then(function (plain) {
-        var html = new TextDecoder().decode(plain);
-        html = html.replace('</body>', "<script>\nwindow.__DAILY_BOOT = function (K) {\n  window.__DAILY_KEY = K;\n  var imgs = Array.prototype.slice.call(document.querySelectorAll('img[data-enc]'));\n  function load(img) {\n    var p = img.getAttribute('data-enc');\n    fetch(p).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {\n      var d = new Uint8Array(buf);\n      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, K, d.slice(12));\n    }).then(function (plain) {\n      img.src = URL.createObjectURL(new Blob([plain], { type: 'image/webp' }));\n      img.removeAttribute('data-enc');\n    })['catch'](function (e) { console.warn('img fail', p, e); });\n  }\n  function all() { imgs.forEach(function (i) { if (i.getAttribute('data-enc')) load(i); }); }\n  try {\n    if ('IntersectionObserver' in window) {\n      var io = new IntersectionObserver(function (es) {\n        es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); load(en.target); } });\n      }, { rootMargin: '800px 0px' });\n      imgs.forEach(function (i) { io.observe(i); });\n      setTimeout(all, 1200);\n    } else { all(); }\n  } catch (e) { all(); }\n};\n<\/script>" + '</body>');
-        frame.onload = function () {
-          try {
-            var w = frame.contentWindow;
-            if (w && w.__DAILY_BOOT) w.__DAILY_BOOT(key);
-            if (w && w.document && w.document.title) document.title = w.document.title;
-            w.scrollTo(0, 0);
-          } catch (e) {}
-        };
-        frame.srcdoc = html;
-      })
-      ['catch'](function () {
-        try { localStorage.removeItem(SLOT); } catch (e) {}
-        frame.hidden = true;
-        empty.hidden = false;
-        empty.textContent = '这一期打不开，请回首页重进。';
-      });
-  }
-  function enter(manifest) {
-    items = manifest.issues || [];
-    gate.hidden = true;
-    app.hidden = false;
-    label.textContent = NAME;
-    drawList();
-    var want = (location.hash || '').slice(1);
-    openIssue(want && items.some(function (i) { return i.f === want; }) ? want : (items[0] && items[0].f) || '');
-    window.addEventListener('hashchange', function () {
-      var f = (location.hash || '').slice(1);
-      if (f && f !== cur) openIssue(f);
-    });
-  }
-  function decryptManifest(k) {
-    var raw = b64(DATA);
-    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(16, 28) }, k, raw.slice(28))
-      .then(function (plain) { return JSON.parse(new TextDecoder().decode(plain)); });
-  }
-  function unlockWith(k) {
-    key = k;
-    return decryptManifest(k).then(function (m) { enter(m); });
-  }
-
-  document.getElementById('f').addEventListener('submit', function (e) {
-    e.preventDefault();
-    btn.disabled = true;
-    msg.textContent = '解开中…';
-    var raw = b64(DATA);
-    keyFrom(document.getElementById('pw').value, raw.slice(0, 16))
-      .then(function (k) { return unlockWith(k).then(function () { return saveKey(k); }); })
-      ['catch'](function () { msg.textContent = '密码不对。'; btn.disabled = false; });
-  });
-
-  (function restore() {
-    var saved = localStorage.getItem(SLOT), o;
-    if (!saved) return;
-    try { o = JSON.parse(saved); } catch (e) { localStorage.removeItem(SLOT); return; }
-    if (!o || !o.k || !o.t || Date.now() - o.t > TTL) { localStorage.removeItem(SLOT); return; }
-    crypto.subtle.importKey('raw', b64(o.k), { name: 'AES-GCM' }, true, ['decrypt'])
-      .then(unlockWith)
-      .then(function () { localStorage.setItem(SLOT, JSON.stringify({ k: o.k, t: Date.now() })); })
-      ['catch'](function () { localStorage.removeItem(SLOT); });
-  })();
-
-  var tg = document.getElementById('reader-toggle');
-  var cl = document.getElementById('reader-close');
-  var bd = document.getElementById('reader-backdrop');
-  if (tg) tg.addEventListener('click', function () { setOpen(tg.getAttribute('aria-expanded') !== 'true'); });
-  if (cl) cl.addEventListener('click', function () { setOpen(false); if (tg) tg.focus(); });
-  if (bd) bd.addEventListener('click', function () { setOpen(false); if (tg) tg.focus(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    var side = document.getElementById('reader-side');
-    if (side && !side.hidden) { setOpen(false); if (tg) tg.focus(); }
-  });
-})();
-</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
 </body>
 </html>

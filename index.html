@@ -90,8 +90,9 @@
     object-position: center 42%;
     display: block;
   }
-  .card:nth-child(2) img { object-position: center 84%; }
-  .card:nth-child(3) img { object-position: center 18%; }
+  /* 卡片顺序会变，配图裁切按栏目锚定，不跟 nth-child 走（2026-12-10 调序） */
+  .card[href="wanbao/"] img { object-position: center 84%; }
+  .card[href="tujian/"] img { object-position: center 18%; }
   .card .body {
     position: absolute;
     left: 0;
@@ -196,7 +197,7 @@
     <img src="assets/hero.jpg" alt="英伟达 Rubin GPU 渲染图">
     <div class="hero-text">
       <h1>每日情报</h1>
-      <p>午报 · 晚报 · <span data-private>图鉴 · </span>博客<span data-private> · 周末推荐</span> · 读书归档</p>
+      <p>午报 · 晚报 · 博客 · 影视推荐 · <span data-private>图鉴 · </span>读书归档</p>
     </div>
   </div>
 
@@ -224,27 +225,27 @@
         <span class="tag"></span>
       </div>
     </a>
+    <a class="card" href="blog/">
+      <img src="assets/card-blog4.jpg" alt="摊开的书">
+      <div class="body">
+        <h2>博客</h2>
+        <p>每天一篇值得读完的。</p>
+        <span class="tag"></span>
+      </div>
+    </a>
+    <a class="card" href="weekly/">
+      <img src="assets/card-weekly.jpg" alt="周末的沙发与咖啡">
+      <div class="body">
+        <h2>影视推荐</h2>
+        <p>每周五出刊，影视、游戏、折扣一站看完。</p>
+        <span class="tag"></span>
+      </div>
+    </a>
     <a class="card" href="tujian/" data-private>
       <img src="assets/card-tujian.jpg" alt="Julia Fox 街拍">
       <div class="body">
         <h2>每日图鉴</h2>
         <p>每天的图鉴合集，一期不落。</p>
-        <span class="tag"></span>
-      </div>
-    </a>
-    <a class="card" href="blog/">
-      <img src="assets/card-blog4.jpg" alt="摊开的书">
-      <div class="body">
-        <h2>每日博客</h2>
-        <p>每天一篇值得读完的。</p>
-        <span class="tag"></span>
-      </div>
-    </a>
-    <a class="card" href="weekly/" data-private>
-      <img src="assets/card-weekly.jpg" alt="周末的沙发与咖啡">
-      <div class="body">
-        <h2>周末推荐</h2>
-        <p>每周五出刊，管住七天看什么玩什么。</p>
         <span class="tag"></span>
       </div>
     </a>
@@ -263,8 +264,8 @@
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
 <script>
 (function () {
-  var PUBLIC = { "wubao/": 1, "wanbao/": 1, "blog/": 1 };
-  var META = { "tujian/": 1, "weekly/": 1 };
+  var PUBLIC = { "wubao/": 1, "wanbao/": 1, "blog/": 1, "weekly/": 1 };
+  var META = { "tujian/": 1 };
   var NONE = "";
   var HREF = /^(?:\.\/)?(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([A-Za-z0-9]+)\.html$/;
 

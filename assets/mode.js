@@ -1,8 +1,9 @@
 /* 每日情报站 · 分享模式（2026-11-25）
-   目的：把站点链接发给家人 / 同事时，看不到加密两栏（每日图鉴、周末推荐）。
+   目的：把站点链接发给家人 / 同事时，看不到加密栏目（每日图鉴）。
    默认就是分享模式；页脚 2.5 秒内连点 5 下切到完整模式，再连点 5 下切回。
    应急：?full=1 开完整模式，?share=1 复位（仅自己用，不对外宣传）。
-   注意：这是「看不见」，不是「拿不到」——加密两栏仍有密码门。 */
+   注意：这是「看不见」，不是「拿不到」——图鉴仍有密码门。
+   2026-12-10：影视推荐（原周末推荐）已解密公开，不再参与隐藏与直链拦截。 */
 (function () {
   var KEY = "daily-mode";
   var root = document.documentElement;
@@ -30,8 +31,8 @@
   // 3) 分享模式：直链进加密栏目、或用阅读器打开加密栏 → 回首页
   if (mode() !== "full") {
     var p = location.pathname;
-    if (/\/daily\/(tujian|weekly)(\/|$)/.test(p)) { location.replace("/daily/"); return; }
-    if (/\/daily\/read\.html$/.test(p) && /[?&]c=(tujian|weekly)\b/.test(location.search)) {
+    if (/\/daily\/tujian(\/|$)/.test(p)) { location.replace("/daily/"); return; }
+    if (/\/daily\/read\.html$/.test(p) && /[?&]c=tujian\b/.test(location.search)) {
       location.replace("/daily/"); return;
     }
   }
@@ -60,7 +61,7 @@
   function toggle() {
     var next = mode() === "full" ? "share" : "full";
     save(next);
-    toast(next === "full" ? "完整模式：含图鉴、周末推荐" : "分享模式：私密栏目已隐藏");
+    toast(next === "full" ? "完整模式：含每日图鉴" : "分享模式：私密栏目已隐藏");
   }
 
   var host = document.querySelector("footer");
