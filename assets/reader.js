@@ -9,6 +9,12 @@
   var PATH = /^(wubao|wanbao|blog|weekly)\/(\d{4}-\d{2}-\d{2}T\d{4}-[a-z]{2}\.html)$/;
   var COLS = { wubao: "午报", wanbao: "晚报", blog: "博客", weekly: "影视推荐" };
   var NARROW = "(max-width: 759px)";
+  // 2026-12-11：首页午报、晚报两张卡合成「兴趣日报」一个入口。
+  // 阅读器带 ?mix=1 时侧栏把两栏混排（标清午报/晚报），默认打开两栏里最新的一期。
+  // 期号页与两边推送都不动：这里只读 wubao/ 和 wanbao/ 两个列表。
+  var MIX = /[?&]mix=1\b/.test(location.search);
+  var MIX_COLS = ["wubao", "wanbao"];
+  var mixLoaded = false;
   var off = false;
   var currentCol = "";
   var currentFile = "";
@@ -220,7 +226,7 @@
     if (!list) return;
     clearNode(list);
     if (!items.length) {
-      note(list, "这一栏还没有期号");
+      note(list, MIX ? "还没有午报或晚报" : "这一栏还没有期号");
       return;
     }
     var today = beijing(new Date());
@@ -240,8 +246,11 @@
       h.className = "day";
       h.textContent = dayText(g.y, g.m, g.d, today);
       list.appendChild(h);
+      // 同一天里按时刻倒序：混排时午报、晚报可能落在同一天，谁晚谁在上
+      g.items.sort(function (a, b) { return (b.hh * 60 + b.mm) - (a.hh * 60 + a.mm); });
       g.items.forEach(function (it) {
-        var path = col + "/" + it.file;
+        var c = it.col || col;
+        var path = c + "/" + it.file;
         var entry = document.createElement("div");
         entry.className = "entry";
         entry.setAttribute("data-issue", path);
@@ -249,7 +258,7 @@
         a.className = "item";
         a.href = "/daily/" + path;
         var h2 = document.createElement("h2");
-        h2.textContent = it.label;
+        h2.textContent = it.col ? COLS[it.col] + " · " + it.label : it.label;
         a.appendChild(h2);
         if (it.title) a.setAttribute("title", it.title);
         entry.appendChild(a);
@@ -281,6 +290,8 @@
         y: +m[1],
         m: +m[2],
         d: +m[3],
+        hh: hh,
+        mm: mm,
         label: label,
         title: h2 ? h2.textContent.replace(/\s+/g, " ").trim() : ""
       });
@@ -288,10 +299,37 @@
     return out;
   }
 
+  function fetchCol(c) {
+    return fetch("/daily/" + c + "/", { credentials: "same-origin", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("bad");
+        return res.text();
+      })
+      .then(function (html) {
+        if (!html || html.length > 500000) throw new Error("bad");
+        return parseItems(html).map(function (it) { it.col = c; return it; });
+      })
+      .catch(function () { return []; });
+  }
+
   function loadArchive(col) {
     var list = document.getElementById("reader-list");
     var token = ++archiveToken;
     if (list) note(list, "正在载入…");
+    if (MIX) {
+      // 混排：两栏各拉一次，标上栏目名后合并，按日期与时刻倒序。
+      Promise.all(MIX_COLS.map(fetchCol)).then(function (parts) {
+        if (token !== archiveToken) return;
+        var all = [];
+        parts.forEach(function (p) { all = all.concat(p); });
+        all.sort(function (a, b) {
+          return (b.y * 10000 + b.m * 100 + b.d) - (a.y * 10000 + a.m * 100 + a.d) ||
+                 (b.hh * 60 + b.mm) - (a.hh * 60 + a.mm);
+        });
+        renderSide(all, "", currentCol + "/" + currentFile);
+      });
+      return;
+    }
     fetch("/daily/" + col + "/", { credentials: "same-origin", cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("bad");
@@ -306,6 +344,26 @@
         if (token !== archiveToken || col !== currentCol || !list) return;
         note(list, "往期暂时打不开");
       });
+  }
+
+  // 混排入口不带期号时，直接打开两栏里最新的一期。
+  function openLatestMix() {
+    var list = document.getElementById("reader-list");
+    if (list) note(list, "正在载入…");
+    Promise.all(MIX_COLS.map(fetchCol)).then(function (parts) {
+      var all = [];
+      parts.forEach(function (p) { all = all.concat(p); });
+      if (!all.length) { showEmpty(); return; }
+      all.sort(function (a, b) {
+        return (b.y * 10000 + b.m * 100 + b.d) - (a.y * 10000 + a.m * 100 + a.d) ||
+               (b.hh * 60 + b.mm) - (a.hh * 60 + a.mm);
+      });
+      var top = all[0];
+      showIssue(top.col + "/" + top.file, all);
+      if (location.hash !== "#" + top.col + "/" + top.file) {
+        try { history.replaceState(null, "", "#" + top.col + "/" + top.file); } catch (e) {}
+      }
+    });
   }
 
   function syncFrame(url) {
@@ -332,7 +390,7 @@
     if (list) note(list, "从首页打开一期");
   }
 
-  function showIssue(path) {
+  function showIssue(path, preloaded) {
     var m = PATH.exec(path);
     if (!m) return;
     var col = m[1];
@@ -341,9 +399,9 @@
     currentCol = col;
     currentFile = file;
     var label = document.getElementById("reader-col");
-    if (label) label.textContent = COLS[col];
+    if (label) label.textContent = MIX ? "兴趣日报" : COLS[col];
     var all = document.getElementById("reader-all");
-    if (all) all.setAttribute("href", "/daily/" + col + "/");
+    if (all) all.setAttribute("href", MIX ? "/daily/" : "/daily/" + col + "/");
     var frame = document.getElementById("reader-frame");
     var empty = document.getElementById("reader-empty");
     if (frame) frame.hidden = false;
@@ -351,8 +409,21 @@
     var app = readerRoot();
     if (app) app.setAttribute("data-reading", path);
     markRead(path);
-    if (colChanged) loadArchive(col);
-    else highlight(path);
+    if (MIX) {
+      if (preloaded) {
+        mixLoaded = true;
+        renderSide(preloaded, "", path);
+      } else if (!mixLoaded) {
+        mixLoaded = true;
+        loadArchive(col);
+      } else {
+        highlight(path);
+      }
+    } else if (colChanged) {
+      loadArchive(col);
+    } else {
+      highlight(path);
+    }
     syncFrame("/daily/" + path);
   }
 
@@ -437,6 +508,7 @@
     setOpen(false);
     var path = hashPath();
     if (!path) {
+      if (MIX) { openLatestMix(); return; }
       showEmpty();
       return;
     }
