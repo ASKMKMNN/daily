@@ -1,7 +1,7 @@
 {
   "name": "每日情报",
   "short_name": "情报",
-  "description": "兴趣日报 · 博客 · 影视推荐 · 图鉴，每日更新",
+  "description": "兴趣日报 · 每日博客 · 影视推荐 · 图鉴，每日更新",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#181817",

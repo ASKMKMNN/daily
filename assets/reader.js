@@ -7,7 +7,7 @@
   var ISSUE = /(?:^|\/)(wubao|wanbao|blog|weekly)\/(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([a-z]{2})\.html$/;
   var REL = /^(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([a-z]{2})\.html$/;
   var PATH = /^(wubao|wanbao|blog|weekly)\/(\d{4}-\d{2}-\d{2}T\d{4}-[a-z]{2}\.html)$/;
-  var COLS = { wubao: "午报", wanbao: "晚报", blog: "博客", weekly: "影视推荐" };
+  var COLS = { wubao: "午报", wanbao: "晚报", blog: "每日博客", weekly: "影视推荐" };
   var NARROW = "(max-width: 759px)";
   // 2026-12-11：首页午报、晚报两张卡合成「兴趣日报」一个入口。
   // 阅读器带 ?mix=1 时侧栏把两栏混排（标清午报/晚报），默认打开两栏里最新的一期。
