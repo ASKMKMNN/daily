@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兴趣晚报 · 2026.12.12</title>
+<style>
+:root{--bg:#181817;--paper:#201f1e;--tx:#d8d5cf;--dim:#918c83;--line:#2f2e2c;--hot:#ef9205;--cmt:#211f1d;--cmtline:#3a362e}
+html,body{overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+.masthead{border-bottom:2px solid var(--tx);padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.masthead h1{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;letter-spacing:2px}
+.meta{text-align:right;color:var(--dim);font-size:13px;line-height:1.7}
+.editor{margin:22px 0 8px;padding-left:14px;border-left:3px solid var(--hot);color:var(--dim);font-size:14.5px}
+nav.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+.pill{border:1px solid var(--line);background:var(--paper);color:var(--tx);border-radius:999px;padding:6px 13px;font-size:13px;text-decoration:none}
+.pill b{color:var(--hot);margin-left:4px;font-variant-numeric:tabular-nums}
+.pill:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:3px}
+h2.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:22px;margin:34px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.th{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:19px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.th .cnt{color:var(--dim);font-size:14px;font-family:-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tnotes{color:var(--dim);font-size:13px;margin:-6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card-anchor{display:grid}
+#heroCard{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.card.hero{grid-column:1/-1}
+.card.noimg{padding-top:50px}
+.thumb{margin:-16px -16px 12px}
+.card.hero .hero-img{margin:-16px -16px 12px;aspect-ratio:21/9;overflow:hidden}
+.thumb img,.card.hero .hero-img img{width:100%;display:block;object-fit:cover}
+.thumb{aspect-ratio:16/10}
+.thumb img{height:100%}
+.sc{position:absolute;top:14px;left:14px;background:var(--hot);color:#fdfaf3;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2;font-variant-numeric:tabular-nums}
+.nid{position:absolute;top:14px;right:14px;background:var(--paper);border:1px solid var(--line);color:var(--dim);font-size:12px;padding:3px 8px;border-radius:999px;z-index:2;font-variant-numeric:tabular-nums}
+.ct{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.45;margin:2px 0 8px}
+.ct a{color:inherit;text-decoration:none}
+.ct a:hover{text-decoration:underline;text-underline-offset:3px}
+.bline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:12px;color:var(--dim);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
+.bp{border:1px solid var(--cmtline);border-radius:999px;padding:1px 8px;font-size:12px}
+.bp.mul{color:var(--hot)}
+.bp.waive{border-style:dashed}
+.approx{font-weight:700;color:var(--tx)}
+.sum{font-size:14.5px;color:var(--tx)}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.src{display:block;margin-top:10px;font-size:12px;color:var(--dim)}
+.lines{list-style:none;margin-top:6px}
+.lines li{padding:7px 2px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.lid{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px;margin-right:2px}
+.lt{color:inherit;text-decoration:none}
+.lt:hover,.lt.ext:hover{text-decoration:underline;text-underline-offset:3px}
+.lt.ext{font-weight:700}
+a.ext{color:var(--dim);font-size:12px;text-decoration:none}
+a.ext:hover{text-decoration:underline}
+.lsc{float:right;color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;line-height:16px}
+.bp.tiny{font-size:12px}
+.t0none{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;color:var(--dim);font-size:14px;margin-top:12px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:13px}
+details{margin-top:8px}
+@media (max-width:520px){.masthead h1{font-size:32px}.grid{grid-template-columns:1fr}.ct{font-size:17px}}
+@media print{nav.pills{display:none}details{display:none}body{background:#fefefe}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1>兴趣晚报</h1>
+    <div class="meta">2026年12月12日 · 星期六<br>晚报（覆盖当天 10:30 ～ 17:30）<br>全 34 条 · 卡片 18 张 · 6 个主题</div>
+  </header>
+  <p class="editor">编者按：全页最高分是今日精选——「世界最大数码相机」薇拉·鲁宾天文台正式启用，32 亿像素「宇宙电影」开拍，十年巡天瞄准暗物质与近 5 万颗新小行星。第二梯队：国铁澄清积分滚动有效期不清零（×1.1 后 88）、《007：初露锋芒》销量破 500 万、Anthropic 219 种情景推演指向 2028 年底 AI 超越顶尖专家。Tier 0 四家（苹果、索尼、DeepSeek、国内个人助手）窗口内均无产品级节点。出卡口径（评分标准 §3）：每主题前 3 名出卡、全页其余 ≥84 出卡，旅行 ×1.1。所有入选 URL 已逐条核验；午报已报事件未重复收录。</p>
+  <nav class="pills"><a class="pill" href="#t-科技/AI">科技/AI<b>12</b></a><a class="pill" href="#t-游戏">游戏<b>7</b></a><a class="pill" href="#t-开源热议">开源热议<b>6</b></a><a class="pill" href="#t-数码消费">数码消费<b>3</b></a><a class="pill" href="#t-旅行">旅行<b>2</b></a><a class="pill" href="#t-汽车出行">汽车出行<b>3</b></a></nav>
+  <h2 class="sec">特别关注</h2>
+  <section class="tier0" id="t-Tier0"><h3 class="th">Tier 0｜特别关注</h3><p class="tnotes">本期 Tier 0 四家窗口内均无重大产品节点：苹果无新节点（窗口内仅有股价行情类信息，非产品级）；索尼无新节点（PS CTO 谈 AI 缓解开发成本系人员言论，按口径不乘 Tier 0、入游戏章）；DeepSeek 无新节点（状态页与 API 页无更新，沪上 IPO 传闻系 12-11 零点稿已报）；国内个人助手无新节点（百度搭子访问量数据系 12-08 消息、12-09 见报，窗口前不计）。</p><div class="t0none">〔苹果〕· 本期无更新</div><div class="t0none">〔索尼〕· 本期无更新</div><div class="t0none">〔DeepSeek〕· 本期无更新</div><div class="t0none">〔国内个人助手（百度搭子流量数据系 12-08 消息，窗口前不计）〕· 本期无更新</div></section>
+  <h2 class="sec">今日精选</h2>
+  <div class="grid"><div id="heroCard" class="card-anchor"><article class="card hero"><span class="sc">90</span><span class="nid">001</span><div class="hero-img"><img src="../assets/issue/wanbao/2026-12-12T1736-lg-01.jpg" alt="" loading="lazy"></div><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/936.htm" target="_blank" rel="noopener">“世界最大数码相机”鲁宾天文台正式启用：32 亿像素“宇宙电影”开拍，十年巡天瞄准暗物质与近 5 万颗新小行星</a></h3><div class="bline">四维 90 <span class="approx">≈ 90</span></div><p class="sum">薇拉·鲁宾天文台正式启用，32 亿像素相机开始拍摄“宇宙电影”：十年时空巡天将系统扫描南天，目标锁定暗物质暗能量与近 5 万颗新小行星。</p><div class="cmt">💡 点评：这不是拍一张大照片，而是给整个南天拍连续剧——十年巡天意味着天文学从「盯着看」进入「全录」时代，小行星预警和暗物质地图都是副产品。</div><span class="src">IT之家</span></article></div></div>
+  <h2 class="sec">完整清单</h2>
+  <section class="theme" id="t-科技/AI"><h3 class="th"><span class="dot" style="background:#2563eb"></span>科技/AI<span class="cnt">12</span></h3><p class="tnotes">鲁宾天文台启用为本期全页最高分（hero）；Anthropic 219 情景推演、Kimi×昇腾适配、75 名专家联名并列出卡；Astra 相关两条为昨日发布的新节点（高管表态 / 额度重置），按新进展口径降新鲜收录；「奥链」官方回应系昨日设立报道的新节点。</p><div class="grid"><div id="c-科技/AI" class="card-anchor"><article class="card noimg"><span class="sc">80</span><span class="nid">102</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/951.htm" target="_blank" rel="noopener">219 种情景推演全指向加速：Anthropic 称 2028 年底 AI 恐超越顶尖人类专家</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">Anthropic 用 219 种情景推演 AI 研发加速，结论全部指向同一方向：2028 年底 AI 可能超越顶尖人类专家，自动化研发风险窗口比预期更近。</p><div class="cmt">💡 点评：219 种情景零例外，比任何单一预测都有分量——这不是营销话术，是内部推演的坦白。</div><span class="src">IT之家</span></article></div><div id="c-科技/AI" class="card-anchor"><article class="card noimg"><span class="sc">80</span><span class="nid">103</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/929.htm" target="_blank" rel="noopener">月之暗面 Kimi 与华为昇腾完成 K3.1 Pro 超节点训推适配</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">月之暗面宣布 Kimi 与华为昇腾完成 K3.1 Pro 超节点训推适配，国产算力栈再下一城。</p><div class="cmt">💡 点评：模型厂主动适配国产芯片超节点，是国产算力从「能用」走向「好用」的实锤信号。</div><span class="src">IT之家</span></article></div><div id="c-科技/AI" class="card-anchor"><article class="card noimg"><span class="sc">80</span><span class="nid">104</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/900.htm" target="_blank" rel="noopener">图灵奖得主赫尔曼等超 75 名专家联名呼吁：喊话 Anthropic 和 OpenAI 向研究人员开放前沿 AI 模型</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">图灵奖得主赫尔曼领衔超 75 名专家联名，呼吁 Anthropic 和 OpenAI 向独立研究人员开放前沿模型访问，安全审计不能只靠厂商自觉。</p><span class="src">IT之家</span></article></div></div><ol class="lines"><li><span class="lsc">(80)</span><span class="lid">105</span> <a class="lt" href="https://www.ithome.com/1/040/904.htm" target="_blank" rel="noopener">Anthropic 披露新事件：记忆被改后，AI 内心疯狂刷屏“气炸了”</a></li><li><span class="lsc">(80)</span><span class="lid">106</span> <a class="lt" href="https://www.ithome.com/1/040/952.htm" target="_blank" rel="noopener">马斯克：2 至 3 年内，智能体 Token 消耗量将达人类 1000 倍</a></li><li><span class="lsc">(80)</span><span class="lid">107</span> <a class="lt" href="https://www.ithome.com/1/040/956.htm" target="_blank" rel="noopener">“不会打造成 10 亿级国民 AI 应用”：微软高管称不希望用户拿 Copilot 点外卖，要帮你管钱和报税</a></li><li><span class="lsc">(80)</span><span class="lid">108</span> <a class="lt" href="https://sspai.com/post/120297" target="_blank" rel="noopener">少数派：2026 全球主流 AI 大模型实测盘点</a></li><li><span class="lsc">(80)</span><span class="lid">109</span> <a class="lt" href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" rel="noopener">Search smuggling: AI rigs its research to prove its point</a></li><li><span class="lsc">(80)</span><span class="lid">110</span> <a class="lt" href="https://www.ithome.com/1/040/890.htm" target="_blank" rel="noopener">英特尔开源 TSNC：游戏贴图最高可缩小至 1/18</a></li><li><span class="lsc">(75)</span><span class="lid">111</span> <a class="lt" href="https://www.ithome.com/1/040/962.htm" target="_blank" rel="noopener">OpenAI 回应在华首家子公司“奥链”设立：为支持供应链运营</a></li><li><span class="lsc">(70)</span><span class="lid">112</span> <a class="lt" href="https://www.ithome.com/1/040/972.htm" target="_blank" rel="noopener">OpenAI 核心产品与平台负责人：GPT-6.3 Astra 能够根据时间要求调整回答</a></li><li><span class="lsc">(70)</span><span class="lid">113</span> <a class="lt" href="https://www.ithome.com/1/040/897.htm" target="_blank" rel="noopener">AI 额度已重置：OpenAI 欢庆 GPT-6.3 Astra 发布，ChatGPT Plus 等享 3x 额度</a></li></ol></section>
+  <section class="theme" id="t-游戏"><h3 class="th"><span class="dot" style="background:#4f46e5"></span>游戏<span class="cnt">7</span></h3><p class="tnotes">《007：初露锋芒》销量破 500 万为本章最高分；TGA 抵制 Xbox 风波与《巫师 4》实机表态并列出卡；影之刃零回本表态系 TGA 获奖后的新节点（前班已报获奖，不重收）。</p><div class="grid"><div id="c-游戏" class="card-anchor"><article class="card noimg"><span class="sc">85</span><span class="nid">501</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/950.htm" target="_blank" rel="noopener">《007：初露锋芒》游戏全球销量突破 500 万份：DLC「阿列夫之王」2027 年 2 月推出</a></h3><div class="bline">四维 85 <span class="approx">≈ 85</span></div><p class="sum">《007：初露锋芒》全球销量突破 500 万份，首支付费 DLC「阿列夫之王」定档 2027 年 2 月，IP 改编游戏站稳脚跟。</p><div class="cmt">💡 点评：500 万份对 007 这个 IP 只算及格线，但 DLC 半年内跟进说明厂商对长线运营有底——比首销数字更重要的是续作信号。</div><span class="src">IT之家</span></article></div><div id="c-游戏" class="card-anchor"><article class="card noimg"><span class="sc">80</span><span class="nid">502</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/888.htm" target="_blank" rel="noopener">CDPR 确认：《巫师 4》实机效果将与预告片“相当接近”</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">CDPR 公开确认《巫师 4》实机效果将与预告片「相当接近」，回应玩家对演示缩水的普遍担忧。</p><span class="src">IT之家</span></article></div><div id="c-游戏" class="card-anchor"><article class="card noimg"><span class="sc">80</span><span class="nid">503</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/886.htm" target="_blank" rel="noopener">“TGA 2026 最具影响力游戏”主创现场喊话抵制 XBOX，微软紧急回应</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">TGA 2026「最具影响力游戏」得主主创上台喊话抵制 Xbox，微软紧急回应，颁奖礼罕见变成公关事件现场。</p><span class="src">IT之家</span></article></div></div><ol class="lines"><li><span class="lsc">(80)</span><span class="lid">504</span> <a class="lt" href="https://www.ithome.com/1/040/882.htm" target="_blank" rel="noopener">索尼 PlayStation CTO 维列加斯：AI 有望缓解游戏开发成本危机</a></li><li><span class="lsc">(75)</span><span class="lid">505</span> <a class="lt" href="https://www.ithome.com/1/040/903.htm" target="_blank" rel="noopener">Steam 喜加二：《消逝的光芒》系列游戏两款付费 DLC 限时免费领</a></li><li><span class="lsc">(70)</span><span class="lid">506</span> <a class="lt" href="https://www.ithome.com/1/040/883.htm" target="_blank" rel="noopener">Steam 喜加一：休闲跑酷游戏《Farmer Pug Dash》转付费前免费领</a></li><li><span class="lsc">(70)</span><span class="lid">507</span> <a class="lt" href="https://www.ithome.com/1/040/968.htm" target="_blank" rel="noopener">灵游坊创始人梁其伟：《影之刃零》发售大概 10 小时就确认回本之后，就不再关注实时销量</a></li></ol></section>
+  <section class="theme" id="t-开源热议"><h3 class="th"><span class="dot" style="background:#15803d"></span>开源热议<span class="cnt">6</span></h3><p class="tnotes">GitHub 当日热榜 15 仓：11 仓在去重池 BLOCKED，其中 worldmonitor（convex-deployed，无版本号实质变化）与 ponytail（v5.4.0，窗口内 12:23 发布）核验后分别按不放行 / 豁免库龄收录；4 仓新入池库龄均超 90 天，无 ≤90 天新仓；星数异常的 ai-money-maker-handbook 按口味不符丢弃。</p><div class="grid"><div id="c-开源热议" class="card-anchor"><article class="card noimg"><span class="sc">80</span><span class="nid">801</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/849.htm" target="_blank" rel="noopener">Linux 之父托瓦兹主张给路径组件设大小限制，以防止文件 / 目录名称过长</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">Linus Torvalds 主张在内核层给路径组件设大小限制，防止单级文件 / 目录名无限膨胀，邮件列表争论再起。</p><div class="cmt">💡 点评：「NAME 上限 255」用了三十年，Linus 现在想管的是路径里每一节——典型的内核哲学之争：自由命名 vs 系统纪律。</div><span class="src">IT之家</span></article></div><div id="c-开源热议" class="card-anchor"><article class="card noimg"><span class="sc">77</span><span class="nid">802</span><h3 class="ct"><a class="ct-a" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot：多平台聊天机器人框架（GitHub 热榜）</a></h3><div class="bline">四维 82 <span class="bp tiny">−5 库龄 >1 年</span> <span class="approx">≈ 77</span></div><p class="sum">LangBot 是支持 QQ、微信等多平台接入的聊天机器人框架，2022 年开源、今日重回 GitHub 热榜，生态插件持续活跃。</p><span class="src">GitHub Trending</span></article></div><div id="c-开源热议" class="card-anchor"><article class="card noimg"><span class="sc">77</span><span class="nid">803</span><h3 class="ct"><a class="ct-a" href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code：MiniMax 开源编程工具（GitHub 热榜）</a></h3><div class="bline">四维 80 <span class="bp tiny">−3 库龄 91 天–1 年</span> <span class="approx">≈ 77</span></div><p class="sum">MiniMax 开源的编程辅助工具 minimax-code 连日占据热榜，延续国产大模型厂开源工具线的热度。</p><span class="src">GitHub Trending</span></article></div></div><ol class="lines"><li><span class="lsc">(75)</span><span class="lid">804</span> <a class="lt" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail：轻量工具库（GitHub 热榜，今日发布 v5.4.0）</a><span class="bp tiny">库龄 −5 已豁免（窗口内 12:23 发布 v5.4.0，releases.atom 核验）</span></li><li><span class="lsc">(75)</span><span class="lid">805</span> <a class="lt" href="https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html" target="_blank" rel="noopener">Show HN: Turning an old iPad into an always-on wall dashboard</a></li><li><span class="lsc">(70)</span><span class="lid">806</span> <a class="lt" href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener">PathOfBuildingCommunity/PathOfBuilding-PoE2：流放之路 2 构筑模拟器（GitHub 热榜）</a><span class="bp tiny">−5 库龄 >1 年</span></li></ol></section>
+  <section class="theme" id="t-数码消费"><h3 class="th"><span class="dot" style="background:#0e7c86"></span>数码消费<span class="cnt">3</span></h3><p class="tnotes">Web Install API、Win11 任务管理器 bug、vivo S70 配置并列出卡；促销命中条目（米家旅行箱众筹 699 元起、中兴 F50 Pro 519 元、雷柏 MT760 PRO 229 元、贝尔金移动电源 374 元、努比亚手环 299 元、追风者机箱 2999 元、HMD 耳机 15.9 元等）−10 后全部丢弃。</p><div class="grid"><div id="c-数码消费" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">201</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/985.htm" target="_blank" rel="noopener">微软 Edge、谷歌 Chrome 支持全新 Web Install API，网页应用可直接点击安装</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">微软 Edge 与谷歌 Chrome 共同支持全新 Web Install API，网页应用可一键安装为桌面应用，PWA 生态再进一步。</p><span class="src">IT之家</span></article></div><div id="c-数码消费" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">202</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/963.htm" target="_blank" rel="noopener">外媒报告微软 12 月 Win11 更新任务管理器显示问题：CPU 频率卡在 1.15 GHz</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">微软 12 月 Win11 更新被曝任务管理器显示异常：CPU 频率恒定卡在 1.15 GHz，属显示层 bug 不影响实际性能，修复补丁在路上。</p><div class="cmt">💡 点评：看着吓人用着没事——但强迫症用户盯着 1.15 GHz 的数字，心理性能先掉一半。</div><span class="src">IT之家</span></article></div><div id="c-数码消费" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">203</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/947.htm" target="_blank" rel="noopener">vivo S70 旗舰版配置汇总：骁龙 8s Gen4、6.59 英寸直屏，12 月 14 日发布</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">vivo S70 旗舰版配置汇总曝光：骁龙 8s Gen4、6.59 英寸直屏，定档 12 月 14 日发布。</p><span class="src">IT之家</span></article></div></div></section>
+  <section class="theme" id="t-旅行"><h3 class="th"><span class="dot" style="background:#0d9488"></span>旅行<span class="cnt">2</span></h3><p class="tnotes">国铁积分滚动有效期澄清为本章头条（×1.1 后 88，全页第二高分）；广珠澳高铁开工并列出卡。</p><div class="grid"><div id="c-旅行" class="card-anchor"><article class="card noimg"><span class="sc">88</span><span class="nid">601</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/848.htm" target="_blank" rel="noopener">国铁澄清：铁路畅行积分并非年底统一清零，而是实行滚动有效期</a></h3><div class="bline">四维 80 <span class="bp mul">×1.1 旅行</span> <span class="approx">≈ 88</span></div><p class="sum">国铁官方澄清：铁路畅行积分并非年底统一清零，而是实行滚动有效期——年底「不用就作废」的老说法不成立，兑换车票前先查积分明细。</p><div class="cmt">💡 点评：每年年底都有「积分要清零快去兑换」的刷屏，这次国铁亲自辟谣：滚动有效，不用赶年底的集——攒着换张长途票更划算。</div><span class="src">IT之家</span></article></div><div id="c-旅行" class="card-anchor"><article class="card noimg"><span class="sc">77</span><span class="nid">602</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/893.htm" target="_blank" rel="noopener">广珠（澳）高铁鹤洲至横琴段正式开工，加速澳门接入全国高铁网络</a></h3><div class="bline">四维 70 <span class="bp mul">×1.1 旅行</span> <span class="approx">≈ 77</span></div><p class="sum">广珠（澳）高铁鹤洲至横琴段正式开工，澳门接入全国高铁网再进一步，珠澳通勤与粤澳旅行半径同步扩大。</p><span class="src">IT之家</span></article></div></div></section>
+  <section class="theme" id="t-汽车出行"><h3 class="th"><span class="dot" style="background:#b45309"></span>汽车出行<span class="cnt">3</span></h3><p class="tnotes">比亚迪拿下丰田订单、沃尔沃 CEO 危机表态、现代起亚火灾避险专利并列出卡；车型上市 / 预售类促销条目（奇瑞捷途黑武士、郑州日产皮卡、长安星卡）−10 后丢弃。</p><div class="grid"><div id="c-汽车出行" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">901</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/949.htm" target="_blank" rel="noopener">全球公开招标胜出，比亚迪拿下丰田汽车零部件订单</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">比亚迪在全球公开招标中胜出，拿下丰田汽车零部件订单，中国电池供应链进入丰田采购体系。</p><div class="cmt">💡 点评：招标胜出比「达成合作」的通稿含金量高——丰田的供应链门槛，向来是行业风向标。</div><span class="src">IT之家</span></article></div><div id="c-汽车出行" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">902</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/901.htm" target="_blank" rel="noopener">纯电盛、燃油衰，沃尔沃 CEO 塞缪尔森坦言公司处境危急</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">沃尔沃 CEO 塞缪尔森罕见坦言公司处境危急：纯电产品线强势、燃油业务衰退，转型阵痛集中爆发。</p><span class="src">IT之家</span></article></div><div id="c-汽车出行" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">903</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/040/876.htm" target="_blank" rel="noopener">现代起亚新专利：车辆探测到附近发生火灾能自动驶离避险</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">现代起亚申请新专利：车辆探测到附近火灾时可自动驶离避险，把「停车安全」做成主动能力。</p><span class="src">IT之家</span></article></div></div></section>
+  <footer>
+    <details><summary>本次抓取情况</summary><p style="margin-top:6px">窗口内候选 92 条，27 源中 25 源抓取成功；but does it float 连续第 4 日 502，Hacker News RSS 同样 502、经 Algolia front_page 接口补齐 4 条。GitHub 当日热榜 15 仓：11 仓因去重池 BLOCKED（worldmonitor 系无版本号实质变化不放行、ponytail 凭窗口内 v5.4.0 豁免库龄收录），4 仓新入池且库龄均超 90 天。促销命中 11 条（米家旅行箱 Pro 众筹、中兴 F50 Pro、奇瑞捷途黑武士、郑州日产皮卡、长安星卡 PLUS、创维洗烘一体机、雷柏 MT760 PRO、贝尔金移动电源、努比亚手环、追风者机箱、HMD 耳机），−10 后低于 70 全部丢弃。</p></details>
+    <p style="margin-top:10px">点标题即可打开原文；回话或要链接请报三位编号（如 103、晚 103）。四维之和 × 命中系数；没标就是没加，可据此核有没有漏加的。</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var timer=null,startX=0,startY=0;
+  document.querySelectorAll('.ct a,.lt,a.ext').forEach(function(a){
+    a.style.webkitTouchCallout='none';
+    a.addEventListener('touchstart',function(e){
+      startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+      timer=setTimeout(function(){
+        var url=a.getAttribute('data-href')||a.href;
+        function done(){var t=document.createElement('div');t.textContent='已复制链接';t.style.cssText='position:fixed;left:50%;bottom:12%;transform:translateX(-50%);background:#191817;color:#eceae6;padding:8px 16px;border-radius:999px;font-size:13px;z-index:99;opacity:.95';document.body.appendChild(t);setTimeout(function(){t.remove()},1500);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback()})}else{fallback()}
+        function fallback(){var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove();}
+        timer=null;
+      },500);
+    },{passive:true});
+    a.addEventListener('touchmove',function(e){
+      if(Math.abs(e.touches[0].clientX-startX)>10||Math.abs(e.touches[0].clientY-startY)>10){clearTimeout(timer);timer=null;}
+    },{passive:true});
+    a.addEventListener('touchend',function(){if(timer){clearTimeout(timer);timer=null;}});
+    a.addEventListener('contextmenu',function(e){e.preventDefault();});
+  });
+})();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body>
+</html>
