@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日博客 · 2026.12.14</title>
+<style>
+  :root {
+    --bg:#f6f5f2; --card:#fffefb; --tx:#1c1b19; --dim:#6d6a63; --line:#e3e0d8;
+    --pill:#f0eee8; --accent:#8a5a2b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121211; --card:#1b1b1a; --tx:#ecebe7; --dim:#9a978f;
+             --line:#2c2c2a; --pill:#262624; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+              "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  html, body { overflow-x:clip; }
+  a:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--accent);
+    outline-offset:3px; border-radius:4px; }
+  .meta b, .tags i { font-variant-numeric:tabular-nums; }
+  .wrap { max-width:720px; margin:0 auto; padding:28px 18px 60px; }
+  header h1 { font-size:26px; margin:0 0 6px; }
+  header .sub { color:var(--dim); font-size:13px; margin:0 0 4px; }
+  header .hint { color:var(--dim); font-size:13px; margin:14px 0 0; }
+  .bloghead { margin:34px 0 12px; font-size:14px; font-weight:600;
+               color:var(--dim); }
+  .bloghead span { border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px;
+           overflow:hidden; margin:0 0 18px; }
+  .cover { display:block; width:100%; aspect-ratio:16/10; object-fit:cover;
+            background:#ddd; }
+  /* 2026-11-10：无题图不再占 16/10 大块（一条 60px 窄带即可），
+     真图仍按 16/10。无图卡片不留大片空场。 */
+  .cover.ph { display:flex; align-items:center; justify-content:flex-start;
+               aspect-ratio:auto; height:60px; padding:0 18px; }
+  .cover.ph span { color:rgba(250,249,244,.9); font-size:13px;
+                    font-weight:600; letter-spacing:.02em; }
+  .body { padding:16px 18px 18px; }
+  .meta { display:flex; align-items:center; gap:10px; color:var(--dim); font-size:12px; }
+  .meta b { display:inline-flex; align-items:center; justify-content:center;
+             min-width:24px; padding:0 7px; height:22px; border-radius:11px; background:var(--pill);
+             color:var(--tx); font-weight:600; font-size:12px; letter-spacing:.03em; }
+  .meta .stk { font-style:normal; font-size:12px; color:var(--dim);
+                border:1px solid var(--line); border-radius:4px;
+                padding:0 5px; line-height:17px; }
+  h2 { font-size:20px; line-height:1.4; margin:8px 0 8px; }
+  h2 a { color:inherit; text-decoration:none; }
+  h2 a:hover { color:var(--accent); }
+  .body p { margin:0 0 12px; color:var(--tx); opacity:.86; font-size:15px; }
+  .take { list-style:none; margin:0 0 12px; padding:0; }
+  .take li { position:relative; padding-left:15px; margin:0 0 6px;
+              font-size:14.5px; line-height:1.62; color:var(--tx); opacity:.92; }
+  .take li::before { content:""; position:absolute; left:1px; top:.68em;
+                      width:6px; height:1px; background:var(--accent); opacity:.5; }
+  .quote { margin:0 0 14px; padding:1px 0 1px 13px;
+            border-left:2px solid var(--line); }
+  .quote blockquote { margin:0; font-size:14.5px; line-height:1.66; color:var(--dim); }
+  .quote figcaption { margin-top:5px; font-size:13px; line-height:1.6; color:var(--dim);
+                       opacity:.82; }
+  .tags i { font-style:normal; font-size:12px; color:var(--dim); background:var(--pill);
+             border-radius:999px; padding:3px 9px; margin-right:6px; }
+  footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--line);
+            color:var(--dim); font-size:13px; line-height:1.9; }
+  footer code { background:var(--pill); border-radius:5px; padding:1px 6px;
+                 font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  /* —— 合刊注入：一言章 —— */  .qy { margin:0; padding:56px 24px 52px; background:var(--card);
+        border-bottom:1px solid var(--line); text-align:center; }
+  .qy .rule { width:44px; height:2px; margin:0 auto 30px;
+              background:linear-gradient(90deg,#c9a227,#8a6a12); }
+  .qy p { margin:0 auto; max-width:30em; color:var(--tx);
+          font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+          font-size:21px; line-height:2; letter-spacing:.02em; }
+  .qy .dot { width:5px; height:5px; border-radius:50%; margin:30px auto 0;
+             background:#c9a227; }
+  .dg-chap { margin:44px 0 4px; font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+             font-size:13px; color:var(--dim); }
+  .dg-chap::after { content:""; display:block; width:100%; height:1px;
+                    background:var(--line); margin-top:9px; }
+
+
+  /* —— 合刊注入：待读 —— */
+  .waitsec { margin:38px 0 0; }
+  .waitsec .dg-chap { margin-top:0; }
+  .waitnote { margin:0 0 12px; font-size:13px; line-height:1.6; color:var(--dim); }
+  .wrow { display:flex; align-items:center; gap:11px; padding:9px 12px;
+          background:var(--card); border:1px solid var(--line); border-radius:10px;
+          margin:0 0 7px; text-decoration:none; color:inherit; }
+  .wrow:hover { border-color:var(--accent); }
+  .wnum { flex:0 0 auto; width:19px; font-size:12px; color:var(--dim);
+          font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+  .wfig { flex:0 0 auto; width:52px; height:52px; border-radius:8px;
+          overflow:hidden; background:var(--line); display:flex;
+          align-items:center; justify-content:center;
+          font-size:17px; font-weight:500; letter-spacing:.04em; }
+  .wfig img { width:100%; height:100%; object-fit:cover; display:block; }
+  .wbody { min-width:0; flex:1 1 auto; }
+  .wttl { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+          overflow:hidden; font-size:14.5px; line-height:1.5; color:var(--tx); }
+  .wrow:hover .wttl { color:var(--accent); }
+  .wmeta { display:flex; flex-wrap:wrap; gap:0 9px; margin-top:3px;
+           font-size:12px; line-height:1.5; color:var(--dim); }
+  .wmeta b { font-weight:400; color:var(--dim); }
+  .wmeta s { text-decoration:none; color:var(--dim); opacity:.62; }
+</style>
+</head>
+<body>
+<section class="qy">
+  <div class="rule"></div>
+  <p>Establish boundaries around your time-consuming habits.<br>Limit your screen time and social media usage to specific times of the day or set a timer for your TV watching.<br>给那些耗你时间的习惯设定界限。<br>把屏幕时间和社交媒体限制在一天里的特定时段，或者给看电视设个计时器。<br>—— The Simplicity Habit</p>
+  <div class="dot"></div>
+</section>
+
+<div class="wrap">
+<header>
+  <h1>每日博客 · 2026.12.14</h1>
+  <p class="sub">本章 2 篇 · 谨供翻看</p>
+  <p class="hint">点标题看原文。回编号即可：<code>B101-2</code>，1 已读不收藏、2 已读并收藏、3 未读先留着。</p>
+</header>
+<p class="dg-chap">博客</p>
+<div class="bloghead"><span>The Simplicity Habit</span></div>
+<article class="card">
+  <img class="cover" src="../assets/issue/blog/2026-12-14T1152-wb-01.jpg" alt="">
+  <div class="body">
+    <div class="meta"><b>B101</b><span>2026-12-13</span></div>
+    <h2><a href="https://thesimplicityhabit.com/what-jomo-is-why-you-should-embrace-it-in-life/" target="_blank" rel="noopener">JOMO 是什么，以及为什么该主动错过</a></h2>
+    <p>讲 FOMO 与 JOMO 的差别：主动错过不是认输，是把时间还给自己。</p>
+    <ul class="take"><li>先清理关注列表：取关只会引发比较的账号，必要时做一次数字断食，重新校准社交媒体的影响。</li><li>把「不」练成本事：对不符合自己目标的邀约直接谢绝，从小的邀约开始练。</li><li>把真休息排进日程：散步、读书、写日记、晒太阳，作为固定项写进日历，而不是等有空。</li></ul>
+    <figure class="quote"><blockquote>When you aren’t comparing yourself with others, you can more clearly see and celebrate all of the wonderful things that you already have in your life.</blockquote><figcaption>当你不再拿自己和别人比较，你才能更清楚地看到并庆祝生活里已经拥有的那些好东西。</figcaption></figure>
+    <div class="tags"><i>极简</i><i>生活</i><i>博客</i></div>
+  </div>
+</article>
+<article class="card">
+  <img class="cover" src="../assets/issue/blog/2026-12-14T1152-wb-02.jpg" alt="" loading="lazy" decoding="async">
+  <div class="body">
+    <div class="meta"><b>B102</b><span>2026-12-13</span></div>
+    <h2><a href="https://thesimplicityhabit.com/get-your-home-guest-ready/" target="_blank" rel="noopener">节前六步，把家收拾到能待客</a></h2>
+    <p>待客不必全屋大扫除：按客人动线走一遍，先清台面，再给门口留个落点。</p>
+    <ul class="take"><li>按客人的动线走一遍：从门口到座位，记下哪里缺东西、哪里挡路，列成清单再动手。</li><li>先清平的台面：茶几、厨房岛台的东西全收进一个筐，90 天没碰过的东西就别再留。</li><li>搬家具只搬一次：先定位置、清出地面通道、家具脚贴护垫，抬起而不是拖。</li><li>门口留给客人：挂钩或筐收外套围巾，再放个托盘收钥匙，避免堆成一地。</li></ul>
+    <figure class="quote"><blockquote>A comfortable home is more about making people feel welcome than impressing them with spotless rooms.</blockquote><figcaption>一个舒服的家，重点在让人觉得被欢迎，而不是用一尘不染的房间去惊艳对方。</figcaption></figure>
+    <div class="tags"><i>家居</i><i>生活</i><i>博客</i></div>
+  </div>
+</article>
+<section class="waitsec" id="waitsec">
+<p class="dg-chap">待读</p>
+<p class="waitnote">按收藏时间排，压得最久的在前。共 15 条（博客收件箱 3 条、收件箱 12 条）</p>
+<a class="wrow" href="https://lostmagazine.org/waiting/" target="_blank" rel="noopener" title="等山現等奇蹟">
+  <span class="wnum">01</span>
+  <span class="wfig" style="background:hsl(215,30%,17%);color:hsl(215,58%,77%)">L</span>
+  <span class="wbody"><span class="wttl">等山現等奇蹟</span><span class="wmeta"><b>lostmagazine.org</b><s>11-10</s><s>旅行</s><s>随笔</s></span></span>
+</a>
+<a class="wrow" href="https://post.substack.com/p/but-in-the-more-tender-moments-i" target="_blank" rel="noopener" title="但在更柔软的时刻，我仍会想是不是辜负了他们（原文：But in the more tender moments, I still sometimes wonder whether I’ve failed them）">
+  <span class="wnum">02</span>
+  <span class="wfig" style="background:hsl(51,30%,17%);color:hsl(51,58%,77%)">S</span>
+  <span class="wbody"><span class="wttl">但在更柔软的时刻，我仍会想是不是辜负了他们</span><span class="wmeta"><b>post.substack.com</b><s>11-22</s><s>游戏</s></span></span>
+</a>
+<a class="wrow" href="https://sunlightandsleep.substack.com/p/50-things-to-do-after-dark-that-arent" target="_blank" rel="noopener" title="天黑后不看电视能做的 50 件事（原文：50 Things to do after dark that aren't watching TV）">
+  <span class="wnum">03</span>
+  <span class="wfig"><img src="../assets/issue/blog/2026-12-14T1152-wb-03.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="wbody"><span class="wttl">天黑后不看电视能做的 50 件事</span><span class="wmeta"><b>sunlightandsleep.substack.com</b><s>11-23</s><s>阅读</s><s>清单</s></span></span>
+</a>
+<a class="wrow" href="https://lostmagazine.org/that-trip-to-new-york-in-your-early-twenties/" target="_blank" rel="noopener" title="That Trip to New York in Your Early Twenties">
+  <span class="wnum">04</span>
+  <span class="wfig" style="background:hsl(215,30%,17%);color:hsl(215,58%,77%)">L</span>
+  <span class="wbody"><span class="wttl">That Trip to New York in Your Early Twenties</span><span class="wmeta"><b>lostmagazine.org</b><s>11-23</s><s>旅行</s><s>随笔</s></span></span>
+</a>
+<a class="wrow" href="https://artsandculture.google.com/culture-weekly/2026-11-23" target="_blank" rel="noopener" title="你的文化周报来了（原文：Your Culture Weekly is here!）">
+  <span class="wnum">05</span>
+  <span class="wfig" style="background:hsl(294,30%,17%);color:hsl(294,58%,77%)">A</span>
+  <span class="wbody"><span class="wttl">你的文化周报来了</span><span class="wmeta"><b>artsandculture.google.com</b><s>11-24</s><s>艺术</s><s>清单</s></span></span>
+</a>
+<a class="wrow" href="https://gr8collab.substack.com/p/on-warming-up-your-space-sans-fireplace" target="_blank" rel="noopener" title="没有壁炉，怎么把家暖起来（原文：On Warming Up Your Space (Sans Fireplace)）">
+  <span class="wnum">06</span>
+  <span class="wfig"><img src="../assets/issue/blog/2026-12-14T1152-wb-04.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="wbody"><span class="wttl">没有壁炉，怎么把家暖起来</span><span class="wmeta"><b>gr8collab.substack.com</b><s>11-26</s><s>家居</s></span></span>
+</a>
+<a class="wrow" href="https://post.substack.com/p/one-of-the-challenges-of-surviving" target="_blank" rel="noopener" title="活过谋杀未遂，麻烦之一是那股疯劲会一直跟着你（原文：One of the challenges of surviving an attempted murder is that the stink of crazy lingers on you）">
+  <span class="wnum">07</span>
+  <span class="wfig" style="background:hsl(51,30%,17%);color:hsl(51,58%,77%)">S</span>
+  <span class="wbody"><span class="wttl">活过谋杀未遂，麻烦之一是那股疯劲会一直跟着你</span><span class="wmeta"><b>post.substack.com</b><s>11-29</s><s>文化</s><s>阅读</s></span></span>
+</a>
+<a class="wrow" href="https://vividcereals.substack.com/p/10-tips-to-upgrade-your-design-research" target="_blank" rel="noopener" title="设计调研升级十招（原文：10 Tips to Upgrade Your Design Research and 4 more）">
+  <span class="wnum">08</span>
+  <span class="wfig" style="background:hsl(142,30%,17%);color:hsl(142,58%,77%)">V</span>
+  <span class="wbody"><span class="wttl">设计调研升级十招</span><span class="wmeta"><b>vividcereals.substack.com</b><s>11-30</s><s>设计</s><s>阅读</s></span></span>
+</a>
+<a class="wrow" href="https://worksinprogress.substack.com/p/submit-a-book-review-to-works-in" target="_blank" rel="noopener" title="向《Works in Progress》投稿书评（原文：Submit a book review to Works in Progress）">
+  <span class="wnum">09</span>
+  <span class="wfig"><img src="../assets/issue/blog/2026-12-14T1152-wb-05.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="wbody"><span class="wttl">向《Works in Progress》投稿书评</span><span class="wmeta"><b>worksinprogress.substack.com</b><s>12-01</s><s>阅读</s><s>资源</s></span></span>
+</a>
+<a class="wrow" href="https://artsandculture.google.com/culture-weekly/2026-11-30" target="_blank" rel="noopener" title="你的文化周报来了（原文：Your Culture Weekly is here!）">
+  <span class="wnum">10</span>
+  <span class="wfig" style="background:hsl(294,30%,17%);color:hsl(294,58%,77%)">A</span>
+  <span class="wbody"><span class="wttl">你的文化周报来了</span><span class="wmeta"><b>artsandculture.google.com</b><s>12-01</s><s>艺术</s><s>清单</s></span></span>
+</a>
+<a class="wrow" href="https://worksinprogress.substack.com/p/the-invention-of-the-supermarket" target="_blank" rel="noopener" title="超市的发明（原文：The invention of the supermarket）">
+  <span class="wnum">11</span>
+  <span class="wfig"><img src="../assets/issue/blog/2026-12-14T1152-wb-06.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="wbody"><span class="wttl">超市的发明</span><span class="wmeta"><b>worksinprogress.substack.com</b><s>12-02</s><s>文化</s><s>阅读</s></span></span>
+</a>
+<a class="wrow" href="https://worksinprogress.substack.com/p/why-is-pop-culture-dying" target="_blank" rel="noopener" title="原创小说正在消亡吗？（原文：Is original fiction dying?）">
+  <span class="wnum">12</span>
+  <span class="wfig" style="background:hsl(156,30%,17%);color:hsl(156,58%,77%)">W</span>
+  <span class="wbody"><span class="wttl">原创小说正在消亡吗？</span><span class="wmeta"><b>worksinprogress.substack.com</b><s>12-03</s><s>文化</s><s>阅读</s></span></span>
+</a>
+<a class="wrow" href="https://zhuchangsile.xyz/digger-brief-2026-12-03" target="_blank" rel="noopener" title="掘墓晚报 · Dave Harrington 混音，The White Hotel 纪录片｜2026-12-03">
+  <span class="wnum">13</span>
+  <span class="wfig"><img src="../assets/issue/blog/2026-12-14T1152-wb-07.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="wbody"><span class="wttl">掘墓晚报 · Dave Harrington 混音，The White Hotel 纪录片</span><span class="wmeta"><b>zhuchangsile.xyz</b><s>12-04</s><s>音乐</s></span></span>
+</a>
+<a class="wrow" href="https://alexanderomance.substack.com/p/how-to-articulate-your-thoughts-better" target="_blank" rel="noopener" title="如何把想法讲得比 99% 的人更清楚（另含四篇）（原文："How to Articulate Your Thoughts Better Than 99% of People" and 4 more）">
+  <span class="wnum">14</span>
+  <span class="wfig" style="background:hsl(168,30%,17%);color:hsl(168,58%,77%)">A</span>
+  <span class="wbody"><span class="wttl">如何把想法讲得比 99% 的人更清楚（另含四篇）</span><span class="wmeta"><b>alexanderomance.substack.com</b><s>12-07</s><s>思想</s><s>阅读</s></span></span>
+</a>
+<a class="wrow" href="https://post.substack.com/p/should-i-give-up-a-stable-paycheck" target="_blank" rel="noopener" title="AI 五年内大概会毁掉我的岗位，还要为追梦放弃稳定工资吗？（原文：Should I give up a stable paycheck to follow my dreams since AI will probably nuke my role in five years anyway?）">
+  <span class="wnum">15</span>
+  <span class="wfig" style="background:hsl(51,30%,17%);color:hsl(51,58%,77%)">S</span>
+  <span class="wbody"><span class="wttl">AI 五年内大概会毁掉我的岗位，还要为追梦放弃稳定工资吗？</span><span class="wmeta"><b>post.substack.com</b><s>12-07</s><s>文化</s><s>随笔</s></span></span>
+</a>
+</section>
+<footer>
+  博客收件箱里一共还有 5 条未读。<br>
+  1 移入 Trash · 2 按内容归集 · 3 移到主收件箱
+</footer>
+</div>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body>
+</html>
