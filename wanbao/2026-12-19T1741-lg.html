@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兴趣晚报 · 2026.12.19</title>
+<style>
+:root{--bg:#181817;--paper:#201f1e;--tx:#d8d5cf;--dim:#918c83;--line:#2f2e2c;--hot:#ef9205;--cmt:#211f1d;--cmtline:#3a362e}
+html,body{overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+.masthead{border-bottom:2px solid var(--tx);padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.masthead h1{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;letter-spacing:2px}
+.meta{text-align:right;color:var(--dim);font-size:13px;line-height:1.7}
+.editor{margin:22px 0 8px;padding-left:14px;border-left:3px solid var(--hot);color:var(--dim);font-size:14.5px}
+nav.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+.pill{border:1px solid var(--line);background:var(--paper);color:var(--tx);border-radius:999px;padding:6px 13px;font-size:13px;text-decoration:none}
+.pill b{color:var(--hot);margin-left:4px;font-variant-numeric:tabular-nums}
+.pill:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:3px}
+h2.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:22px;margin:34px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.th{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:19px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.th .cnt{color:var(--dim);font-size:14px;font-family:-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tnotes{color:var(--dim);font-size:13px;margin:-6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card-anchor{display:grid}
+#heroCard{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.card.hero{grid-column:1/-1}
+.card.noimg{padding-top:50px}
+.thumb{margin:-16px -16px 12px}
+.card.hero .hero-img{margin:-16px -16px 12px;aspect-ratio:21/9;overflow:hidden}
+.thumb img,.card.hero .hero-img img{width:100%;display:block;object-fit:cover}
+.thumb{aspect-ratio:16/10}
+.thumb img{height:100%}
+.sc{position:absolute;top:14px;left:14px;background:var(--hot);color:#fdfaf3;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2;font-variant-numeric:tabular-nums}
+.nid{position:absolute;top:14px;right:14px;background:var(--paper);border:1px solid var(--line);color:var(--dim);font-size:12px;padding:3px 8px;border-radius:999px;z-index:2;font-variant-numeric:tabular-nums}
+.ct{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.45;margin:2px 0 8px}
+.ct a{color:inherit;text-decoration:none}
+.ct a:hover{text-decoration:underline;text-underline-offset:3px}
+.bline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:12px;color:var(--dim);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
+.bp{border:1px solid var(--cmtline);border-radius:999px;padding:1px 8px;font-size:12px}
+.bp.mul{color:var(--hot)}
+.bp.waive{border-style:dashed}
+.approx{font-weight:700;color:var(--tx)}
+.sum{font-size:14.5px;color:var(--tx)}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.src{display:block;margin-top:10px;font-size:12px;color:var(--dim)}
+.lines{list-style:none;margin-top:6px}
+.lines li{padding:7px 2px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.lid{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px;margin-right:2px}
+.lt{color:inherit;text-decoration:none}
+.lt:hover,.lt.ext:hover{text-decoration:underline;text-underline-offset:3px}
+.lt.ext{font-weight:700}
+a.ext{color:var(--dim);font-size:12px;text-decoration:none}
+a.ext:hover{text-decoration:underline}
+.lsc{float:right;color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;line-height:16px}
+.bp.tiny{font-size:12px}
+.t0none{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;color:var(--dim);font-size:14px;margin-top:12px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:13px}
+details{margin-top:8px}
+@media (max-width:520px){.masthead h1{font-size:32px}.grid{grid-template-columns:1fr}.ct{font-size:17px}}
+@media print{nav.pills{display:none}details{display:none}body{background:#fefefe}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1>兴趣晚报</h1>
+    <div class="meta">2026年12月19日 · 星期六<br>晚报（覆盖当天 10:30 ～ 17:30 增量）<br>全 34 条 · 卡片 15 张 · 9 个主题</div>
+  </header>
+  <p class="editor">编者按：全页最高分是 NASA APOD 的鱼眼针孔日轨全景——半年太阳轨迹绕教堂一整圈（80）。Tier 0 本期无出卡：DeepSeek、Apple、索尼、微信四家窗口内均无新节点。今日精选：《金融时报》2026 年度人物 Anthropic 阿莫迪兄妹（78），索尼 A7S4 将采用 FX5 同款传感器（77），国产旗舰 12000mAh 单电芯 + 100W 快充（76）。建筑与设计、旅行两章空章。今日午报已出刊，本份覆盖 12-19 10:30 ～ 17:30 增量窗口。出卡口径（评分标准 §3）：每主题前 3 名出卡、全页其余 ≥84 出卡。所有入选 URL 已逐条核验。</p>
+  <nav class="pills"><a class="pill" href="#t-科技/AI">科技/AI<b>13</b></a><a class="pill" href="#t-数码消费">数码消费<b>8</b></a><a class="pill" href="#t-游戏">游戏<b>2</b></a><a class="pill" href="#t-国际时尚">国际时尚<b>2</b></a><a class="pill" href="#t-建筑与设计">建筑与设计<b>0</b></a><a class="pill" href="#t-艺术与绘画">艺术与绘画<b>1</b></a><a class="pill" href="#t-旅行">旅行<b>0</b></a><a class="pill" href="#t-杂志">杂志<b>2</b></a><a class="pill" href="#t-开源热议">开源热议<b>1</b></a></nav>
+  <h2 class="sec">特别关注</h2>
+  <section class="tier0" id="t-Tier0"><h3 class="th">Tier 0｜特别关注</h3><p class="tnotes">本期 Tier 0 四家（DeepSeek、Apple、索尼、微信）窗口内均无新节点：DeepSeek 12-17 语音助手、Apple iOS 27.4 公测、索尼 MV700、微信小微手动入口均为已报事件的延续，无产品级新增，全部记 t0none。背景一条：Manus Cue 12-19 推出 Projects 与 Connectors，暂不可用，不单列。</p><div class="t0none">〔DeepSeek〕· 无新节点：12-17 语音助手上线后，本期窗口内无产品级动作</div><div class="t0none">〔Apple〕· 无新节点：iOS 27.4 公测推送后无跟进，本期窗口内无新增</div><div class="t0none">〔索尼〕· 无新节点：MV700 / UAB-C200 发布后，本期窗口内无新增</div><div class="t0none">〔微信〕· 无新节点：小微手动开启入口后，本期窗口内无新增</div></section>
+  <h2 class="sec">今日精选</h2>
+  <div class="grid"><div id="heroCard" class="card-anchor"><article class="card hero"><span class="sc">80</span><span class="nid">001</span><div class="hero-img"><img src="../assets/issue/wanbao/2026-12-19T1741-lg-01.jpg" alt="" loading="lazy"></div><h3 class="ct"><a class="ct-a" href="https://apod.nasa.gov/apod/ap261219.html" target="_blank" rel="noopener">NASA APOD：鱼眼针孔日轨全景——半年太阳轨迹绕教堂一整圈</a></h3><div class="bline">四维 80 <span class="approx">≈ 80</span></div><p class="sum">NASA 每日一天文图（APOD）12-19 期刊登 Milovanova 的鱼眼日轨全景：一台针孔相机对准天空连续曝光半年，太阳在相纸上留下环绕教堂的日轨光弧。</p><div class="cmt">💡 点评：没有镜头、没有快门，一枚针孔和半年时间就把太阳的周年运动晒进一张相纸——最古老的摄影术拍下的，是天文学最朴素的证据。</div><span class="src">NASA APOD</span></article></div></div>
+  <h2 class="sec">完整清单</h2>
+  <section class="theme" id="t-科技/AI"><h3 class="th"><span class="dot" style="background:#2563eb"></span>科技/AI<span class="cnt">13</span></h3><p class="tnotes">FT 2026 年度人物 Anthropic 阿莫迪兄妹为本章最高分；DeepSeek V4 KV 缓存命中率 97.6%、3FS 文件系统论文出卡；WorkBuddy 接入 Qwen4-Max、韩国 AI for All、OpenAI 安全部门洗牌、107 万篇新闻洞察、PJM 电网警告、TCL 玻璃基封装、Anthropic 英国薪酬、高通收购 aiMotive、长光卫星吉星、Outlook 登陆 iPhone 锁屏作一行式。Manus Cue 12-19 推出 Projects 与 Connectors，暂不可用，背景记于 Tier 0。</p><div class="grid"><div id="c-科技/AI" class="card-anchor"><article class="card noimg"><span class="sc">78</span><span class="nid">101</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/490.htm" target="_blank" rel="noopener">《金融时报》评选 2026 年度人物：Anthropic 阿莫迪兄妹当选</a></h3><div class="bline">四维 78 <span class="approx">≈ 78</span></div><p class="sum">《金融时报》公布 2026 年度人物，Anthropic CEO Dario Amodei 与总裁 Daniela Amodei 兄妹当选。</p><div class="cmt">💡 点评：年度人物给到兄妹二人而非单一个人，是对「研究叙事 + 商业落地」双引擎的认可——Anthropic 这一年的故事确实是两个人一起讲完的。</div><span class="src">IT之家</span></article></div><div id="c-科技/AI" class="card-anchor"><article class="card noimg"><span class="sc">76</span><span class="nid">102</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/511.htm" target="_blank" rel="noopener">最高 97.6%：DeepSeek 披露 V4 系列 AI 大模型 KV 缓存平均命中率</a></h3><div class="bline">四维 76 <span class="approx">≈ 76</span></div><p class="sum">DeepSeek 披露 V4 系列大模型 KV 缓存平均命中率最高达 97.6%，缓存复用成为推理成本结构的关键变量。</p><span class="src">IT之家</span></article></div><div id="c-科技/AI" class="card-anchor"><article class="card noimg"><span class="sc">75</span><span class="nid">103</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/502.htm" target="_blank" rel="noopener">DeepSeek 更新自研分布式文件系统 3FS，首次公开系统论文</a></h3><div class="bline">四维 75 <span class="approx">≈ 75</span></div><p class="sum">DeepSeek 更新自研分布式文件系统 3FS，并首次公开系统论文，训练与推理数据管道的底层设计对外亮相。</p><span class="src">IT之家</span></article></div></div><ol class="lines"><li><span class="lsc">(74)</span><span class="lid">104</span> <a class="lt" href="https://www.ithome.com/1/044/423.htm" target="_blank" rel="noopener">腾讯 WorkBuddy 接入阿里最新一代千问大模型 Qwen4-Max，未来面向所有用户开放</a></li><li><span class="lsc">(73)</span><span class="lid">105</span> <a class="lt" href="https://www.ithome.com/1/044/536.htm" target="_blank" rel="noopener">韩国公布 AI for All 上线三天数据：日均用户 203.3 万，三家企业瓜分 1700 亿韩元 GPU 补贴</a></li><li><span class="lsc">(72)</span><span class="lid">106</span> <a class="lt" href="https://www.ithome.com/1/044/483.htm" target="_blank" rel="noopener">OpenAI AI 安全部门大洗牌：高管与研究员闹翻，首席研究官亲自接管</a></li><li><span class="lsc">(72)</span><span class="lid">107</span> <a class="lt" href="https://www.ithome.com/1/044/412.htm" target="_blank" rel="noopener">107 万篇新闻洞察：AI 让出稿提速 7.6%、信源减少 6%、评论区冷清 23%</a></li><li><span class="lsc">(71)</span><span class="lid">108</span> <a class="lt" href="https://www.ithome.com/1/044/507.htm" target="_blank" rel="noopener">数据中心成「吞电兽」：美国最大电网运营商警告明年夏天恐出现轮流停电</a></li><li><span class="lsc">(71)</span><span class="lid">109</span> <a class="lt" href="https://www.ithome.com/1/044/528.htm" target="_blank" rel="noopener">布局先进封装：TCL 展出玻璃基封装载板、310mm×310mm 方形硅片</a></li><li><span class="lsc">(71)</span><span class="lid">110</span> <a class="lt" href="https://www.ithome.com/1/044/448.htm" target="_blank" rel="noopener">人均年薪 120 万英镑：Anthropic 英国 2025 年 103 个人干出 1.2 亿英镑薪酬，同比增 114.29%</a></li><li><span class="lsc">(70)</span><span class="lid">111</span> <a class="lt" href="https://www.ithome.com/1/044/529.htm" target="_blank" rel="noopener">高通宣布完成收购自动驾驶技术公司 aiMotive，扩充 Snapdragon Ride 技术组合</a></li><li><span class="lsc">(70)</span><span class="lid">112</span> <a class="lt" href="https://www.ithome.com/1/044/534.htm" target="_blank" rel="noopener">长光卫星：「吉星」宽幅 02C01 星将于近期在珠海附近海域发射</a></li><li><span class="lsc">(70)</span><span class="lid">113</span> <a class="lt" href="https://www.ithome.com/1/044/493.htm" target="_blank" rel="noopener">等了 4 年多：微软 Outlook 下月将登陆苹果 iPhone 锁屏</a></li></ol></section>
+  <section class="theme" id="t-数码消费"><h3 class="th"><span class="dot" style="background:#0e7c86"></span>数码消费<span class="cnt">8</span></h3><p class="tnotes">索尼 A7S4（FX5 同款传感器）为本章最高分；国产旗舰 12000mAh 单电芯 + 100W、腾势 Z 纽北量产电车圈速第一出卡；众擎 T800 三周空翻、Magic Leap 迁得州、REDMI Note 18 Pro Max 规格、荣耀 X90 Pro Max、EEVblog MLCC 失真测量作一行式。</p><div class="grid"><div id="c-数码消费" class="card-anchor"><article class="card noimg"><span class="sc">77</span><span class="nid">201</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/506.htm" target="_blank" rel="noopener">消息称索尼 A7S4 即将发布：采用 FX5 同款传感器，机身设计风格类似 A7R6</a></h3><div class="bline">四维 77 <span class="approx">≈ 77</span></div><p class="sum">消息称索尼 A7S4 即将发布，采用 FX5 同款传感器，机身设计风格向 A7R6 靠拢。</p><div class="cmt">💡 点评：A7S 系列一直是「视频机用最少钱办最多事」的代名词——若真与 FX5 共用传感器，电影线的独占优势被自家微肥掉，全画幅视频门槛还要再降一档。</div><span class="src">IT之家</span></article></div><div id="c-数码消费" class="card-anchor"><article class="card noimg"><span class="sc">76</span><span class="nid">202</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/535.htm" target="_blank" rel="noopener">某国产旗舰手机电池方案曝光：12000mAh 单电芯 + 100W 快充</a></h3><div class="bline">四维 76 <span class="approx">≈ 76</span></div><p class="sum">数码博主曝光某国产旗舰电池方案：12000mAh 单电芯配 100W 快充，厂商正就需求做产品调研。</p><span class="src">IT之家</span></article></div><div id="c-数码消费" class="card-anchor"><article class="card noimg"><span class="sc">75</span><span class="nid">203</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/533.htm" target="_blank" rel="noopener">量产电车纽北圈速第一：比亚迪腾势 Z 官宣本月底国内正式上市</a></h3><div class="bline">四维 75 <span class="approx">≈ 75</span></div><p class="sum">比亚迪腾势 Z 官宣本月底国内正式上市，此前以量产电车纽北圈速第一的成绩完成预热。</p><span class="src">IT之家</span></article></div></div><ol class="lines"><li><span class="lsc">(74)</span><span class="lid">204</span> <a class="lt" href="https://www.ithome.com/1/044/525.htm" target="_blank" rel="noopener">全球首例！众擎量产版人形机器人 T800 完成三周空翻特技</a></li><li><span class="lsc">(72)</span><span class="lid">205</span> <a class="lt" href="https://www.ithome.com/1/044/500.htm" target="_blank" rel="noopener">不造头显改当元件供应商：AR 厂商 Magic Leap 总部迁往得州，拟在当地建设光波导生产设施</a></li><li><span class="lsc">(71)</span><span class="lid">206</span> <a class="lt" href="https://www.ithome.com/1/044/505.htm" target="_blank" rel="noopener">小米 REDMI Note 18 Pro Max 规格曝光：天玑 7550-Ultra 处理器、10080mAh 大电池</a></li><li><span class="lsc">(70)</span><span class="lid">207</span> <a class="lt" href="https://www.ithome.com/1/044/532.htm" target="_blank" rel="noopener">消息称荣耀 X90 Pro Max 采用「微阔屏」设计，暂定 12 月登场</a></li><li><span class="lsc">(70)</span><span class="lid">208</span> <a class="lt" href="https://www.eevblog.com/forum/projects/build-log-measuring-distortion-of-ceramic-capacitors-(mlcc)-with-a-qa403/msg6429453/#msg6429453" target="_blank" rel="noopener">EEVblog Build log：用 QA403 测量陶瓷电容器（MLCC）的失真</a></li></ol></section>
+  <section class="theme" id="t-游戏"><h3 class="th"><span class="dot" style="background:#4f46e5"></span>游戏<span class="cnt">2</span></h3><p class="tnotes">天空之舞×Xbox：《光环》拍电影、《魔兽》改剧集为本章最高分；网易《天下：无限》2028 出卡。Overmono 谈 GTA VI 为 12-18 已报不重复收录。</p><div class="grid"><div id="c-游戏" class="card-anchor"><article class="card noimg"><span class="sc">74</span><span class="nid">501</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/447.htm" target="_blank" rel="noopener">天空之舞与微软 XBOX 扩大合作：《光环》将拍电影，《魔兽》将改编电视剧</a></h3><div class="bline">四维 74 <span class="approx">≈ 74</span></div><p class="sum">天空之舞与微软 Xbox 扩大影视合作，《光环》将拍电影，《魔兽》将改编真人电视剧。</p><span class="src">IT之家</span></article></div><div id="c-游戏" class="card-anchor"><article class="card noimg"><span class="sc">72</span><span class="nid">502</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/509.htm" target="_blank" rel="noopener">网易《天下：无限》官宣：共创「数值与养成」、AI+DLSS 重做美术资产，2028 年上线</a></h3><div class="bline">四维 72 <span class="approx">≈ 72</span></div><p class="sum">网易官宣《天下：无限》，主打共创「数值与养成」，用 AI 与 DLSS 重做美术资产，定档 2028 年上线。</p><span class="src">IT之家</span></article></div></div></section>
+  <section class="theme" id="t-国际时尚"><h3 class="th"><span class="dot" style="background:#b1456b"></span>国际时尚<span class="cnt">2</span></h3><p class="tnotes">Ferrari Pre-Fall 2027 为本章最高分；Ribs And Dust 希腊 Luma Grothe 出卡。BRUTUS「Best Bets」按媒体导购口径 −10 丢弃。</p><div class="grid"><div id="c-国际时尚" class="card-anchor"><article class="card noimg"><span class="sc">71</span><span class="nid">301</span><h3 class="ct"><a class="ct-a" href="https://www.vogue.com/fashion-shows/pre-fall-2027/ferrari" target="_blank" rel="noopener">Ferrari Pre-Fall 2027</a></h3><div class="bline">四维 71 <span class="approx">≈ 71</span></div><p class="sum">Vogue Runway 收录 Ferrari Pre-Fall 2027 系列秀场造型。</p><span class="src">Vogue</span></article></div><div id="c-国际时尚" class="card-anchor"><article class="card noimg"><span class="sc">70</span><span class="nid">302</span><h3 class="ct"><a class="ct-a" href="https://ribsanddust.com/blogs/lookbook/sun-soaked-in-the-aegean-with-luma-grothe" target="_blank" rel="noopener">Ribs And Dust：Luma Grothe，希腊爱琴海</a></h3><div class="bline">四维 70 <span class="approx">≈ 70</span></div><p class="sum">Ribs And Dust 发布 Luma Grothe 的希腊爱琴海lookbook，日光下的度假衣橱写真。</p><span class="src">Ribs And Dust</span></article></div></div></section>
+  <section class="theme" id="t-建筑与设计"><h3 class="th"><span class="dot" style="background:#a16207"></span>建筑与设计<span class="cnt">0</span></h3><p class="tnotes">本期窗口内无达标条目，空章——ArchDaily 窗口内 0 条。</p><div class="t0none">本期窗口内无达标条目，空章。</div></section>
+  <section class="theme" id="t-艺术与绘画"><h3 class="th"><span class="dot" style="background:#7c3aed"></span>艺术与绘画<span class="cnt">1</span></h3><p class="tnotes">维基百科 VR《The Endless Museum》出卡；NASA APOD 针孔日轨全景以全页最高分登上头图，不重复计卡。Museas 为 12-17 已报不重复收录。</p><div class="grid"><div id="c-艺术与绘画" class="card-anchor"><article class="card noimg"><span class="sc">71</span><span class="nid">401</span><h3 class="ct"><a class="ct-a" href="https://www.ithome.com/1/044/492.htm" target="_blank" rel="noopener">用 3D 立体形式呈现维基百科核心词条：多人 VR 知识应用《The Endless Museum》预热明年上线</a></h3><div class="bline">四维 71 <span class="approx">≈ 71</span></div><p class="sum">多人 VR 知识应用《The Endless Museum》预热明年上线，把维基百科核心词条以 3D 展馆形式呈现。</p><span class="src">IT之家</span></article></div></div></section>
+  <section class="theme" id="t-旅行"><h3 class="th"><span class="dot" style="background:#0d9488"></span>旅行<span class="cnt">0</span></h3><p class="tnotes">本期窗口内无达标条目，空章。</p><div class="t0none">本期窗口内无达标条目，空章。</div></section>
+  <section class="theme" id="t-杂志"><h3 class="th"><span class="dot" style="background:#6b7280"></span>杂志<span class="cnt">2</span></h3><p class="tnotes">少数派编辑部年度应用与中国古代寺庙认神指南出卡。</p><div class="grid"><div id="c-杂志" class="card-anchor"><article class="card noimg"><span class="sc">72</span><span class="nid">701</span><h3 class="ct"><a class="ct-a" href="https://sspai.com/prime/story/zhuanglesha-261219" target="_blank" rel="noopener">装了啥：少数派编辑部的年度应用</a></h3><div class="bline">四维 72 <span class="approx">≈ 72</span></div><p class="sum">少数派编辑部年度应用盘点，编辑部成员各自交出今年最离不开的 App 清单。</p><span class="src">少数派</span></article></div><div id="c-杂志" class="card-anchor"><article class="card noimg"><span class="sc">71</span><span class="nid">702</span><h3 class="ct"><a class="ct-a" href="https://sspai.com/post/119975" target="_blank" rel="noopener">中国古代寺庙认神指南</a></h3><div class="bline">四维 71 <span class="approx">≈ 71</span></div><p class="sum">少数派长文梳理中国古代寺庙的殿堂格局与神祇谱系，进庙不再「看不懂、认不全」。</p><div class="cmt">💡 点评：把寺庙当一部立体的「神祇数据库」来读——格局是索引，造像是条目，这篇的妙处在于给了普通人一套可操作的认神方法论。</div><span class="src">少数派</span></article></div></div></section>
+  <section class="theme" id="t-开源热议"><h3 class="th"><span class="dot" style="background:#15803d"></span>开源热议<span class="cnt">1</span></h3><p class="tnotes">GitHub 当日热榜 13 仓：8 仓页面 BLOCKED 无法读取；Leonxlnx/cinetic、fastrepl/anarlog、NVIDIA/physicsnemo 为今日午报已收跳过；php/php-src 老仓库龄 −5 后 65 未达线；收 unitycatalog/unitycatalog（Open Multi-modal Catalog for Data & AI，今日 +68 星）。</p><div class="grid"><div id="c-开源热议" class="card-anchor"><article class="card noimg"><span class="sc">71</span><span class="nid">811</span><h3 class="ct"><a class="ct-a" href="https://github.com/unitycatalog/unitycatalog" target="_blank" rel="noopener">unitycatalog/unitycatalog 登上 GitHub 热榜：Open Multi-modal Catalog for Data &amp; AI 今日 +68 星</a></h3><div class="bline">四维 71 <span class="approx">≈ 71</span></div><p class="sum">unitycatalog/unitycatalog（Open Multi-modal Catalog for Data & AI）登上 GitHub 热榜，今日新增 68 星。</p><span class="src">GitHub Trending</span></article></div></div></section>
+  <footer>
+    <details><summary>本次抓取情况</summary><p style="margin-top:6px">窗口内候选 111 条，27 源中 26 源抓取成功；but does it float 连续第 13 日 502。GitHub 当日热榜 13 仓：8 仓页面 BLOCKED 无法读取，午报已收 3 仓（cinetic、anarlog、physicsnemo）跳过，php/php-src 老仓库龄 −5 后 65 未达线，收 1 仓 unitycatalog。促销与开价条目命中 6 条：iPhone 18 Pro 京东立减、夸克 SVIP、迈从键盘首发、七工匠首发、小米投影仪到手价、Vampire Party 首发限免，−10 后未达线丢弃。建筑与设计（ArchDaily 窗口内 0 条）、旅行两章空章。图源：NASA APOD 取到原生大图并人工核验；其余出卡条目按无图卡处理。</p></details>
+    <p style="margin-top:10px">点标题即可打开原文；回话或要链接请报三位编号（如 001、晚 101）。四维之和 × 命中系数；没标就是没加，可据此核有没有漏加的。</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var timer=null,startX=0,startY=0;
+  document.querySelectorAll('.ct a,.lt,a.ext').forEach(function(a){
+    a.style.webkitTouchCallout='none';
+    a.addEventListener('touchstart',function(e){
+      startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+      timer=setTimeout(function(){
+        var url=a.getAttribute('data-href')||a.href;
+        function done(){var t=document.createElement('div');t.textContent='已复制链接';t.style.cssText='position:fixed;left:50%;bottom:12%;transform:translateX(-50%);background:#191817;color:#eceae6;padding:8px 16px;border-radius:999px;font-size:13px;z-index:99;opacity:.95';document.body.appendChild(t);setTimeout(function(){t.remove()},1500);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback()})}else{fallback()}
+        function fallback(){var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove();}
+        timer=null;
+      },500);
+    },{passive:true});
+    a.addEventListener('touchmove',function(e){
+      if(Math.abs(e.touches[0].clientX-startX)>10||Math.abs(e.touches[0].clientY-startY)>10){clearTimeout(timer);timer=null;}
+    },{passive:true});
+    a.addEventListener('touchend',function(){if(timer){clearTimeout(timer);timer=null;}});
+    a.addEventListener('contextmenu',function(e){e.preventDefault();});
+  });
+})();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body>
+</html>
