@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣晚报 · 2026.12.20</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣晚报</div><div class="meta"><b>入选 32 / 58</b><br><b>2026.12.20　周日</b><br>晚报 · 卡片 15 张 · 6 个主题 · 特别关注 无更新</div></div>
+<p class="note">午后增量以硬科技与游戏为主：维信诺全球首条无 FMM 第 8.6 代 AMOLED 产线点亮、Grok Build 云端智能体获 macOS 虚拟机，同为全页最高 84；数码侧华硕第四代 WOLED 280Hz 显示器开售，游戏侧索尼 PS 年度大奖 GTA6 独揽 9 项白金。本场够 84 分的有 3 条，无破百。特别关注四家本场均无重大新进展；开源热议收 skills、pascalorg editor、mimik 三条当日榜项目。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>10</b></a>
+<a href="#t-数码消费">数码消费<b>9</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>1</b></a>
+<a href="#t-游戏">游戏<b>7</b></a>
+<a href="#t-旅行">旅行<b>2</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/044/727.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-01.jpg" alt=""><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/044/727.htm" target="_blank" rel="noopener">维信诺 ViP 中尺寸量产，全球首条搭载无 FMM 技术第 8.6 代 AMOLED 生产线点亮</a></h3><p>维信诺 12 月 20 日在合肥举行 ViP 中尺寸交付暨生产线点亮仪式，全球首条搭载无 FMM（ViP）技术的第 8.6 代 AMOLED 产线正式点亮。该产线总投资 550 亿元、设计月产能 3.2 万张基板，ViP 技术彻底摆脱传统精细金属掩模版（FMM）限制，使显示性能成倍提升，中尺寸产品将向笔电、车载等应用拓展。</p><div class="cmt"><b>💡 点评</b>无 FMM 是 OLED 从中尺寸走向普及的关键门槛——它绕开了掩模版精度与尺寸的瓶颈，把成本和大尺寸化同时打开。550 亿元产线从点亮到量产还有距离，但这是国产 OLED 在笔电、车载面板上争取话语权的一步实棋。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>10 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.ithome.com/1/044/775.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-02.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.ithome.com/1/044/775.htm" target="_blank" rel="noopener">Grok Build 云端智能体新增 macOS 虚拟机、安卓模拟器支持</a></h3><p>Grok Build 云端智能体近日新增 Beta 版 macOS 独立虚拟机与 Linux 嵌套虚拟化支持，虚拟机预装 Xcode 和 iOS 模拟器，无需 Apple 账户或代码签名即可运行 iOS 应用。智能体可自主完成应用构建、测试，并提供截图与录屏供开发者审查，同时支持 macOS、iPadOS 与 watchOS 应用开发。</p><div class="cmt"><b>💡 点评</b>把 macOS 构建环境搬进云端沙箱，等于让 AI 智能体真正拿到一条完整的 iOS 交付链路——过去卡在签名与账户上的自动化，现在可以端到端跑起来。这是云端 coding agent 从「写代码」迈向「交可运行 App」的关键一步，值得盯住实际产物质量。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.ithome.com/1/044/716.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-03.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.ithome.com/1/044/716.htm" target="_blank" rel="noopener">美国券商 Robinhood 推出智能体交易功能，支持 ChatGPT、Muse、Grok Bot 等</a></h3><p>美国券商 Robinhood 12 月 17 日宣布，在 Muse、ChatGPT 和 Grok Bot 中推出智能体交易：用户可将自己的智能体接入 Robinhood 的 MCP 服务器，用于研究资产、分析投资组合或支出、提议乃至发起交易。接入只需在对应 App 或插件里按提示操作，最快不到一分钟。</p><div class="cmt"><b>💡 点评</b>券商把 MCP 服务器开放给第三方智能体，意味着「AI 替你理财」从演示走向可调用的官方接口。真正值得关注的不是能查行情，而是「发起交易」这一权限边界怎么设定——这决定它到底是工具还是风险。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/044/727.htm" target="_blank" rel="noopener">维信诺 ViP 中尺寸量产，全球首条搭载无 FMM 技术第 8.6 代 AMOLED 生产线点亮</a><span class="sc">84</span></li>
+<li class="row"><span class="no">104</span><a href="https://www.ithome.com/1/044/701.htm" target="_blank" rel="noopener">Meta 在美推出 Hologram 高拟真虚拟分身功能：登陆雷朋智能眼镜，支持 WhatsApp 视频通话</a><span class="sc">82</span></li>
+<li class="row"><span class="no">105</span><a href="https://www.ithome.com/1/044/726.htm" target="_blank" rel="noopener">《国家数据基础设施建设行动计划》征求意见，突破向量数据库、时序数据库、长记忆存储、异构计算协同</a><span class="sc">78</span></li>
+<li class="row"><span class="no">106</span><a href="https://www.ithome.com/1/044/706.htm" target="_blank" rel="noopener">Anthropic 限制外部用户用 Claude 研究 AI 预训练，科技大佬齐反对</a><span class="sc">78</span></li>
+<li class="row"><span class="no">107</span><a href="https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data" target="_blank" rel="noopener">AMD's Venice SoC: Navigating the Data Canals</a><span class="sc">76</span></li>
+<li class="row"><span class="no">108</span><a href="https://www.ithome.com/1/044/691.htm" target="_blank" rel="noopener">美国 AI 付费家庭占比年内翻番，超三分之二选择 ChatGPT</a><span class="sc">76</span></li>
+<li class="row"><span class="no">109</span><a href="https://colinhacks.com/essays/typescript-content-mappers" target="_blank" rel="noopener">TypeScript's new Content Mapper API is a big deal</a><span class="sc">74</span></li>
+<li class="row"><span class="no">110</span><a href="https://www.ithome.com/1/044/694.htm" target="_blank" rel="noopener">赛迪顾问：中国 AI 核心产业规模将达 2.1 万亿元</a><span class="sc">74</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>9 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/044/770.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/044/770.htm" target="_blank" rel="noopener">3299 元：华硕 ROG XG27AQWMG 显示器开售，27 英寸 2K 280Hz WOLED 面板</a></h3><p>华硕 ROG XG27AQWMG 显示器在京东开售，定价 3299 元，采用 27 英寸第四代 WOLED 面板、2560×1440 分辨率与最高 280Hz 刷新率。该面板使用 TANDEM OLED 串联技术，亮度提升 15%、显色体积提升 25%，对比度 1.5M:1，响应时间 0.03ms，并带零雾度光学层降低反光。</p><div class="cmt"><b>💡 点评</b>第四代 WOLED 加串联结构，把亮度与显色一起往上推，针对的是 OLED 显示器长期被诟病的「亮不起来」与镜面反光。280Hz 加 0.03ms 已是对着电竞旗舰去的，是否值得就看这块面板的实际亮度表现。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/044/703.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-05.png" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/044/703.htm" target="_blank" rel="noopener">小米汽车官宣 HyperOS 1.20 智能座舱升级，新增支付宝车载助手、支持腾讯云游戏等</a></h3><p>小米汽车官方补充 HyperOS 1.20 智能座舱升级细节：SU7 与 YU7 的 OTA 1.20 已开启全量推送，新增支持下载腾讯云游戏、上线支付宝车载助手，汽水音乐歌词也登陆小米天际屏，覆盖领航辅助、泊车体验与 iPhone 数字钥匙等。</p><div class="cmt"><b>💡 点评</b>把支付宝助手和云游戏塞进车机，是座舱从「导航+音乐」向生活服务入口扩张的又一个信号。功能本身不算新，但全量推送意味着这些能力已到量产用户手里，可以实际验证体验。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/044/777.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-06.png" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/044/777.htm" target="_blank" rel="noopener">路虎揽胜运动 20 周年版上市：全国限量 300 台，官方指导价 101.6 万元</a></h3><p>路虎揽胜运动二十周年版今日上市，全国限量 300 台、官方指导价 101.6 万元，稀有暴风橙车色仅 10 台，带 TWENTY 纪念标识、23 寸轮毂与 SV 同款运动座椅。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/044/728.htm" target="_blank" rel="noopener">949 元起：ANBERNIC 安伯尼克 RG 47G1 竖版掌机开售，高通骁龙芯片、120Hz 屏幕</a><span class="sc">74</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/044/723.htm" target="_blank" rel="noopener">谷歌财经应用登陆 iOS 平台，提供 AI 驱动的金融问答功能</a><span class="sc">74</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/044/704.htm" target="_blank" rel="noopener">艾利和 LP1000 桌面黑胶唱片机发售：碳纤维唱臂结构、转盘支持发光，2299 元</a><span class="sc">74</span></li>
+<li class="row"><span class="no">207</span><a href="https://www.ithome.com/1/044/697.htm" target="_blank" rel="noopener">华为 Mate X8 折叠屏手机 16GB+2TB 典藏版开售，20999 元</a><span class="sc">74</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/044/754.htm" target="_blank" rel="noopener">安克推出 MagStand 风冷无线充电器：25W 磁吸、1.2 米伸缩线、USB-C 接口三合一设计，599 元</a><span class="sc">72</span></li>
+<li class="row"><span class="no">209</span><a href="https://www.ithome.com/1/044/733.htm" target="_blank" rel="noopener">OPPO 推出 Reno 17 F 5G 手机：5000 万像素潜望长焦、 7000mAh 电池</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>1 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/" target="_blank" rel="noopener">APOD: 2026 December 20 – Solstice: A Year of California Sunsets</a></h3><p>NASA 12 月 20 日天文图（APOD）发布《Solstice: A Year of California Sunsets》，用一整年逐日拍摄的加州日落拼成序列，呈现冬至前后太阳轨迹的周年变化。</p><div class="src">NASA · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-游戏">游戏<span>7 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/044/732.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/044/732.htm" target="_blank" rel="noopener">索尼 PS Blog 2026 年度游戏大奖揭晓，《GTA 6》夺得 9 项头牌</a></h3><p>索尼 PS Blog 12 月 18 日公布 2026 年度游戏大奖，19 个类别全部由玩家投票产生。白金奖杯中《侠盗猎车手 VI》独揽 9 项，加上《GTA Online》与年度最佳工作室，Rockstar 相关共斩获 11 项白金奖；今年官方未公布具体累计投票总数。</p><div class="cmt"><b>💡 点评</b>玩家投票把 GTA6 推到 9 项白金，说明在真正发售前它的期待值已经顶格。这类榜单更像情绪温度计而非质量评价——对玩家有用的是看清哪些作品在下一年真正占据预期。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://www.ithome.com/1/044/722.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://www.ithome.com/1/044/722.htm" target="_blank" rel="noopener">索尼 SIE 公布 2027 年 PS5 游戏阵容预热片，《直到黎明 2》《战神：劳菲》领衔</a></h3><p>索尼 SIE 公布约 2 分钟的 2027 年 PS5 游戏阵容预热片，第一方展示《直到黎明 2》与《战神：劳菲》，第三方涵盖《最终幻想 7：启示录》《古墓丽影：亚特兰蒂斯遗迹》《生化危机：代号维罗妮卡重制版》《王国之心 4》等。</p><div class="cmt"><b>💡 点评</b>预热片把下一年的阵容先摆出来，重点是看 First Party 的节奏——《直到黎明 2》与《战神：劳菲》能否按期，比第三方大名单更能说明 PS5 后发周期的内容储备。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-603"><a class="thumb" href="https://www.ithome.com/1/044/708.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-20T1718-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 603</div><h3><a href="https://www.ithome.com/1/044/708.htm" target="_blank" rel="noopener">国产修仙游戏《黄天逆途》称获得腾讯投资：正着手扩充开发团队、官方建议玩家“按两年时间等待”</a></h3><p>国产修仙单机《黄天逆途》开发团队望虚社宣布取消众筹、已获腾讯投资并扩充团队，官方建议玩家以「两年」为发售预期，游戏使用虚幻 5 引擎、买断制俯视角 ARPG。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">604</span><a href="https://www.ithome.com/1/044/778.htm" target="_blank" rel="noopener">《生化危机》之父三上真司自曝非常喜欢《GTA3》，曾恳求卡普空将其引进日本</a><span class="sc">72</span></li>
+<li class="row"><span class="no">605</span><a href="https://www.ithome.com/1/044/773.htm" target="_blank" rel="noopener">任天堂发布游戏《不义联盟 3》NS2 宣传片，2027 年 4 月 27 日登陆 Nintendo</a><span class="sc">72</span></li>
+<li class="row"><span class="no">606</span><a href="https://www.ithome.com/1/044/718.htm" target="_blank" rel="noopener">卡普空《洛克人：Dual Override》定档明年 4 月 23 日发售，PC 版要求 GTX 1650 显卡起步</a><span class="sc">72</span></li>
+<li class="row"><span class="no">607</span><a href="https://www.ithome.com/1/044/689.htm" target="_blank" rel="noopener">网易《逆水寒》手游官宣携手成家班，把伞作为武器带进游戏</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-旅行">旅行<span>2 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><div class="body"><div class="kick" style="color:#b45309"><span class="sc-inl">72</span>旅行 · 701</div><h3><a href="https://www.vogue.com.tw/article/香港-四季酒店" target="_blank" rel="noopener">Vogue去哪玩｜從雲端山景到中環午夜！入住香港四季酒店，搭百年山頂纜車、感受香港最迷人的跨年夜</a></h3><p>《Vogue》台湾「去哪玩」推荐香港跨年行程：入住中环的香港四季酒店，搭配百年山顶缆车，酒店 2026 年获《富比士旅游指南》二十星与《米其林指南》二钥，并在 12 月推出「Four the Season」圣诞跨年体验。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-旅行-702"><div class="body"><div class="kick" style="color:#b45309"><span class="sc-inl">72</span>旅行 · 702</div><h3><a href="https://www.vogue.com.tw/article/星野集團-beb5-門司港-北九州-福岡" target="_blank" rel="noopener">日本北九州兩天一夜旅遊提案：星野集團新開幕「BEB5 門司港」全客房海峽景觀放題、無邊際大浴場、百年懷舊港都散策</a></h3><p>《Vogue》台湾提出日本北九州两天一夜提案：星野集团新开的「BEB5 门司港」全客房海峡景观、设无边大浴场，为星野旗下第四间 BEB 设施、首度登陆福冈县。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 三榜（总榜 + Python + TypeScript）查池 25 仓，6 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量证据，库龄校正与豁免逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">84</span>开源热议 · 901</div><h3><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">〔创建 320 天〕mattpocock skills：今日 +1170★总榜第 5，工程向 agent skills 合集</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>320</b>天</span><span class="gain"><i>今日</i><b>+1170</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 84</span><span class="bp waive"><i>库龄 320 天（&gt;1 年，−5）；当日总榜第 5 且单日 +1170★（≥1000），双项豁免改 +3 后按 84 计</i></span><span class="beq">= 84</span></div><p>mattpocock/skills 是作者从自己 .agents 目录整理出的工程向 AI agent skills 合集，今日 GitHub 总榜第 5、单日 +1170★，累计约 35.3 万 star、MIT 许可。今天的新动静是这份技能库以「写给真正的工程师」为定位冲上热榜，单日增量在当日全部上榜项目里最高。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">80</span>开源热议 · 902</div><h3><a href="https://github.com/pascalorg/editor" target="_blank" rel="noopener">〔创建 430 天〕pascalorg editor：今日 +51★ TS 榜第 3，开源 3D 建筑与 scan-to-BIM</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>430</b>天</span><span class="gain"><i>今日</i><b>+51</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp waive"><i>库龄 430 天（&gt;1 年，−5）；当日 TS 榜第 3，前 10 豁免改 0</i></span><span class="beq">= 80</span></div><p>pascalorg/editor 是面向 AECO 的开源 3D 建筑软件，支持 scan-to-BIM、浏览器优先、MCP 与 CLI，主打 agent-friendly。今日 GitHub TypeScript 榜第 3、单日 +51★，累计约 2.6 万 star、MIT 许可。今天的新动静是它以「建筑 + AI agent 可调用」的组合进入 TS 榜前三。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">80</span>开源热议 · 903</div><h3><a href="https://github.com/westpoint-io/mimik" target="_blank" rel="noopener">〔创建 275 天〕mimik：今日 +176★ TS 榜第 7，把点击自动转成带截图的步骤指南</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>275</b>天</span><span class="gain"><i>今日</i><b>+176</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp waive"><i>库龄 275 天（91 天–1 年，−3）；当日 TS 榜第 7，前 10 豁免改 0</i></span><span class="beq">= 80</span></div><p>westpoint-io/mimik 是浏览器扩展与桌面应用，把用户的一串点击自动转成带标注截图的分步操作指南，本地优先、隐私优先。今日 GitHub TypeScript 榜第 7、单日 +176★，累计约 2724 star、MIT 许可。今天的新动静是这类「操作即文档」工具在 vibe coding 语境下重新受到关注。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>空标题杂志源 HTTP 403 重试仍失败；Harper's BAZAAR/ELLE/HN 首抓超时、单源重试救回；其余 wb 源正常（grok/skip 与 SKIP_LOCAL 未访）</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。</p>
+<p>想看哪条，直接报三位编号（比如 101、晚 101），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 58 条、入选 32 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
