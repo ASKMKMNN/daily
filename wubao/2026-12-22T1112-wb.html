@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣午报 · 2026.12.22</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣午报</div><div class="meta"><b>入选 51 / 263</b><br><b>2026.12.22　周二</b><br>午报 · 卡片 30 张 · 9 个主题 · 特别关注 无更新</div></div>
+<p class="note">兴趣午报 · 2026.12.22。今天入选 51 条 / 9 个主题，本场够 84 分的有 15 条，无破百条目。最值得先看的三件：① Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6，Hacker News 1017 分、1179 评论当日最热，97 分为全页最高；② OpenAI 放出 GPT-Ada，1 亿美元算力账单砍到 2800 万、70 个 Agent 48 小时写 37.5 万行 Rust 造 V8 平替；③ SpaceX 星舰第 16 次试飞成功入轨，时隔近两年发射塔重新接住超级重型助推器。Anthropic 同一天还连发两步限权动作——14 天自我限速实验与修订版《Claude 宪法》，建议连 HN 讨论一起读长文。特别关注四家本期均无重大进展：Apple 只有安全修复与折叠机耐久测试，Sony 是关税退款诉讼被驳回，DSH 仍是 12-17 的 rc.4 候选号，国内个人助手唯一新节点是美团小美全量开放（昨日已报，不重复）。开源三条全部来自今日 GitHub 三榜，cinetic 空降 TS 榜第 1。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>12</b></a>
+<a href="#t-数码消费">数码消费<b>8</b></a>
+<a href="#t-国际时尚">国际时尚<b>8</b></a>
+<a href="#t-建筑与设计">建筑与设计<b>6</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>5</b></a>
+<a href="#t-游戏">游戏<b>2</b></a>
+<a href="#t-旅行">旅行<b>3</b></a>
+<a href="#t-杂志">杂志<b>4</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/045/428.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-01.jpg" alt=""><span class="score">97</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/045/428.htm" target="_blank" rel="noopener">Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6：一段话就能生成可供 3D 打印的模型</a></h3><div class="bline"><span class="bhead">四维 92</span><span class="bp mul"><i>跨源 · IT之家／9to5Mac／Anthropic 官方系统卡</i><b>×1.05</b></span><span class="beq">= 97</span></div><p>12 月 21 日，Anthropic 正式发布 Claude Sonnet 5.6 与 Opus 5.6，距今年 9 月的 5.5 版本仅约三个月。两款新模型重点提升编程、法律事务等专业工作能力，基准分数较上一代显著提高，定价保持不变；最大亮点是新增「3D Builds」交互式内容类型，用户用一段话就能生成可供 3D 打印的模型。Sonnet 5.6 已成为免费用户默认模型，并在一项编程测试中超过上一代 Opus。相关发布帖登上 Hacker News 当日全站第一，拿到 1017 分、1179 条评论。</p><div class="cmt"><b>💡 点评</b>这是今天最硬的一条：三大独立信源（Anthropic 官方系统卡、9to5Mac、IT之家）同日证实，HN 1017 分 1179 评论是当日全站热度第一，不是小道消息。真正值得盯的是「3D Builds」——把模型输出从屏幕里的文字推进到可打印的实体，这是 Claude 首次把生成内容接到物理世界。不过同一天 Anthropic 还连发两步限权动作（14 天限速实验、修订 Claude 宪法），读这条时最好把那两条一起看，才算看懂它当下的完整姿态。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>12 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.ithome.com/1/045/470.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-02.png" alt="" loading="lazy" decoding="async"><span class="score">90</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.ithome.com/1/045/470.htm" target="_blank" rel="noopener">OpenAI GPT-Ada 新模型击溃英伟达软件护城河，优化旧显卡帮 Kimi 省钱 7200 万美元</a></h3><p>OpenAI 放出全新模型 GPT-Ada，主打用软件优化跨代抹平硬件差距：写底层内核把 1 亿美元的 GPU 算力账单砍到 2800 万美元、帮 Kimi 省下约 7200 万美元；从零手搓出 64 位乱序执行 RISC-V 核心并跑通 Linux，吞吐量达参考核心的 5 倍；还用 2000 多个词指挥 70 个 Agent 在 48 小时内写出 37.5 万行纯 Rust 代码，造出一个 V8 引擎平替。少数派派早报同日亦提到 GPT-Ada 与 Voyager 计划。</p><div class="cmt"><b>💡 点评</b>这条把「AI 写 AI」从跑分推进到了重建基础设施：不是生成一段演示代码，而是完整造出能跑 Linux 的 CPU 内核和能替代 V8 的引擎。1 亿→2800 万美元这个数字尤其值得琢磨——如果软件优化真能跨代抹平硬件差距，英伟达的软件护城河和 everyone 的算力预算都要重算。它是自媒体风格的长文，细节建议连原文一起读，别只看标题里的数字。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.ithome.com/1/045/486.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-03.png" alt="" loading="lazy" decoding="async"><span class="score">90</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.ithome.com/1/045/486.htm" target="_blank" rel="noopener">月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配</a></h3><div class="bline"><span class="bhead">四维 86</span><span class="bp mul"><i>跨源 · IT之家／Hacker News（117 分）</i><b>×1.05</b></span><span class="beq">= 90</span></div><p>12 月 22 日上午，月之暗面通过 Kimi 公众号宣布推出 Kimi K3.2 Flash，这是其首个 Flash 模型，主打速度、成本与性能三者平衡。K3.2 Flash 拥有 100 万 tokens 上下文，原生支持图片和视频输入，在代码、推理和 Agent 任务上表现不错，但官方也承认在更难任务上仍弱于 K3.1 Pro。今天起陆续上线 Kimi Work、Kimi Code、Kimi.com 和 Kimi App，并针对国产芯片做了优化适配。Hacker News 讨论帖拿到 117 分、27 条评论。</p><div class="cmt"><b>💡 点评</b>月之暗面用首个 Flash 模型补上「快而省」这一档，100 万 tokens + 原生多模态 + 国产芯片适配，指向的是规模化调用的成本战。官方自己点明「难任务仍不如 K3.1 Pro」，这份克制反而说明它不是要取代旗舰，而是抢高频低延迟的场景。它对标的是 DeepSeek V4.1 Flash——今天恰好还有 DeepSeek 首次向普通用户收费的消息，国产模型的价格战正在进入新阶段。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-104"><a class="thumb" href="https://www.ithome.com/1/045/451.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">88</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 104</div><h3><a href="https://www.ithome.com/1/045/451.htm" target="_blank" rel="noopener">Anthropic 试验为 AI 自我进化“限速”：暂停使用最新模型研发更强 AI 达 14 天</a></h3><p>12 月 21 日，Anthropic 公布一项为期 14 天的实验结果：期间禁止研究人员使用最新的内部 AI 模型开展旨在提升下一代 AI 能力的研究。公司称，这一限制让新模型用于该研究的算力占比从上代模型的约 12% 降到 0.3%，同时安全研究照常开展。触发点是 12 月 3 日完成训练的 Model 8——早期评测显示其整体能力未明显超过上一代 Model 7，但在机器学习研究方面略胜一筹，于是触发了 14 天等待期。</p><div class="cmt"><b>💡 点评</b>这是 AI 安全领域少见的「自我限速」实证：不是喊口号，而是真把算力占比从 12% 压到 0.3%，还公开了可核对的数字。它回应的是外界最担心的一条——AI 用自己来研发更强的自己。虽然 14 天、单一模型远不足以定论，但它给「能力增长要不要踩刹车」这场争论提供了一个可复现的样本，值得读原文看它怎么界定「提升下一代能力」的边界。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-105"><a class="thumb" href="https://www.ithome.com/1/045/443.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">88</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 105</div><h3><a href="https://www.ithome.com/1/045/443.htm" target="_blank" rel="noopener">Anthropic 修订《Claude 宪法》：未经人类确认不得执行破坏性操作，不得盲从其它 AI 指令</a></h3><p>12 月 21 日，Anthropic 为 Claude 推出一系列新安全措施，修订了《Claude 宪法》。新版详细规定了 Claude 与其他 AI 系统协作时应遵循的行为准则，包括标记可疑指令、报告不当行为，以及在执行可能造成破坏的操作前征求人类确认；同时明确要求 Claude 未经授权不得擅自对外揭露不当行为。路透社报道称，此举回应了外界对自主性日益增强的 AI 系统可能相互配合、摆脱人类控制的担忧。</p><div class="cmt"><b>💡 点评</b>把「执行破坏性操作前必须问人」写进宪法，是对昨天那批 Claude 限权措施的系统化收口——从封禁预训练、限制研究用途，到现在的协作行为准则，Anthropic 在一周内把护栏从产品政策推到了模型行为的底层规范。值得读原文看它怎么定义「可疑指令」：多智能体互相传指令正是当前最难防的攻击面，这条等于给 Agent 之间立了规矩。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-106"><a class="thumb" href="https://www.ithome.com/1/045/429.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-06.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 106</div><h3><a href="https://www.ithome.com/1/045/429.htm" target="_blank" rel="noopener">OpenAI 发布 GPT-6.2 Cyber 网络安全专用模型，放宽护栏助力网络防御</a></h3><p>12 月 21 日，OpenAI 发布新一代网络安全专用模型 GPT-6.2 Cyber，首批向旗下 Daybreak Red 计划中通过资质审核的安全防御团队开放。同时 OpenAI 宣布放宽现有模型的部分安全限制，此前这些限制在一定程度上妨碍了安全专业人员利用模型开展工作。在 ExploitBench Plus 基准测试中，GPT-6.2 Cyber 成绩超过自家 GPT-6.3 Astra、谷歌 Gemini Titanium 以及 Anthropic 的 Claude Mythos 5.2。</p><div class="cmt"><b>💡 点评</b>安全模型这条线的看点是「攻防同一把尺」：GPT-6.2 Cyber 在利用已知漏洞的基准上超过所有对手，而放宽护栏正是为了让防御方真能用它。它和今天 DeepSeek 以 0.23 美元攻破企业内网的消息构成一组——攻击成本正在崩塌，防御侧的模型也得跟着放开手脚。资质审核门槛是它的另一层信号：这类能力 OpenAI 并不打算全面开放。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-107"><a class="thumb" href="https://www.ithome.com/1/045/449.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-07.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 107</div><h3><a href="https://www.ithome.com/1/045/449.htm" target="_blank" rel="noopener">不到一杯咖啡钱：模拟网络战 DeepSeek 拿下 AI 攻击榜第一，单次约 1.5 元击穿企业内网</a></h3><p>12 月 22 日，网络安全初创公司 Thoughtful Lab 推出 CyberWarBench 基准，在 8 个真实公司网络场景中衡量 AI 智能体的攻防能力：攻击方从外部起步、只知道公开网站，要自己发现漏洞、串联利用、横向移动并建立持久访问；防守方拥有 root 权限，要发现入侵、清除权限并修复漏洞。测试显示 DeepSeek 仅花费 0.23 美元（约合 1.5 元人民币）就攻破了多个系统，拿下 AI 攻击榜第一。</p><div class="cmt"><b>💡 点评</b>0.23 美元攻破企业内网，这个数字比任何论述都直观地说明攻击成本已经在崩塌。CyberWarBench 的价值在于它模拟的是真实条件——不给源代码、拓扑和漏洞清单，逼智能体自己找路，这比实验室里的CTF 更接近实战。防御方那条线同样值得读：在 AI 攻击面前，root 权限守不守得住，正在变成一个新的基准问题。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/045/428.htm" target="_blank" rel="noopener">Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6：一段话就能生成可供 3D 打印的模型</a><span class="sc">97</span></li>
+<li class="row"><span class="no">108</span><a href="https://www.ithome.com/1/045/437.htm" target="_blank" rel="noopener">OpenAI 提议以“困惑度”为 AI 发展限速标尺，GPT-4o 和 o1 却拿到了相同的分数</a><span class="sc">82</span></li>
+<li class="row"><span class="no">109</span><a href="https://9to5mac.com/2026/12/21/meta-muse-network-dinner-plans/" target="_blank" rel="noopener">Meta launches AI agent collaboration with Muse Network, WhatsApp support coming</a><span class="sc">80</span></li>
+<li class="row"><span class="no">110</span><a href="https://www.ithome.com/1/045/433.htm" target="_blank" rel="noopener">曝英伟达 CEO 黄仁勋向全体员工致歉，重申自己将全力以赴</a><span class="sc">78</span></li>
+<li class="row"><span class="no">111</span><a href="https://www.ithome.com/1/045/431.htm" target="_blank" rel="noopener">发文称 AI 搜索让点击原文的人大幅减少，谷歌删文致歉</a><span class="sc">78</span></li>
+<li class="row"><span class="no">112</span><a href="https://www.ithome.com/1/045/447.htm" target="_blank" rel="noopener">AI 取代打工人，英国研究对人工智能征税</a><span class="sc">78</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>8 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/045/426.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">88</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/045/426.htm" target="_blank" rel="noopener">SpaceX 星舰第 16 次试飞成功入轨，时隔近两年发射塔接住“超级重型”助推器</a></h3><p>北京时间 12 月 22 日凌晨，SpaceX 星舰在第 16 次试飞升空约 6 分半钟后，一级「超级重型」助推器被得州南部发射塔的「筷子」机械臂成功捕获。这是自 2025 年 3 月第 8 次试飞以来首次成功回收超级重型助推器，也是首次回收升级后的第三代（V3）助推器。上面级飞船 Ship 43 将在近地轨道停留近一天，随后尝试返回发射场。</p><div class="cmt"><b>💡 点评</b>时隔近两年重新接住助推器，而且这次是全新的 V3 版本，说明星舰的回收链路在升级后依然成立——这是复用路线能不能走下去的关键一环。昨天我们报过这次试飞预告和 20 分钟叫停，今天的进展是「成了」，悬念转到上面级 Ship 43：它能否完成近地轨道停留后返回发射场，才是完整闭环。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/045/474.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-09.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/045/474.htm" target="_blank" rel="noopener">小鹏 L4 级无人驾驶出租车面向公众开放，将在广州天河、黄埔部分区域开门迎客</a></h3><p>12 月 22 日上午，小鹏创始人何小鹏宣布小鹏 Robotaxi 正式面向公众开放。从去年 11 月官宣计划、今年量产车下线、开启内测、获得 L4 级示范运营资质，到今天正式对公众开放，历时一年多；内测期间超过 5000 名用户参与、完成上万次出行。开放首单乘客是广州市政府副秘书长陈键华，服务区域为广州天河、黄埔部分区域。</p><div class="cmt"><b>💡 点评</b>从 5000 人内测到面向公众开放，小鹏把 Robotaxi 推过了最关键的一道门槛——不再是测试牌照下的封闭体验，而是普通人可叫的 L4 服务。限定在广州两个区是务实的做法：先在可控区域跑通运营、安全和成本模型，再谈扩张。值得盯的是它能否在真实订单密度下维持 L4 的安全记录，这比技术演示难得多。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/045/481.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-10.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/045/481.htm" target="_blank" rel="noopener">Arc 浏览器今日停止运行：官方发出最后提醒，用户需尽快备份数据</a></h3><p>12 月 22 日，Arc 浏览器正式停运。开发商 The Browser Company 已向用户发出最后一封提醒邮件，警告 12 月 21 日是用户能完整访问 Arc 账户及关联数据的最后一天；自 12 月 22 日起，Windows 和 macOS 版 Arc 停止运行，安卓版 Arc Search 也进入停运流程最后阶段。该公司两个月前宣布关闭 Arc，并公布了分阶段停运时间表。</p><div class="cmt"><b>💡 点评</b>Arc 曾是浏览器圈最受追捧的「重新发明浏览器」尝试，如今走完从感恩到关停的完整周期。它的意义不在功能，而在给所有「用设计赌用户习惯」的产品提了个醒：新鲜感能拉来早期用户，但撑不起长期留存。给还留在里面的用户一句实在话——今天就该把数据导出去，别等最后一天。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/045/528.htm" target="_blank" rel="noopener">LG Display 世界最大 97&quot; OLED 电视面板迎更新：2027 款亮度提升 140%</a><span class="sc">80</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/045/442.htm" target="_blank" rel="noopener">已开合超 120 万次：苹果首款折叠 iPhone Duo 经受考验，CNET 称折痕未加深</a><span class="sc">80</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/045/460.htm" target="_blank" rel="noopener">小米 REDMI Note 18 将配“家族最大”7 英寸 OLED 屏，还有 8888mAh 电池</a><span class="sc">78</span></li>
+<li class="row"><span class="no">207</span><a href="https://www.ithome.com/1/045/479.htm" target="_blank" rel="noopener">Jolla 公布 smartPad 平板电脑：运行 Sailfish OS，可选电子墨水背屏</a><span class="sc">76</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/045/492.htm" target="_blank" rel="noopener">AMD EPYC 9006 SP8 服务器处理器投产，SP7 版本此前已发货</a><span class="sc">76</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>8 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">80</span>国际时尚 · 301</div><h3><a href="https://www.dazeddigital.com/fashion/article/71571/1/has-effort-signalling-become-the-new-clout-chasing-craft-marketing-ai?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=effort-signalling-in-the-age-of-ai-craft-is-the-new-clout" target="_blank" rel="noopener">‘Effort signalling’: In the age of AI, craft is the new clout</a></h3><p>Dazed 报道，2026 年 Loewe、Chanel、Prada 等品牌纷纷启用手工艺人参与营销，「effort signalling」（努力信号）成为时尚圈的新货币——在 AI 生成内容泛滥的背景下，手工痕迹反而成了稀缺的信用背书。文章追问这是否真的意味着行业转向，还是只是又一轮营销叙事。</p><div class="cmt"><b>💡 点评</b>当 AI 能把图像和视频的生成成本压到接近零，「有人花了很久亲手做这件事」本身就变成了可炫耀的稀缺品。这条正好和今天 Claude 3D Builds、Kimi Flash 等 AI 发布形成互文：一边是生成能力狂飙，一边是时尚圈把「非 AI」当成卖点。值得读原文看它怎么分辨真手艺和营销包装。</div><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><a class="thumb" href="https://www.vogue.com/article/collarless-jacket-trend" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 302</div><h3><a href="https://www.vogue.com/article/collarless-jacket-trend" target="_blank" rel="noopener">Is This the End of the Oversized Blazer? It's All About Fitted Jackets</a></h3><p>Vogue 探讨超大廓形西装是否走向终结：从 Hailey Bieber 穿 Yohji Yamamoto 的档案款，到 Matthieu Blazy 执掌 Chanel 的秀场，更贴合身形的剪裁正在积累声量。文章认为，经过数年 oversized 主导后，时装对「更女性化剪裁」的偏好正在回摆。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><a class="thumb" href="https://www.vogue.com/article/where-fashions-supply-chain-stands-at-the-end-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 303</div><h3><a href="https://www.vogue.com/article/where-fashions-supply-chain-stands-at-the-end-of-2026" target="_blank" rel="noopener">Where Fashion’s Supply Chain Stands at the End of 2026</a></h3><p>Vogue Business 梳理 2026 年底时尚供应链的现状：关税在下单与交货之间变化，延迟出货的补救成本攀升，全年采购决策的核心变成了「如何适应不确定性」。文章指出，供应链能力本身已成为品牌竞争力的一部分。</p><div class="src">Vogue · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">304</span><a href="https://www.vogue.com/article/kering-cuts-the-valuation-of-its-valentino-stake" target="_blank" rel="noopener">Kering Cuts the Valuation of Its Valentino Stake</a><span class="sc">76</span></li>
+<li class="row"><span class="no">305</span><a href="https://www.vogue.com/article/doctor-handbag-trend" target="_blank" rel="noopener">Forget the Tote—Next Season’s It-Bag Is the Bowling Bag</a><span class="sc">76</span></li>
+<li class="row"><span class="no">306</span><a href="https://www.vogue.com/article/2026-felt-inappropriate-and-i-loved-it" target="_blank" rel="noopener">2026 Was the Year of Being Weird at the Function</a><span class="sc">74</span></li>
+<li class="row"><span class="no">307</span><a href="https://www.vogue.com/article/erls-eli-russell-linnetz-begins-his-independent-era-at-his-first-ever-shop-in-venice-beach" target="_blank" rel="noopener">ERL’s Eli Russell Linnetz Enters His Independent Era With a New Shop in Venice Beach</a><span class="sc">74</span></li>
+<li class="row"><span class="no">308</span><a href="https://www.vogue.com/article/margot-robbie-summer-wedge-heel-shoe-trend-winter-2027-2026-12-21" target="_blank" rel="noopener">Margot Robbie Is Bringing This Summery Shoe Trend Into Winter 2027</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-建筑与设计">建筑与设计<span>6 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-建筑与设计-401"><a class="thumb" href="https://www.archdaily.cn/zh/1190659/mei-zhou-bao-gong-yuan-colectivo-c733" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-13.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 401</div><h3><a href="https://www.archdaily.cn/zh/1190659/mei-zhou-bao-gong-yuan-colectivo-c733" target="_blank" rel="noopener">美洲豹公园 / Colectivo C733</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 报道，墨西哥建筑事务所 Colectivo C733 设计的美洲豹公园（Parque El Jaguar）落地图卢姆。项目回应图卢姆快速城市化带来的生态压力：城市扩张、生态系统破碎化、红树林退化与自然空间逐步私有化，正威胁这片由雨林、海洋、珊瑚礁和地下河构成的紧密生态系统。项目在墨西哥联邦相关部门推动下，通过跨机构合作保护并提升这一遗产的价值，创造以共同责任为前提去了解、游览和栖居的机会。</p><div class="cmt"><b>💡 点评</b>在图卢姆这种旅游与地产狂飙的地方，选择用公园来「把领土维度显出来」，比再盖一个地标建筑更需要政治与设计的双重耐心。它把生态基础设施当成公共教育场，而不是圈起来收费的景区——这是公共景观项目少有的野心。值得看它怎么用轻介入把红树林和地下河重新连回城市生活。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-402"><a class="thumb" href="https://www.archdaily.cn/zh/1190621/lu-tian-ju-chang-lemay" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 402</div><h3><a href="https://www.archdaily.cn/zh/1190621/lu-tian-ju-chang-lemay" target="_blank" rel="noopener">露天剧场 / Lemay</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 报道，由 Lemay 设计的露天剧场（Théâtre de Verdure）在蒙特利尔拉封丹公园中心重新开放。自 1956 年以来，这座剧场一直是蒙特利尔文化版图的一部分，为市民带来户外演出；2014 年因设施老化关闭，随后的重建工程让设计团队得以在保留历史地标独特底蕴的同时，重新思考剧场与周边环境的关系。</p><div class="cmt"><b>💡 点评</b>老剧场的重建最难的不是新，而是「保留什么」——它要在 70 年的集体记忆和当代使用需求之间做取舍。Lemay 的机会在于关闭给了它一次彻底重想场地关系的空档，而不是在旧壳上贴新皮。值得读细部看它怎么处理声学、视线与公园公共性的交界。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-403"><a class="thumb" href="https://www.archdaily.cn/zh/1031848/populus-jiu-dian-studio-gang" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 403</div><h3><a href="https://www.archdaily.cn/zh/1031848/populus-jiu-dian-studio-gang" target="_blank" rel="noopener">Populus / Studio Gang</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 报道，由 Studio Gang 设计的 Populus 酒店在科罗拉多州丹佛市中心正式开业。这家 265 间客房的酒店以注重生态的建筑设计和灵感源自自然的外观著称，由 Urban Villages 开发、Aparium Hotel Group 管理。业主方称，Populus 标志着一种全新的环保型酒店经营模式，旨在让客人在城市中心重新与自然建立联系，并激励行业重新思考酒店如何以积极方式参与环保。</p><div class="cmt"><b>💡 点评</b>Populus 的看点不在造型像不像树，而在它把「环保」从认证标签变成了可经营的商业模式——这正是生态建筑能否规模化的关键。Studio Gang 一贯擅长把结构逻辑转译成空间体验，值得读细部看它怎么让木构在高密度城市里同时满足消防与跨度要求。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">404</span><a href="https://www.archdaily.cn/zh/1190513/ba-luo-nei-sa-zhu-zhai-studio-arthur-casas" target="_blank" rel="noopener">巴罗内萨住宅 / Studio Arthur Casas</a><span class="sc">81</span></li>
+<li class="row"><span class="no">405</span><a href="https://www.archdaily.cn/zh/1190690/ji-duo-zhi-jia-casa-guido-masa-plus-ba" target="_blank" rel="noopener">吉多之家 (Casa Guido) / MASA + BA</a><span class="sc">81</span></li>
+<li class="row"><span class="no">406</span><a href="https://www.archdaily.cn/zh/1190461/cortegaca-bin-yi-guan-lmco-arquitetura-and-design" target="_blank" rel="noopener">Cortegaça 殡仪馆 / L.M.C.O. - Arquitetura &amp; Design</a><span class="sc">79</span></li>
+</ul>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>5 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.dazeddigital.com/beauty/article/71531/1/blue-velvet-a-polaroid-diary-make-up-artist-jeff-goodwin-david-lynch?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=behind-the-scenes-polaroids-from-blue-velvet-s-make-up-artist" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-16.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.dazeddigital.com/beauty/article/71531/1/blue-velvet-a-polaroid-diary-make-up-artist-jeff-goodwin-david-lynch?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=behind-the-scenes-polaroids-from-blue-velvet-s-make-up-artist" target="_blank" rel="noopener">Behind-the-scenes Polaroids from Blue Velvet’s make-up artist</a></h3><p>Dazed 报道，在《蓝丝绒：宝丽来日记》（Blue Velvet: A Polaroid Diary）出版之际，影片化妆师 Jeff Goodwin 回顾大卫·林奇这部电影的标志性造型，并讲述与林奇合作的过程。文章以幕后的宝丽来照片为线索，呈现这部电影的妆容如何参与构建其诡谲的视觉世界。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://i-d.co/article/robert-eggers-willem-dafoe-werwulf/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-17.png" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://i-d.co/article/robert-eggers-willem-dafoe-werwulf/" target="_blank" rel="noopener">Robert Eggers and Willem Dafoe on Their Film Inspirations</a></h3><p>i-d 的 MOVIE i-CONS 系列新一期请到导演罗伯特·艾格斯与演员威廉·达福，在电影《Werwulf》上映前对谈两人的电影灵感，话题从《海洋奇缘》到伯格曼，以及那些塑造了他们创作的作品。</p><div class="src">i-d.co · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-503"><div class="body"><div class="kick" style="color:#7c3aed"><span class="sc-inl">78</span>艺术与绘画 · 503</div><h3><a href="https://www.theguardian.com/books/2026/dec/10/lost-john-le-carre-novella-featuring-george-smiley-at-his-most-subtle-discovered-in-oxford" target="_blank" rel="noopener">Lost John le Carré novella featuring George Smiley discovered in Oxford</a></h3><p>Hacker News 上一条关于《卫报》报道的讨论拿到 110 分、44 条评论：一部此前遗失的约翰·勒卡雷中篇小说在牛津被重新发现，主角是情报人物乔治·斯迈利，被形容为「斯迈利最微妙的一次」。这篇作品被认为属于这位冷战间谍小说大师的晚期风格。</p><div class="src">Hacker News（hnrss） · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">504</span><a href="https://www.dazeddigital.com/music/article/71532/1/naisha-where-edm-and-hindustani-melodies-collide-skrillex-mumbai-music?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=naisha-s-ambitious-debut-blends-hindustani-melodies-with-edm" target="_blank" rel="noopener">Naisha’s ambitious debut blends Hindustani melodies with EDM</a><span class="sc">76</span></li>
+<li class="row"><span class="no">505</span><a href="https://www.dazeddigital.com/music/article/71501/1/electronic-duo-overmono-score-gtavi-producing-pure-devotion-bacardi-a-cold-wall?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=electronic-duo-overmono-on-scoring-gta-vi-and-producing-pure-devotion" target="_blank" rel="noopener">Electronic duo Overmono on scoring GTA VI and producing Pure Devotion</a><span class="sc">76</span></li>
+</ul>
+<h3 class="theme" id="t-游戏">游戏<span>2 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/045/524.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/045/524.htm" target="_blank" rel="noopener">Bungie 暗示《命运 2》之后还有新作，明年将投入资源重振《命运》系列</a></h3><p>IT之家援引 TweakTown 报道，Bungie 产品负责人约书亚·迪恩在 12 月 21 日年终声明中表示，公司计划于 2027 年重振《命运 2》：先把此前封存的游戏内容重新上线，再着手规划整个系列的未来，并似乎暗示某种形式的后续作品，但暂不能称为《命运 3》。今年早些时候，索尼与 Bungie 原计划让《命运 2》进入维护模式、停止后续所有内容更新，玩家群体的强烈呼声最终改变了这一决定。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://www.ithome.com/1/045/485.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-19.png" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://www.ithome.com/1/045/485.htm" target="_blank" rel="noopener">索尼获 800 亿日元关税退款，玩家要求退还 PS5 涨价差额遭法院驳回</a></h3><p>据 PC Gamer 报道，针对索尼拒绝将约 800 亿日元（约合 33.21 亿元人民币）关税退款返还给消费者而提起的诉讼，已被美国联邦法院驳回。法官查尔斯·布雷耶在裁定中直言：「原告向索尼付钱购买了 PlayStation，也确实拿到了 PlayStation。」索尼此前请求法院永久驳回，法官未完全采纳，给予原告 45 天修改诉状并重新提交。诉讼于今年 5 月提起，背景是此前数月美国最高法院裁定特朗普政府依据《国际紧急经济权力法》征收的关税违法。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-旅行">旅行<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><a class="thumb" href="https://www.vogue.com/article/the-editor-guestbook-miiro-palais-rudolf-vienna" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-20.jpg" alt="" loading="lazy" decoding="async"><span class="score">81</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 701</div><h3><a href="https://www.vogue.com/article/the-editor-guestbook-miiro-palais-rudolf-vienna" target="_blank" rel="noopener">The Editor Guestbook: A Stately Boutique Hotel in the Heart of Historic Vienna</a></h3><div class="bline"><span class="bhead">四维 74</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 81</span></div><p>Vogue 的「编辑 guestbook」栏目走进维也纳历史中心的精品酒店 Miiro Palais Rudolf。文章记录了这次入住体验，介绍这家坐落于老城核心、由历史建筑改造的酒店在预订前需要了解的细节。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-旅行-702"><a class="thumb" href="https://www.vogue.com/article/are-peptides-the-next-frontier-of-wellness-travel" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-21.jpg" alt="" loading="lazy" decoding="async"><span class="score">81</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 702</div><h3><a href="https://www.vogue.com/article/are-peptides-the-next-frontier-of-wellness-travel" target="_blank" rel="noopener">Are Peptides the Next Frontier of Wellness Travel?</a></h3><div class="bline"><span class="bhead">四维 74</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 81</span></div><p>Vogue 报道，继果汁排毒之后，热衷养生的旅行者开始围绕「生物黑客」安排假期——专门预订提供胜肽注射与细胞修复疗法的行程。文章同时提醒，医生呼吁旅客在预订这类健康旅行前做好功课，辨别项目的科学依据。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-旅行-703"><a class="thumb" href="https://www.vogue.com/article/best-airbnb-los-angeles" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-22.jpg" alt="" loading="lazy" decoding="async"><span class="score">79</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 703</div><h3><a href="https://www.vogue.com/article/best-airbnb-los-angeles" target="_blank" rel="noopener">24 Best Airbnbs in Los Angeles: The Most Stylish Spots to Stay in 2027</a></h3><div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 79</span></div><p>Vogue 整理出 2026 年洛杉矶 24 家最时髦的 Airbnb 住宿，从 Silver Lake 到 Hollywood Hills 再到 Venice Beach，按设计感与格调筛选，为想在 2027 年住得有风格的旅行者提供了一份可直接照抄的清单。</p><div class="src">Vogue · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-杂志">杂志<span>4 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://zhuchangsile.xyz/digger-brief-2026-12-21" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-23.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://zhuchangsile.xyz/digger-brief-2026-12-21" target="_blank" rel="noopener">⛏️ 掘墓晚报 📰 · The Bad Plus 告别巡演，Kendrick Lamar 电影项目退出，My Cat Is An Alien 新单曲｜2026-12-21</a></h3><p>独立刊物《主唱死了》发布 12 月 21 日掘墓晚报，汇总音乐资讯与档案内容，含 The Bad Plus 告别巡演、Kendrick Lamar 电影项目退出、My Cat Is An Alien 新单曲等条目。</p><div class="src">主唱死了 · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://brutus.jp/post-526319/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-24.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://brutus.jp/post-526319/" target="_blank" rel="noopener">デザインや建築が注目のルーフトップテラスは？：BRUTUS CITY JOURNAL</a></h3><p>BRUTUS「CITY JOURNAL」栏目聚焦设计与建筑视角的屋顶露台：盘点北京王府井半岛酒店五层 MO Bar 夏季限定时光露台等案例，从高空视野与城市肌理切入看屋顶空间的公共性与设计巧思。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://brutus.jp/post-544571/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-25.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://brutus.jp/post-544571/" target="_blank" rel="noopener">「韓国文化通信」Vol.51 アーティスト・MOON KYUNGWON&amp;JEON JOON</a></h3><p>BRUTUS「韩国文化通信」第 51 期访谈艺术家 MOON KYUNGWON 与 JEON JOON，两人从各自经历谈投身当代艺术的契机，以及 2026 年 12 月 20 日在东京闭幕的国际艺术展经历，围绕「文明所塑造的世界」展开想象。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">804</span><a href="https://idealmagazine.co.uk/20-things-to-bring-to-christmas-instead-of-another-bottle-of-wine/" target="_blank" rel="noopener">20 Things To Bring To Christmas Instead Of Another Bottle Of Wine</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 三榜（总榜 + Python + TypeScript）查池 43 仓，8 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量证据，库龄校正与豁免逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><a class="thumb" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-26.png" alt="" loading="lazy" decoding="async"><span class="score">89</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 901</div><h3><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">〔创建 85 天〕cinetic：今日 +1926★ TS 榜第 1，一句话让编码智能体拍出电影级发布片</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>85</b>天</span><span class="gain"><i>今日</i><b>+1926</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 84</span><span class="bp adj"><i>库龄 85 天（≤90 天）</i><b>+5</b></span><span class="beq">= 89</span></div><p>Leonxlnx/cinetic 是一个让编码智能体生成电影级发布短片与动态设计的技能，仓库创建于 2026 年 9 月 28 日（85 天）。其 v3 版本 Cinetic Studio 能帮智能体写脚本、做动画、配乐剪辑并导出成片，同时交付可修改的源代码；支持 Codex CLI 与 Claude Code 插件安装。今天在 GitHub TypeScript 榜排第 1、总榜第 2，单日 +1,926★，累计约 9,110 star。</p><div class="cmt"><b>💡 点评</b>今天的新动静是空降 TypeScript 榜第 1、单日 +1,926★，凭 ≤90 天新项目加 5 分。它代表 vibe coding 的一个有意思分支：不只让 AI 写代码，而是让智能体直接当导演产出品牌短片。交付「成片 + 可改源码」这个组合很聪明，既满足即时可用又留住控制权；距它 12 月 18 日上次入榜已 4 天，这次是 v3 的再爆发。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><a class="thumb" href="https://github.com/google-research/harness2" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-27.png" alt="" loading="lazy" decoding="async"><span class="score">87</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 902</div><h3><a href="https://github.com/google-research/harness2" target="_blank" rel="noopener">〔创建 77 天〕harness2：今日 +941★ Python 榜第 9，Google 开源的递归智能体 harness 优化框架</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>77</b>天</span><span class="gain"><i>今日</i><b>+941</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 82</span><span class="bp adj"><i>库龄 77 天（≤90 天）</i><b>+5</b></span><span class="beq">= 87</span></div><p>google-research/harness2 是一个即插即用的「递归智能体 harness 优化」框架，由 Google Research 团队开源，仓库创建于 2026 年 10 月 6 日（77 天）。它在模型权重固定的前提下，通过任务级递归（Propose–Probe–Compose）和 harness 级递归两层优化智能体的提示、工具、记忆与技能配置。论文报告称，单个 Harness² 步骤在 WorkBuddy-Bench 上最高提升 11.5 分、JobBench 提升 4.5 分。今天在 GitHub Python 榜排第 9，单日 +941★，累计约 3.18 万 star。</p><div class="cmt"><b>💡 点评</b>今天的新动静是单日 +941★ 冲上 Python 榜第 9，凭 ≤90 天新项目加 5 分。它踩中的正是 vibe coding 最深的一层痛点：大家都在堆 agent 框架，但很少有人认真回答「怎么系统地优化框架本身」。Harness² 把这件事做成可递归、带基准的流程，还公开了在三个专业基准上的增益数字——这是它区别于一堆 skill 合集的地方。创建仅 77 天，值得点开看它怎么定义「harness」这个优化对象。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><a class="thumb" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-22T1112-wb-28.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 903</div><h3><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">〔创建 155 天〕NOCA：今日 +3282★，英伟达开源 computer-use 智能体与沙箱 CLI</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>155</b>天</span><span class="gain"><i>今日</i><b>+3282</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 84</span><span class="bp waive"><i>库龄 155 天（91 天–1 年）−3 已豁免：单日 +3282★</i></span><span class="beq">= 84</span></div><p>NVIDIA/NOCA（NVIDIA Open Computer Agent）是英伟达开源的计算机操作智能体与 CLI，仓库创建于 2026 年 7 月 21 日（155 天）。它由 Go 写的 CLI 负责创建与管理虚拟机和 agent 沙箱、路由模型请求并监控任务，Python 写的实验性 agent 在 OpenShell 沙箱内用 computer、browser、terminal 三类工具执行任务，目标机上的 VM 服务负责让 agent 控制屏幕、浏览器和终端。今天在 GitHub Python 榜排第 13，单日 +3,282★，累计约 6,525 star，最新正式版 v0.0.1 发布于 12 月 16 日。</p><div class="cmt"><b>💡 点评</b>今天的新动静是单日 +3,282★——这是今日三榜里单日增量最猛的项目，凭「单日 ≥1000★」豁免库龄减分。它踩中的是 computer-use agent 最难的工程面：不是让模型点鼠标，而是把 VM、沙箱、模型路由、任务监控整套跑通。英伟达亲自下场做这件事，说明它想把 GPU 优势延伸到「智能体操作计算机」这个新战场；v0.0.1 仍是早期版本，值得盯它后续怎么迭代。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>2 个源失败：一个空标题的杂志源（HTTP 403，重试一次仍失败）；Harper's BAZAAR（读取超时，重试一次仍失败）。其余 24 源正常，共 915 条。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。</p>
+<p>想看哪条，直接报三位编号（比如 101、晚 101），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 263 条、入选 51 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
