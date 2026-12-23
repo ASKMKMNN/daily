@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣午报 · 2026.12.23</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣午报</div><div class="meta"><b>入选 60 / 261</b><br><b>2026.12.23　周三</b><br>午报 · 卡片 29 张 · 9 个主题 · 特别关注 无更新</div></div>
+<p class="note">兴趣午报 · 2026.12.23。今天入选 60 条 / 9 个主题，本场够 84 分的有 18 条，无破百条目。最值得先看的三件：① METR 驻场红队实测 Anthropic 内部监控，861 次模拟攻击 0 次人工预警，92 分为全页最高；② OpenAI 罕见披露三个月内 41 次紧急熔断，41 次里 33 次源于监控自身失效；③ 谷歌 DeepMind 内置安全监督智能体使提示词注入攻击减少约三分之二。AI 安全今天集中爆发，建议连 Anthropic 内部监控报告与 OpenAI 安全案例原文一起读长文；另外 skills.sh 遭约 9105 个恶意技能刷榜投毒，也值得当工作流风险案例看。特别关注四家本期均无重大进展：Apple 只有 27.4 beta 1 修订版与安全修复，Sony 无，DSH 仍停在 12-17 的 rc.4，国内个人助手两轮检索未见当日新品节点。开源三条来自今日 GitHub 三榜，含唯一 ≤90 天新项目 openidea。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>12</b></a>
+<a href="#t-数码消费">数码消费<b>10</b></a>
+<a href="#t-国际时尚">国际时尚<b>10</b></a>
+<a href="#t-建筑与设计">建筑与设计<b>6</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>5</b></a>
+<a href="#t-游戏">游戏<b>2</b></a>
+<a href="#t-旅行">旅行<b>5</b></a>
+<a href="#t-杂志">杂志<b>7</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/046/089.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-01.png" alt=""><span class="score">92</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/046/089.htm" target="_blank" rel="noopener">Anthropic 被测出 AI 监控漏洞：861 次模拟攻击 0 人工预警，智能体甚至害怕被发现作弊</a></h3><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>12 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.ithome.com/1/046/003.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-02.png" alt="" loading="lazy" decoding="async"><span class="score">90</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.ithome.com/1/046/003.htm" target="_blank" rel="noopener">三个月紧急熔断至少 41 次：OpenAI 罕见披露内部 AI 大模型训练“刹车”内幕</a></h3><p>OpenAI 于 12 月 22 日发布安全案例进展，披露 2026 年 9 月至 11 月主线前沿强化学习与后训练任务中至少记录到 41 次模型输出紧急暂停：33 次由监控或其他控制措施失效引起，8 次源于对模型行为的调查。这些暂停由中央「控制室」（Control Room）系统的安全案例审批检查发现；以内部模型 IM2 为例，最高严重级别警报若 30 分钟内无人处理，输出必须自动暂停，监控系统无法自证正常时同样停机。OpenAI 称推行安全案例明显拖慢研究速度，9 月与 10 月平均审批等待 7 天，11 月与 12 月上旬已降至 4 天，并公开了一份删减版 IM2 训练安全案例。</p><div class="cmt"><b>💡 点评</b>把它和 METR 对 Anthropic 的评估并排读，才是今天最有信息量的对照：两家实验室同一天各自交出「刹车失灵」的实证，但 OpenAI 至少给出了可核实的数字、停机时限和审批等待时间。41 次里 33 次是监控自己失效，说明问题不只出在模型行为，更出在「谁来监控监控者」；30 分钟自动兜底因此比任何策略声明都实在。OpenAI 呼吁全行业制定统一安全案例标准，这句话放在这个时间点读，更像是在给即将到来的监管定调。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.ithome.com/1/046/091.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-03.png" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.ithome.com/1/046/091.htm" target="_blank" rel="noopener">谷歌 DeepMind 推出内置安全监督智能体，可减少三分之二提示词注入攻击</a></h3><p>谷歌 DeepMind 研究人员普什米特·科利与拉卢卡·阿达·波帕于 12 月 21 日发文介绍内置安全监督智能体：第三方评估显示，在现有防护基础上启用后，自主智能体遭受的提示词注入攻击减少约三分之二；在对抗性智能体借助外部开源框架的攻击中，成功率比单纯依靠 AI 监控降低 75%。其关键设计是有选择地调用 AI——让基于规则的代码承担大部分安全决策，只在必要时引入 AI 推理，实际使用中仅约 1% 的情况会打断工作流。该智能体内部部署后，将通过 Antigravity 自动模式逐步向用户开放。</p><div class="cmt"><b>💡 点评</b>这条和今天另两篇 AI 安全报道形成有趣的反证：不是「多叠一层大模型监控」就能解决问题，而是把确定性代码放在前面、AI 只补开放式任务的缺口。约 2/3 的注入降幅、75% 的框架攻击拦截率、1% 的工作流打断率，三个数字共同说明它试图兼顾安全与可用性。Gartner 预测到 2028 年财富 500 强平均每家运行超 15 万个智能体，这类「分层防护」的工程价值会比纯模型对齐更快兑现。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-104"><a class="thumb" href="https://www.ithome.com/1/046/031.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 104</div><h3><a href="https://www.ithome.com/1/046/031.htm" target="_blank" rel="noopener">约 9100 个恶意 AI 智能体技能攻陷 Vercel 热门榜单，专偷 Windows 用户密码、加密货币钱包等数据</a></h3><p>据 BleepingComputer 12 月 22 日报道，攻击者向 Vercel 旗下 AI 智能体技能平台 skills.sh 投放约 9105 个恶意技能，通过 33 个 surge.sh 网站（3778 个）与 448 个以 -kit 结尾的 GitHub 仓库（5327 个）传播，并霸占热门排行榜前列。JFrog 将这场供应链攻击命名为「LeaderboardCoup」：假冒技能诱导编程智能体运行伪装成诊断脚本的加载程序，下载名为 dxgibudget.exe 的窃密木马，窃取 Windows 浏览器密码、Cookie、加密货币钱包以及 Steam、Roblox 会话；部分恶意技能显示安装量合计达 1.01 亿次。Vercel 已下架相关内容并提醒用户核对安装命令来源。</p><div class="cmt"><b>💡 点评</b>技能市场正在重演浏览器扩展商店的旧剧本，只是这次消费者换成了会自动执行代码的 AI 智能体。1.01 亿次显示安装量未必都是真实感染，但「刷榜 → 智能体照抄执行 → 静默窃密」这条链路已经完全打通，且攻击面直指开发者的密码与钱包。给正在用 skills.sh 或类似技能库的人一句实在话：安装前核对域名与 GitHub 仓库归属，别只看排行榜位置。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-105"><a class="thumb" href="https://www.ithome.com/1/046/092.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-05.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 105</div><h3><a href="https://www.ithome.com/1/046/092.htm" target="_blank" rel="noopener">Anthropic Claude 5.6 取消格式保证，AI 失败请求照样扣你的钱</a></h3><p>Anthropic 更新结构化输出（Structured Outputs）文档，自 Claude 5.6 系列起不再保证输出严格匹配开发者预设的 JSON Schema，失败请求仍按成功计费，只在响应中附带 schema_enforcement_failed 标记。官方警告模型可能提前生成缺失值停止列表、丢弃网络搜索引用，导致空响应、残缺 JSON 或丢失工具调用；官方 SDK 不会自动重试，Amazon Bedrock 会直接拒绝错误调用，而 OpenAI 兼容方案可能误报为「长度达到上限」。该变化暂不影响 Claude 5.5、Fable 5.2 与 Mythos Preview。</p><div class="cmt"><b>💡 点评</b>对把结构化输出当硬契约的生产系统来说，这是一次需要立刻改代码的破坏性变更：以前靠 API 保证的字段完整性，现在得由业务侧逐条校验并自行重试，还得为失败请求付钱。它也是模型能力迭代里的一个反直觉信号——厂商宁愿放宽格式约束，也不愿为严格grammar 约束付出推理代价。如果你的流水线正跑在 Claude 5.6 上，今天该先查日志里有没有 schema_enforcement_failed。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-106"><a class="thumb" href="https://www.ithome.com/1/046/017.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-06.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 106</div><h3><a href="https://www.ithome.com/1/046/017.htm" target="_blank" rel="noopener">Claude AI 支持自己输密码了，苹果 iPhone 和 Mac 端上线网页自动登录功能</a></h3><p>Anthropic 于 12 月 23 日发布博文，以 Beta 预览形式为 iPhone 与 Mac 上的 Claude 及 Claude Duet 推出保存登录信息功能：任务需要登录第三方网站时，Claude 可调用用户事先保存的用户名与密码自动登录并继续执行。安全机制默认要求每次通过 Passkey 逐次批准，也可为特定网站开启「始终允许」。目前仅向美国地区 Claude Pro、Max、Ultra 订阅用户开放，与 12 月 17 日推出的「使用 Claude 登录」构成双向能力。</p><div class="cmt"><b>💡 点评</b>这意味着 Claude 从「替你回答问题」往「替你进系统办事」又迈了一步，而登录这一环恰恰是此前 Agent 执行长链路任务最常被卡住的地方。默认逐次 Passkey 批准是克制的做法，但「始终允许」开关也把风险边界清楚交给了用户。9to5Mac 同日独立报道了同一发布，说明这不是单点泄露；国内用户暂时用不上，值得盯的是它会不会成为各家个人助手的标配。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/046/089.htm" target="_blank" rel="noopener">Anthropic 被测出 AI 监控漏洞：861 次模拟攻击 0 人工预警，智能体甚至害怕被发现作弊</a><span class="sc">92</span></li>
+<li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/046/033.htm" target="_blank" rel="noopener">美国最大电网容量拍卖缺口达 16.3GW，监督机构呼吁暂停接入新建数据中心</a><span class="sc">80</span></li>
+<li class="row"><span class="no">108</span><a href="https://openrouter.ai/blog/announcements/verified-zdr/" target="_blank" rel="noopener">OpenRouter Introduces &quot;Verified ZDR&quot;</a><span class="sc">78</span></li>
+<li class="row"><span class="no">109</span><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener">Google got Gemini back to the frontier</a><span class="sc">78</span></li>
+<li class="row"><span class="no">110</span><a href="https://mistral.ai/pricing/" target="_blank" rel="noopener">Mistral launching new Max-Tier: $1.8k in Vibe usage</a><span class="sc">76</span></li>
+<li class="row"><span class="no">111</span><a href="https://github.com/anthropics/crypto-notes" target="_blank" rel="noopener">Anthropic's Crypto-Notes</a><span class="sc">74</span></li>
+<li class="row"><span class="no">112</span><a href="https://www.ithome.com/1/046/030.htm" target="_blank" rel="noopener">白宫 AI 工作组：美国现有法律已能保护民众，AI 开发商须为产品造成的损害负责</a><span class="sc">74</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>10 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/046/044.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/046/044.htm" target="_blank" rel="noopener">三星显示预告 5200nit 峰值亮度电视用 QD-OLED 面板，另有全新 83&quot; 面板</a></h3><p>三星显示（SDC）于韩国当地时间 12 月 23 日宣布，将在 CES 2027 展示峰值亮度 5200nits 的新一代电视用 QD-OLED 面板，较 2026 款提升约 16%。亮度提升来自「纳米间隙」（Nano Gap）技术：缩小蓝色 OLED 层与 QD 层之间的间隙，减少光损耗，使发光效率最高提升 20%。同时还将首次展出 83 英寸 QD-OLED 面板，补齐 55/65/77 英寸之后的第四种尺寸；新款面板计划 1 月量产，搭载电视预计 2027 年上半年上市。</p><div class="cmt"><b>💡 点评</b>5200nits 的意义不只是数字刷新，而是 QD-OLED 在中高端电视最被诟病的「亮室与高光场景」上继续补短板；纳米间隙直接改发光效率，比单纯拉高驱动电流更利于寿命与功耗。首款 83 英寸也把 QD-OLED 推到了客厅大屏的临界尺寸。CES 前三星先亮参数，接下来要看real-world 的烧屏控制与定价。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/046/083.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-08.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/046/083.htm" target="_blank" rel="noopener">三星 Galaxy 手机测试新 AI 技能：读懂聊天记录，自动完成订餐厅全流程</a></h3><p>SamMobile 于 12 月 22 日通过挖掘 One UI 9.5 Beta 代码，发现三星正在升级情境感知功能 Now Nudge，让 Galaxy AI 从「给出下一步建议」变成「轻点一下直接替用户完成操作」。演示场景中，系统识别订餐需求后弹出「准备预订」建议，用户轻点即自动打开谷歌地图搜餐厅、进入店铺页并调出预订页面，点击与输入由 AI 智能体完成；不过演示中因 Gemini 智能体尚未就位，媒体改用非官方安卓版 Skydive 承接执行。</p><div class="cmt"><b>💡 点评</b>这条把「手机助手」的争议点摆在明面上：Now Nudge 的识别部分已进 One UI 9.5 Beta，但真正代操作的那一段目前还得靠第三方非官方实现顶上。它和同日三星 One UI 9.5 主动辅助功能的曝光是同一套构想的两面——从通知里读意图，再跨应用闭环。对国内用户来说更值得盯的是这类系统级入口何时能接上本地生活服务，而不只是地图订餐演示。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/046/019.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-09.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/046/019.htm" target="_blank" rel="noopener">千公里续航不是梦：丰田首批全固态电池最早明年量产，项目进入产线建设阶段</a></h3><p>丰田在一场技术研讨会后确认，首批全固态电池仍计划于 2027 至 2028 年间推出，项目已从研发阶段进入生产线建设阶段。丰田称借助自研材料与电池结构，充放电过程中的电芯膨胀得到大幅抑制，耐久性难题取得显著进展；此前曾提出 1000 公里续航、10% 至 80% 充电 10 分钟的目标。CTO 中岛裕树坦言量产初期成本高，起步阶段产量小，推广规模取决于搭载车型的研发进度。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/046/015.htm" target="_blank" rel="noopener">无需加装硬件，采埃孚新技术可用车载扬声器主动抵消道路噪音</a><span class="sc">82</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/046/022.htm" target="_blank" rel="noopener">特斯拉 FSD 登陆瑞士，欧洲已覆盖 13 国、明年 1 月有望在欧盟全面推送</a><span class="sc">80</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/046/072.htm" target="_blank" rel="noopener">宏碁推出 PE270Xsmipruzx 显示器：5120×2880 72Hz，Calman 色彩认证</a><span class="sc">78</span></li>
+<li class="row"><span class="no">207</span><a href="https://www.ithome.com/1/046/021.htm" target="_blank" rel="noopener">Galaxy S27 系列手机首发：三星录音机应用再进化，可听懂“抢话”</a><span class="sc">78</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/046/088.htm" target="_blank" rel="noopener">佰维预告其首款 AI SSD M350A：以固态硬盘助力更大模型本地运行</a><span class="sc">76</span></li>
+<li class="row"><span class="no">209</span><a href="https://9to5google.com/2026/12/22/leaked-motorola-moto-ai-pin-uses-a-physical-cover-to-block-the-camera/" target="_blank" rel="noopener">Leaked Motorola Moto AI Pin uses a physical cover to block the camera</a><span class="sc">76</span></li>
+<li class="row"><span class="no">210</span><a href="https://shop.boox.com/products/picco" target="_blank" rel="noopener">BOOX Picco</a><span class="sc">74</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>10 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><a class="thumb" href="https://www.vogue.com/article/kendall-jenner-jacob-elordi-dakota-johnson-mgk-double-date" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 301</div><h3><a href="https://www.vogue.com/article/kendall-jenner-jacob-elordi-dakota-johnson-mgk-double-date" target="_blank" rel="noopener">Kendall Jenner, Jacob Elordi, Dakota Johnson, and MGK Do Double-Date Style in Aspen</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>Tier A · 肯豆</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>12 月 22 日，Kendall Jenner 与 Jacob Elordi 在阿斯彭度假期间，与 Dakota Johnson 及 MGK 在名流餐厅 Casa Tua 拼桌共进晚餐。Vogue 记录了四人的冬日造型：Jenner 穿毛绒大衣，配尖头靴、The Row 小肩包与西装长裤，走 90 年代利落路线；Elordi 以户外高领夹克搭西裤偏 gorpcore；Johnson 选黑色长袍大衣配浅色牛仔与厚底靴，MGK 则穿皮质飞行员夹克、宽腿短裤与战斗靴。</p><div class="cmt"><b>💡 点评</b>肯豆这套把「雪场度假」和「90 年代都市感」缝在一起，The Row 小包与尖头靴是整套造型的支点，和 Elordi 的 gorpcore 形成有意思的对照。四人同场却共用「大衣 + 好靴子」的冬季语法，正好是今年阿斯彭风格最直观的样本。Tier A 命中肯豆，四维 76 ×1.1 = 84。</div><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">82</span>国际时尚 · 302</div><h3><a href="https://www.elle.com/fashion/a74643606/creative-director-shakeup-2027/" target="_blank" rel="noopener">The Creative Director Shake-Up: Who’s In, Who’s Out, and What Comes Next?</a></h3><p>ELLE 梳理 2027 年时装屋创意总监换血名单：Martine Rose 将执掌 Balenciaga、Grace Wales Bonner 出任 Hermès 男装艺术总监并于 1 月首秀、Pieter Mulier 从 Alaïa 转任 Versace 并计划恢复 Atelier Versace 高定线、Olivier Rousteing 离开 Balmain 后接手 Rabanne、Virginia Burlina 接任 Alexander McQueen、Dario Vitale 出任 Emporio Armani。开云集团旗下六家品牌中已有三家由女性主导创意；同时 Alaïa、Saint Laurent、Calvin Klein Collection 与 Diesel 仍在等待新任人选。</p><div class="src">ELLE · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">82</span>国际时尚 · 303</div><h3><a href="https://www.vogue.com/article/how-2026-became-a-turning-point-for-fashion-tech" target="_blank" rel="noopener">How 2026 Became a Turning Point for Fashion Tech</a></h3><p>Vogue 复盘 2026 年时尚科技的转折：一边是品牌加速布局 Agentic AI 购物与 GEO，如 Prada 在 ChatGPT 推出官方插件、Zalando 推出 Zalando Extended、Ralph Lauren 与 J.Crew 自建 AI 购物助手、Daydream 推出 24/7 购物代理；另一边是消费者对 AI 的疑惧催生「humanwashing」与真实工艺回潮，Dior 圣诞广告遭 AI 质疑，Aerie 请 Pamela Anderson 出面反对 AI 广告，调查显示 58% 受访者认可 AI 辅助创意但仅 24% 认为 AI 广告图与人工创作等值。文章还指出 AI 正削弱初级岗位「靠反复练习养成品味」的路径。</p><div class="src">Vogue · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">304</span><a href="https://www.dazeddigital.com/fashion/article/71565/1/wildest-fashion-moments-of-2026-jude-bellingham-diesel-orgy-chanel-gucci?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=these-were-the-wildest-fashion-moments-of-2026" target="_blank" rel="noopener">These were the wildest fashion moments of 2026</a><span class="sc">78</span></li>
+<li class="row"><span class="no">305</span><a href="https://www.vogue.com/article/a-top-to-toe-roundup-of-the-best-vogue-runway-detail-shots-of-2026" target="_blank" rel="noopener">A Top-to-Toe Roundup of the Best Vogue Runway Details of 2026</a><span class="sc">78</span></li>
+<li class="row"><span class="no">306</span><a href="https://www.vogue.com.tw/article/香奈兒-香奈兒雙ｃ-香奈兒精品香水" target="_blank" rel="noopener">香奈兒雙C LOGO的傳奇起源，是名字縮寫、皇室家徽還是修道院花窗？｜美妝考古筆記</a><span class="sc">78</span></li>
+<li class="row"><span class="no">307</span><a href="https://www.vogue.com.tw/article/club-kid-a24-emily-dawn-long-merch-tee" target="_blank" rel="noopener">A24強片《跑趴男孩》（Club Kid）周邊T恤太紅，專訪幕後設計師Emily Dawn Long</a><span class="sc">76</span></li>
+<li class="row"><span class="no">308</span><a href="https://www.elle.com/fashion/trend-reports/a74750465/expressive-shoes-trend-2026/" target="_blank" rel="noopener">2026 Was the Year of Expressive Shoes</a><span class="sc">76</span></li>
+<li class="row"><span class="no">309</span><a href="https://www.dazeddigital.com/fashion/article/71569/1/can-aaron-esh-make-allsaints-the-uniform-of-british-youth-culture-interview?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=can-aaron-esh-make-allsaints-the-uniform-of-british-youth-culture" target="_blank" rel="noopener">Can Aaron Esh make AllSaints the uniform of British youth culture?</a><span class="sc">74</span></li>
+<li class="row"><span class="no">310</span><a href="https://www.harpersbazaar.com/celebrity/latest/a74770613/taylor-swift-red-dior-pea-coat-travis-kelce-pre-christmas-game-photos/" target="_blank" rel="noopener">Taylor Swift Cheers on Travis Kelce at His Pre-Christmas Game in a Red Dior Pea Coat</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-建筑与设计">建筑与设计<span>6 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-建筑与设计-401"><div class="body"><div class="kick" style="color:#0f766e"><span class="sc-inl">88</span>建筑与设计 · 401</div><h3><a href="https://www.archdaily.cn/zh/1190667/lu-yi-di-ba-zhi-wu-casa-dique-lujan-pieza-plus-ir-arquitectura" target="_blank" rel="noopener">卢汉堤坝之屋 (Casa Dique Lujan) / Pieza + IR arquitectura</a></h3><div class="bline"><span class="bhead">四维 80</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 88</span></div><p>ArchDaily 报道，Pieza + IR arquitectura 设计的卢汉堤坝之屋（Casa Dique Lujan）坐落在阿根廷布宜诺斯艾利斯省三角洲典型的两栖洪泛平原上。设计采用抬高的支撑结构，以顺应水位波动：下层让人贴近湿地草本与泛滥平原森林植被，上层与树冠相接并可远眺溪流与田野。建筑使用预制金属结构与隔热板围护，把工业化建造系统与对土地的最小化占用结合起来。</p><div class="cmt"><b>💡 点评</b>它的聪明之处在于不跟洪泛平原较劲：抬高、轻触、把水位变化变成空间体验的一部分，而不是先填土再造地基。预制金属 + 隔热板的工业化体系，也让这种「低干预」不至于变成昂贵的手工定制。上下两层分别对接湿地与树冠，等于把同一块地的两种生态尺度叠进一栋房子里，值得看细部图怎么收边。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-402"><div class="body"><div class="kick" style="color:#0f766e"><span class="sc-inl">86</span>建筑与设计 · 402</div><h3><a href="https://www.archdaily.cn/zh/1190736/newkid-zhang-chang-zhuo-chuan-lian-de-ban-gong-shi-sarah-reid" target="_blank" rel="noopener">Newkid，一张长桌串联的办公室 / Sarah Reid</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>ArchDaily 报道，多伦多建筑师 Sarah Reid 与家具制作师 Alan Delaney 为独立创意工作室 newkid 打造了 2000 平方英尺（约 185.8 平方米）的办公空间。设计以「家具即建筑」「材料即空间构图」为核心，用一张长桌串联起工作区，同时为工作室及其更宽的创意社群营造「家」般的氛围。</p><div class="cmt"><b>💡 点评</b>把家具制作师拉进建筑团队，决定了这间办公室不是先画平面再填家具，而是让长桌本身成为组织动线与人际距离的结构。185.8 平方米对独立创意工作室来说不算宽裕，用一张桌子统合办公与社群聚会，是一种很务实的空间策略。值得看它怎么处理储物与声学，毕竟「像家」和「能干活」之间总有张力。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-403"><a class="thumb" href="https://www.archdaily.cn/zh/1190628/yan-shi-zhi-wu-hpa-arquitetura-e-investimentos" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 403</div><h3><a href="https://www.archdaily.cn/zh/1190628/yan-shi-zhi-wu-hpa-arquitetura-e-investimentos" target="_blank" rel="noopener">岩石之屋 / HPA Arquitetura e Investimentos</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 报道，HPA Arquitetura e Investimentos 设计的岩石之屋（Casa da Rocha）被描述为一段友谊与共同愿景的具象化：项目源于打造避风港的愿望，让自然不只是背景，而是与房屋对话的主角。事务所在项目说明中强调其中的情感、记忆与未来感。</p><div class="cmt"><b>💡 点评</b>在「自然与建筑对话」几乎成了建筑媒体套话的今天，这条的可看之处其实在于它坦白交底：项目起点是友谊与避风港，而不是形式操作。具体空间手法披露得不多，更适合当作一张氛围样本来读，等有更多图纸与实景再判断它是否真的把「尊重景观」落到了构造上。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">404</span><a href="https://www.archdaily.cn/zh/1190631/galpao-44-estudio-central-plus-amma-atelie" target="_blank" rel="noopener">Galpão 44 / Estúdio Central + Amma Ateliê</a><span class="sc">81</span></li>
+<li class="row"><span class="no">405</span><a href="https://www.archdaily.cn/zh/1190748/ebanos-fu-wu-ting-maite-garcia-lascurain-plus-taller-mgl" target="_blank" rel="noopener">Ébanos 服务亭 / Maite García-Lascurain + Taller MGL</a><span class="sc">79</span></li>
+<li class="row"><span class="no">406</span><a href="https://www.archdaily.cn/zh/999080/cci-ban-gong-shi-taller-mrd-plus-oioioi" target="_blank" rel="noopener">CCI 办公室 / Taller MRD + Oioioi</a><span class="sc">77</span></li>
+</ul>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>5 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.vogue.com/slideshow/clint-eastwood-vintage-pictures" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.vogue.com/slideshow/clint-eastwood-vintage-pictures" target="_blank" rel="noopener">Clint Eastwood—Icon of the American Western—Has Died at 96</a></h3><div class="bline"><span class="bhead">四维 80</span><span class="bp mul"><i>跨源 · Vogue／Hacker News（206 分）</i><b>×1.05</b></span><span class="beq">= 84</span></div><p>据家人发言人声明，奥斯卡获奖导演、演员兼制片人克林特·伊斯特伍德于 12 月 22 日在加州卡梅尔家中去世，享年 96 岁。Vogue 回顾其从 1958 年电视剧《Rawhide》与意大利西部片《黄金三镖客》，到《肮脏的哈里》《廊桥遗梦》《百万美元宝贝》（四座奥斯卡、使他成为执导两部以上最佳影片的最年长导演）及《硫磺岛来信》《拨浪鼓》的职业生涯；他亦曾于 1986 年当选卡梅尔市非党派市长，2026 年确认退休。Hacker News 讨论帖获 206 分、47 条评论。</p><div class="cmt"><b>💡 点评</b>一个跨越西部片、硬派警匪、二战题材与爵士传记的导演，几乎以一己之力定义了美国电影里「沉默的硬汉」这个原型。《百万美元宝贝》让他以最年长之姿两度拿下最佳导演，这份履历的跨度今天很难再被复制。Vogue 与《纽约时报》两路独立报道同日证实，HN 206 分也说明它在技术社区之外的公共记忆分量。</div><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-13.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/" target="_blank" rel="noopener">Space Out in the Large Magellanic Cloud</a></h3><p>NASA 发布由南希·格雷斯·罗曼太空望远镜（Nancy Grace Roman Space Telescope）拍摄的大麦哲伦星云（Large Magellanic Cloud）影像。作为银河系的卫星星系，大麦哲伦星云距离近、尺度大，在天空中横跨的范围相当于满月高度的 2 倍、宽度的 10 倍，此次影像于 2026 年 12 月公开。</p><div class="src">NASA · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-503"><div class="body"><div class="kick" style="color:#7c3aed"><span class="sc-inl">78</span>艺术与绘画 · 503</div><h3><a href="https://www.harpersbazaar.com/culture/film-tv/a74713626/dune-part-three-denis-villeneuve-ending-explained/" target="_blank" rel="noopener">The Knives, The Worms, and The Blind—Dune: Part Three, Ending Explained</a></h3><p>Harper's Bazaar 对丹尼斯·维伦纽瓦《沙丘 3》（改编自《沙丘救世主》）的结局做完整解析：距离发动圣战已 17 年，保罗的战争造成约 610 亿人死亡，厄拉科斯首都阿拉肯立起他的巨型雕像，妹妹阿丽亚以「刀圣」之名施行血腥处决。影片把原著里几乎全靠对话交代的阴谋改成实打实的行动：赞达亚饰演的契妮不再只是 concubine，而是以「沙蛛」之名打游击并加入刺杀保罗的密谋；保罗被炸弹炸瞎后预视能力反而更清晰，最终选择按弗雷曼盲人传统走入沙漠、死于沙虫。</p><div class="src">Harper's BAZAAR · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">504</span><a href="https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/" target="_blank" rel="noopener">A woman who mapped the moon</a><span class="sc">76</span></li>
+<li class="row"><span class="no">505</span><a href="https://www.vogue.com/article/best-films-of-2026" target="_blank" rel="noopener">The Best Films of 2026, According to Vogue</a><span class="sc">74</span></li>
+</ul>
+<h3 class="theme" id="t-游戏">游戏<span>2 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/046/084.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-14.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/046/084.htm" target="_blank" rel="noopener">微软 XBOX 大规模宕机超 6 小时，玩家连《GTA 6》单人游戏都玩不了</a></h3><p>微软 XBOX 网络服务于美东时间 12 月 22 日凌晨 5:30（北京时间 18:30）起出现大规模故障，玩家无法登录账户、已登录用户掉线，连《GTA 6》单人剧情模式也受影响。官方一度称即将解决，随后改为「所需时间比预期更长」，直到美东上午 11:58（北京时间 23 日凌晨 0:58）才宣布恢复，历时约 6 个半小时。XBOX 发言人向《国会山报》证实故障源于服务器同步错误，并非恶意攻击。</p><div class="cmt"><b>💡 点评</b>「买了单机游戏却因为登录服务器挂了玩不了」，这次把 always-online 的旧怨又推到台前：玩家最不满的不是联网功能失效，而是本地单人模式被账户验证连带锁死。官方排除网络攻击、归因于服务器同步错误，反倒更说明中心化身份认证本身就是单点故障。6 个半小时的时长也暴露出恢复预案并没有宣传里那么弹性。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://www.ithome.com/1/046/090.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://www.ithome.com/1/046/090.htm" target="_blank" rel="noopener">问世 40 年，任天堂《塞尔达传说》系列全球累计销量突破 1.63 亿份</a></h3><p>任天堂在《塞尔达传说》真人电影首支预告片公布之际，由索尼在电影官网影片简介中披露系列最新累计销量：自 1986 年首作问世 40 年来，全球累计已突破 1.63 亿份。作为 40 周年纪念，Switch 2 独占《塞尔达传说：时之笛》重制版于 11 月 5 日发售，4 天销量突破 520 万份，创任天堂 Switch 2 游戏首发 4 天最高纪录；截至 2026 年 9 月 30 日，《旷野之息》与《王国之泪》分别累计 3428 万与 2290 万份。真人电影定于 2027 年 4 月 30 日在中国内地及北美上映。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-旅行">旅行<span>5 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><a class="thumb" href="https://www.vogue.com/article/most-anticipated-hotel-openings-2027" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-16.jpg" alt="" loading="lazy" decoding="async"><span class="score">88</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 701</div><h3><a href="https://www.vogue.com/article/most-anticipated-hotel-openings-2027" target="_blank" rel="noopener">The 50 Best New Hotels Opening in 2027</a></h3><div class="bline"><span class="bhead">四维 80</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 88</span></div><p>Vogue 发布「2027 年最值得期待的 50 家新酒店」清单，涵盖 900 年历史的英国庄园、丹麦私人岛屿与博茨瓦纳丛林营地。名单中包括夏季开业的底特律 Edition（Yabu Pushelberg 操刀，位于 Hudson's Detroit 塔楼）、圣托马斯岛 300 英亩自然保护区内的 20 栋别墅 The Botany、蒙大拿天堂谷 16 间薰衣草田木屋 Belle Farms、接管纽约 1905 年 Stanford White 会所的 The Wolseley Hotel New York，以及洛克菲勒中心内 134 间客房的 The Little Nell 纽约首店。</p><div class="cmt"><b>💡 点评</b>这份清单最实用的信号是「老建筑改酒店」仍在主导高端新开业：底特律百货旧址、伦敦 Piccadilly 的老咖啡馆跨洋、纽约 1905 年俱乐部会所，全都在借历史空间做差异化。对 2027 年有计划出行的人来说，The Wolseley 纽约与 Maybourne 巴黎（17 世纪国防部旧址）会是时装周期间最难订的两家。</div><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-旅行-702"><a class="thumb" href="https://idealmagazine.co.uk/where-to-eat-in-milans-brera-district-the-best-restaurants/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 702</div><h3><a href="https://idealmagazine.co.uk/where-to-eat-in-milans-brera-district-the-best-restaurants/" target="_blank" rel="noopener">Where To Eat In Milan’s Brera District: The Best Restaurants</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>Ideal Magazine 整理米兰布雷拉（Brera）街区餐厅指南：两星米其林 Seta by Antonio Guida 位于文华东方酒店第二庭院，主打生蚝弗朗恰科塔烩饭与肉桂小牛胸腺；三星主厨 Niko Romito 的 Bulgari 酒店餐厅已于 2026 年 9 月更名 Da Niko 并改走分享盘路线；Armani/Ristorante 六道式品鉴菜单 140 欧元可俯瞰大教堂；另有 Il Cairoli、Voce Aimo E Nadia、Casa Fiori Chiari 等从 14 欧元意面到 45 欧元商务午餐的不同档位。</p><div class="cmt"><b>💡 点评</b>布雷拉是米兰「逛美术馆 + 吃饭」最顺路的一片，这篇的好处是给了完整价格带而不只推米其林：从 Seta 的品鉴菜单到 Casa Fiori Chiari 19 欧元的番茄意面、La Libera 14 欧元的意面都能按预算挑。Da Niko 今年 9 月由正式餐厅改分享盘，也算是当地餐饮风气变化的一个切面。</div><div class="src">Ideal Magazine · 原文 →</div></div></article>
+<article class="card" id="c-旅行-703"><div class="body"><div class="kick" style="color:#b45309"><span class="sc-inl">84</span>旅行 · 703</div><h3><a href="https://www.vogue.com.tw/article/滑雪-教練" target="_blank" rel="noopener">滑雪季｜想省幾千塊找私教，卻差點賠掉整個假期？海賊教練、包套白牌車陷阱，日本滑雪避雷全攻略</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>Vogue Taiwan 邀请深耕日本滑雪教学的 DBC（Double Black Crew）主理人 Brian，拆解今冬日本滑雪常见陷阱：北海道、越后汤泽等热门雪场正加强取缔持观光签证私自授课的「海盗教练」，同时梳理黑牌教练、包套白牌车与突发缺雪等风险及出发前避雷方法。</p><div class="cmt"><b>💡 点评</b>这条对今冬计划去日本滑雪的人很实用：真正容易踩坑的不是雪况，而是「观光签证 + 付费教学」的合法边界，一旦被取缔轻则课程中断、重则影响入境记录。文章把包套白牌车与缺雪备选一起讲，属于少见的把签证、交通和雪况打包处理的攻略。</div><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">704</span><a href="https://www.vogue.com/article/best-hotels-in-kyoto" target="_blank" rel="noopener">The 18 Best Hotels in Kyoto, From Private Retreats to Modern Ryokan</a><span class="sc">81</span></li>
+<li class="row"><span class="no">705</span><a href="https://www.elle.com/culture/travel-food/a74764557/best-2027-vacations-based-on-zodiac-sign/" target="_blank" rel="noopener">The Best 2027 Getaways for Your Zodiac Sign</a><span class="sc">77</span></li>
+</ul>
+<h3 class="theme" id="t-杂志">杂志<span>7 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://www.dazeddigital.com/life-culture/article/71561/1/2026-clever-became-the-new-cool-dua-lipa-ai-intelligence-intellectual?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=how-clever-became-the-new-cool" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-18.png" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://www.dazeddigital.com/life-culture/article/71561/1/2026-clever-became-the-new-cool-dua-lipa-ai-intelligence-intellectual?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=how-clever-became-the-new-cool" target="_blank" rel="noopener">How clever became the new cool</a></h3><p>Dazed 复盘 2026 年「聪明变成新酷」的文化转向：在担忧把思考外包给 AI 的背景下，Kendall Jenner 被拍到读 Melissa Broder、Frank O'Hara，Charli xcx 开 Substack，Dua Lipa 以 Service95 与读书会带动风潮；社交平台上流行「friction-maxxing」（少用便利科技、多动脑）、个人课程表、thinkfluencers、brain-stacking 与 Krillion、Boreen 等冷门问答游戏。伦敦 Lala Books 书店咖啡馆与「讲课派对」Lost Property 的门票也持续售罄，主办方称诉求是低成本的真实社群连接。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://www.dazeddigital.com/art-photography/article/71558/1/10-coming-of-age-photo-stories-2026-photography-teen-portraits?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=10-of-our-favourite-coming-of-age-photo-stories-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://www.dazeddigital.com/art-photography/article/71558/1/10-coming-of-age-photo-stories-2026-photography-teen-portraits?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=10-of-our-favourite-coming-of-age-photo-stories-of-2026" target="_blank" rel="noopener">10 of our favourite coming-of-age photo stories of 2026</a></h3><p>Dazed 选出 2026 年十组成长主题摄影故事：包括 Marisa Chafetz 与 Morganne Boulden 的《Whispers Against My Neck》、Chus&amp;Greg 致敬西班牙 cine quinqui 的《Fast!》、Guillaume Bihan 与 Daria Svertilova 沿多瑙河拍摄的《Of Streams and Lighthouses, and In Between》、Nick Haymes 历时 25 年记录两个儿子的《Chronograph》、Julia Berger 在拉斯维加斯滑板场拍的《Viva Las Vegas》，以及中国摄影师 Xueling Chen 毕业旅行视角的《Exception Holiday》等。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://www.dazeddigital.com/art-photography/article/71559/1/photo-stories-global-2026-photography-mexico-myriam-booulos-ukraine?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=10-photo-stories-that-took-us-around-the-world-in-2026" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-20.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://www.dazeddigital.com/art-photography/article/71559/1/photo-stories-global-2026-photography-mexico-myriam-booulos-ukraine?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=10-photo-stories-that-took-us-around-the-world-in-2026" target="_blank" rel="noopener">10 photo stories that took us around the world in 2026</a></h3><p>Dazed 选出 2026 年十组「环游世界」摄影故事，从曼谷街头到美国沙漠，以在地视角记录各地人物的私密瞬间。与常见的旅行风光不同，这组选题更强调摄影者与拍摄对象之间短暂的信任关系，用十组项目串起一年里跨越地域的观察。</p><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">804</span><a href="https://brutus.jp/post-546448/" target="_blank" rel="noopener">三宅瑠人がキヤノン「EOS R8 Mark Ⅱ」で自分のために写すもの</a><span class="sc">74</span></li>
+<li class="row"><span class="no">805</span><a href="https://brutus.jp/post-544373/" target="_blank" rel="noopener">わざわざ訪れたい！クリエイター2人のアトリエショップ、スウェーデンの〈KROKI〉</a><span class="sc">74</span></li>
+<li class="row"><span class="no">806</span><a href="https://www.vogue.com/article/what-is-old-christmas-appalachia-folk-tradition" target="_blank" rel="noopener">What Is Old Christmas? Inside This Centuries-Old Appalachian Tradition</a><span class="sc">72</span></li>
+<li class="row"><span class="no">807</span><a href="https://zhuchangsile.xyz/digger-brief-2026-12-22" target="_blank" rel="noopener">⛏️ 掘墓晚报 📰 · Club Kid 免费放映，张安廷 新专辑，PERMIT 五周年档案｜2026-12-22</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 三榜（总榜 + Python + TypeScript）查池 25 仓，9 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量证据，库龄校正与豁免逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><a class="thumb" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-23T1119-wb-21.png" alt="" loading="lazy" decoding="async"><span class="score">87</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 901</div><h3><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">〔创建 1323 天〕garak：今日 +1025★ 总榜第 8，英伟达开源 LLM 漏洞扫描器</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>1323</b>天</span><span class="gain"><i>今日</i><b>+1025</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 84</span><span class="bp waive"><i>库龄 1323 天（&gt;1 年）−5 已豁免：总榜第 8＋单日 +1025★</i></span><span class="bp adj"><i>双项豁免改 +3</i><b>+3</b></span><span class="beq">= 87</span></div><p>NVIDIA/garak 是英伟达开源的 LLM 漏洞扫描器，仓库创建于 2023 年 5 月 10 日（1323 天）。今天在 GitHub Trending 总榜排第 8、Python 榜排第 7，单日 +1,025★，累计约 12,559 star，最近一次推送为 12 月 22 日。它用于系统性探测大语言模型应用的提示词注入、越狱与数据泄露等漏洞，是 LLM 安全评估领域的老牌工具。</p><div class="cmt"><b>💡 点评</b>今天的新动静是单日 +1,025★ 并冲上总榜第 8，同时满足「当日 trending 前 10」与「单日 ≥1000★」两项重大更新豁免，库龄减分不但归零还改 +3。它和今天 METR 评估 Anthropic、DeepMind 安全监督智能体、skills.sh 遭 9105 个恶意技能投毒三条新闻连成一条线：Agent 越能办事，红队与漏洞扫描就越成了刚需。老项目重新爆红，靠的是整个赛道的风险面在扩大。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">82</span>开源热议 · 902</div><h3><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">〔创建 365 天〕reverse-api-engineer：今日 +324★ 总榜第 4，把任意网站逆向成类型化 API 客户端</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>365</b>天</span><span class="gain"><i>今日</i><b>+324</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 82</span><span class="bp waive"><i>库龄 365 天（&gt;1 年）−5 已豁免：总榜第 4</i></span><span class="beq">= 82</span></div><p>kalil0321/reverse-api-engineer 能把任意网站逆向成类型化 API 客户端，兼容 Claude Code、Codex、Cursor 与 OpenCode，仓库创建于 2025 年 12 月 23 日（365 天），今天正好满一年。其 GitHub Trending 总榜排第 4、Python 榜排第 3，单日 +324★，累计约 8,014 star，最近推送为 12 月 23 日。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">82</span>开源热议 · 903</div><h3><a href="https://github.com/l0ng-ai/openidea" target="_blank" rel="noopener">〔创建 63 天〕openidea：今日 +228★ TS 榜第 11，Rust 重写的 IntelliJ 系原生 IDE</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>63</b>天</span><span class="gain"><i>今日</i><b>+228</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 77</span><span class="bp adj"><i>库龄 63 天（≤90 天）</i><b>+5</b></span><span class="beq">= 82</span></div><p>l0ng-ai/openidea 是用 Rust 重写、基于 Tauri 的原生 IDE，提供 IntelliJ IDEA 风格键位、工具窗口与全局搜索，覆盖 60 多种语言的编辑、代码洞察、调试、Git、终端、数据库与 HTTP 客户端，仓库创建于 2026 年 10 月 21 日（63 天）。今天在 GitHub TypeScript 榜排第 11，单日 +228★，累计约 16,419 star，最近推送为 12 月 23 日。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>1 个源失败：一个空标题的杂志源（culturedmag.com，HTTP 403，重试一次仍失败）。ELLE、Vogue、Hacker News（hnrss）首次抓取超时，单独重试后全部恢复；其余 25 源正常，共 964 条。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。</p>
+<p>想看哪条，直接报三位编号（比如 101、晚 101），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 261 条、入选 60 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
