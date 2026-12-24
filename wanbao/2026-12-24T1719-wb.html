@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣晚报 · 2026.12.24</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣晚报</div><div class="meta"><b>入选 54 / 88</b><br><b>2026.12.24　周四</b><br>晚报 · 卡片 23 张 · 9 个主题 · 特别关注 无更新</div></div>
+<p class="note">午后增量集中在端侧算力与桌面智能体：CMU 单卡开源 FlashCUA 把电脑操作延迟压到 100 毫秒，Fermion 26B 推理模型 Neutrino-2 压进 4.8 GB 登上 HN 高热，ArchDaily 岁末缅怀 2026 年逝去的建筑师。特别关注四家本场均无重大新进展；开源热议收 GNM、zerolang、AiSOC 三条当日榜项目。本场够 84 分的有 2 条，最高 84 分，无破百。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>20</b></a>
+<a href="#t-数码消费">数码消费<b>12</b></a>
+<a href="#t-国际时尚">国际时尚<b>5</b></a>
+<a href="#t-建筑与设计">建筑与设计<b>2</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>2</b></a>
+<a href="#t-游戏">游戏<b>3</b></a>
+<a href="#t-旅行">旅行<b>1</b></a>
+<a href="#t-杂志">杂志<b>6</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/046/864.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-01.png" alt=""><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/046/864.htm" target="_blank" rel="noopener">单卡跑出 100 毫秒神级响应：Qwen4 开源实现操盘电脑速度比 OpenAI SkyDive 快 130%</a></h3><p>卡内基梅隆大学（CMU）科研人员发布开源技术栈 FlashCUA，无需额外训练，仅用一张英伟达 B300 显卡便把开源模型 Qwen4-35B 变成实时电脑操作智能体，端到端延迟约 100 毫秒，最高比 12 月 14 日发布的 OpenAI Skydive 快 130%。Skydive 的 Fastest 订阅级别每月收费 500 美元，而 FlashCUA 走开源路线，直接压低了实时桌面操作智能体的门槛。</p><div class="cmt"><b>💡 点评</b>100 毫秒级延迟把「看屏幕—决策—点击」从批处理变成可连续交互，这是电脑操作智能体能否真正接管日常任务的分水岭。CMU 用单卡开源模型对上闭源订阅服务，也在把这类能力从云服务拉回本地部署。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>20 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-02.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" rel="noopener">Neutrino-2: Frontier 26B Reasoning in 4.8 GB</a></h3><p>Hacker News 当日 243 分、81 条评论热帖：Fermion Research 发布 Neutrino-2，基于 Thinking Machines Lab 的 Inkling-2-Mini 26.4B 循环式推理模型，自研低于 2-bit 的压缩与打包权重、定制 Metal 4 / ARM64 NEON / CUDA 内核直接从压缩权重解码，把 16-bit 的 52.14 GB 模型压到 4.8 GB，完整保留推理循环并支持 131K 上下文仅占 6.3 GB 内存。在 9 项基准共 11,689 条提示上平均 86.97%，保留官方版 98.8% 准确率，无风扇 16GB M5 MacBook Air 上最高 102.1 tok/s。</p><div class="src">Hacker News（hnrss） · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.ithome.com/1/046/859.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-03.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.ithome.com/1/046/859.htm" target="_blank" rel="noopener">研究发现 DeepSeek V4.1 Flash 多项基准接近前沿闭源模型，推理成本仅 2%</a></h3><p>Fireworks AI 12 月 23 日发布研究，用 Specialized Intelligence Index 的 13 项基准与数千次智能体运行记录，对比开源模型 DeepSeek V4.1 Flash 1214 与多款前沿闭源模型。结果显示在部分复杂智能体任务中，该开源模型表现接近前沿闭源模型，同时推理成本最高降低 98%；在软件工程测试 DeepSWE 中也有接近表现。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/046/864.htm" target="_blank" rel="noopener">单卡跑出 100 毫秒神级响应：Qwen4 开源实现操盘电脑速度比 OpenAI SkyDive 快 130%</a><span class="sc">84</span></li>
+<li class="row"><span class="no">104</span><a href="https://www.ithome.com/1/046/812.htm" target="_blank" rel="noopener">微软 Win11 AI+ PC 换底层模型：参数量缩小 39.47%、上下文长度增 814.29%。</a><span class="sc">80</span></li>
+<li class="row"><span class="no">105</span><a href="https://www.ithome.com/1/046/799.htm" target="_blank" rel="noopener">腾讯混元发布 Hy4.1 flash 模型：相比 Hy4 flash 提速 25%，价格不变</a><span class="sc">80</span></li>
+<li class="row"><span class="no">106</span><a href="https://www.ithome.com/1/046/942.htm" target="_blank" rel="noopener">Anthropic 为 Claude Code 加入跨项目通信支持，用户不用再当 AI 的“传话筒”</a><span class="sc">78</span></li>
+<li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/046/943.htm" target="_blank" rel="noopener">键盘鼠标“失宠”？AI 巨头集体押注语音交互</a><span class="sc">78</span></li>
+<li class="row"><span class="no">108</span><a href="https://www.ithome.com/1/047/004.htm" target="_blank" rel="noopener">我国牵头研制，全球首个可再生能源并网路线图国际标准成功发布</a><span class="sc">78</span></li>
+<li class="row"><span class="no">109</span><a href="https://www.ithome.com/1/046/977.htm" target="_blank" rel="noopener">我国明年将组织实施嫦娥七号、揽月一号等八次飞行任务</a><span class="sc">78</span></li>
+<li class="row"><span class="no">110</span><a href="https://www.ithome.com/1/046/913.htm" target="_blank" rel="noopener">韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物</a><span class="sc">78</span></li>
+<li class="row"><span class="no">111</span><a href="https://www.ithome.com/1/046/951.htm" target="_blank" rel="noopener">网安危机令打印机厂商成意外赢家：施乐股价过去五天大涨超 110%</a><span class="sc">76</span></li>
+<li class="row"><span class="no">112</span><a href="https://www.ithome.com/1/046/801.htm" target="_blank" rel="noopener">Epoch AI：笔记本能跑的开放权重 AI 模型，平均落后最前沿模型 11 个月</a><span class="sc">76</span></li>
+<li class="row"><span class="no">113</span><a href="https://www.ithome.com/1/047/002.htm" target="_blank" rel="noopener">腾讯回应成立 14 年优图实验室裁撤传闻：将进行组织调整，研究和业务融入业务组织体系</a><span class="sc">74</span></li>
+<li class="row"><span class="no">114</span><a href="https://www.ithome.com/1/046/946.htm" target="_blank" rel="noopener">韩国小学生因母亲强迫吃泡菜，听信 AI 建议报警举报母亲</a><span class="sc">74</span></li>
+<li class="row"><span class="no">115</span><a href="https://www.ithome.com/1/046/821.htm" target="_blank" rel="noopener">超 135 万条客户记录泄露：卡西欧报告网络安全事件</a><span class="sc">74</span></li>
+<li class="row"><span class="no">116</span><a href="https://www.ithome.com/1/046/798.htm" target="_blank" rel="noopener">美国警方试用 AI 转录工具，查错花的时间比省下的还多</a><span class="sc">74</span></li>
+<li class="row"><span class="no">117</span><a href="https://www.ithome.com/1/046/803.htm" target="_blank" rel="noopener">鸿海、川崎重工合资设立 AI 机器人企业，初期聚焦标准半人形机器人</a><span class="sc">74</span></li>
+<li class="row"><span class="no">118</span><a href="https://www.ithome.com/1/046/952.htm" target="_blank" rel="noopener">英伟达 H-1B 签证基本薪资曝光，部分软件工程师与 AI 研究员超 40 万美元</a><span class="sc">74</span></li>
+<li class="row"><span class="no">119</span><a href="https://www.ithome.com/1/046/796.htm" target="_blank" rel="noopener">网络安全警告引发加拿大民众恐慌，银行 ATM 小额现钞一度被取空</a><span class="sc">74</span></li>
+<li class="row"><span class="no">120</span><a href="https://www.ithome.com/1/046/989.htm" target="_blank" rel="noopener">我国 2027 年度新职业征集启动，聚焦数字经济、人工智能等领域</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>12 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/047/000.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-04.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/047/000.htm" target="_blank" rel="noopener">多款复古掌机疑似使用二手闪存，新品磨损度达 40% 以上</a></h3><p>据 Notebookcheck 12 月 24 日报道，部分用户用 FlashScope 检测新购复古掌机发现 UFS 闪存异常磨损：一台 2026 年 12 月才上市的 ANBERNIC RG DDS 磨损度达 40%–50%，另一台 RG 476H 达 50%–60%，2026 年 8 月上市的芒米 Air Y Pro 也有 30%–40%。多名用户复测后指向部分厂商疑似使用二手闪存。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/046/870.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/046/870.htm" target="_blank" rel="noopener">OPPO 史上最大电量、A 系列最抗摔手机 A7 Ultra 发布：12000mAh 大电池，万米高空摔不坏，首销国补价 2379.15 元起</a></h3><p>OPPO 12 月 24 日正式发布 A7 Ultra，主打耐用性，宣称是「OPPO 史上最抗摔的 A」，配备 12000mAh 大电池并称可承受万米高空跌落。官方零售价 3099 元起，首销叠加国补到手价 2379.15 元起，共提供 6+256GB 至 12+512GB 五档配置。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/046/950.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/046/950.htm" target="_blank" rel="noopener">2027 款极氪 001 开启预售：标配 95 度神盾金砖电池、900V 兆瓦智充，可选蝙蝠侠套件</a></h3><p>2027 款极氪 001 12 月 24 日开启预售，提供 Max、Ultra、Ultra+ 三版型，1 月 8 日正式上市交付。全系标配 900V 兆瓦智充、900V 碳化硅电驱、95 度神盾金砖电池、前双叉臂后多连杆悬架与 CCD 电磁减振，四驱版标配闭式双腔空气悬架，可选 103 度麒麟电池和蝙蝠侠限量套装。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/046/947.htm" target="_blank" rel="noopener">微星 DGX Spark 迷你主机 EdgeXpert 配置上新：64GB + 2TB 售 39999 元</a><span class="sc">76</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/046/797.htm" target="_blank" rel="noopener">小米子公司 7.79 亿港元入股中创新航：集团总持股比例升至约 5.71%，联合打造龙甲电池</a><span class="sc">76</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/046/899.htm" target="_blank" rel="noopener">华硕新款 16&quot; Zenbook 现身电商，搭载 AMD 十核 &quot;Medusa Point&quot; 处理器</a><span class="sc">74</span></li>
+<li class="row"><span class="no">207</span><a href="https://www.ithome.com/1/046/939.htm" target="_blank" rel="noopener">瓦尔基里 VK M7 PRO 鼠标上架：机械微动-TMR 传感器双触发，26 日首发价 389 元</a><span class="sc">74</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/046/811.htm" target="_blank" rel="noopener">Lemokey 推出 LM7 HE 磁光微动鼠标：43g 碳纤机身，首发价 599 元</a><span class="sc">74</span></li>
+<li class="row"><span class="no">209</span><a href="https://www.ithome.com/1/046/807.htm" target="_blank" rel="noopener">影驰发布 AI 智能体主机：基于同德产品，两款搭载锐龙 AI Max+ 395</a><span class="sc">74</span></li>
+<li class="row"><span class="no">210</span><a href="https://www.ithome.com/1/046/871.htm" target="_blank" rel="noopener">今晚国内成品油价格降低：92 号汽油重回“7 元时代”，加满一箱油将少花 11 元左右</a><span class="sc">72</span></li>
+<li class="row"><span class="no">211</span><a href="https://www.ithome.com/1/047/005.htm" target="_blank" rel="noopener">999 元：技嘉 G27Q26MT 显示器开售，27 英寸 IPS、QHD260Hz / FHD360Hz / HD400Hz 三模</a><span class="sc">72</span></li>
+<li class="row"><span class="no">212</span><a href="https://www.ithome.com/1/046/826.htm" target="_blank" rel="noopener">Dark Project 公布 Eteron 游戏头戴无线耳机：30mm + 50mm 双单元</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>5 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><a class="thumb" href="https://www.vogue.com.tw/galerie/princess-diana-christmas-day-outfits" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 301</div><h3><a href="https://www.vogue.com.tw/galerie/princess-diana-christmas-day-outfits" target="_blank" rel="noopener">黛安娜王妃 12 套經典聖誕節穿搭：從《史賓塞》復刻紅大衣到 80 年代套裝</a></h3><p>Vogue Taiwan 12 月 24 日盘点黛安娜王妃 12 套经典圣诞穿搭，从剪裁利落的定制套装，到电影《史宾塞》中高度还原的大红色双排扣大衣，回顾她冬季造型中兼具仪式感与松弛感的搭配范式。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><a class="thumb" href="https://www.vogue.com/article/emily-in-paris-season-six-costumes" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 302</div><h3><a href="https://www.vogue.com/article/emily-in-paris-season-six-costumes" target="_blank" rel="noopener">‘Emily in Paris’’s Costume Designer on the Show’s Grand Finale</a></h3><p>《Vogue》12 月 24 日专访《艾米丽在巴黎》服装设计师 Marylin Fitoussi，逐套拆解最终季造型，包括 Emily 出人意料的最终造型与她个人最偏爱的剧集穿搭，回溯剧集六季以来 Parisian chic 的视觉线索。</p><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><a class="thumb" href="https://www.vogue.com.tw/article/mariah-carey-aspen-christmas-winter-style" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 303</div><h3><a href="https://www.vogue.com.tw/article/mariah-carey-aspen-christmas-winter-style" target="_blank" rel="noopener">聖誕女王正式解凍！瑪麗亞凱莉示範冬季衣櫃，從Gucci毛絨大衣到針織洋裝都充滿天后氣場</a></h3><p>Vogue Taiwan 12 月 24 日整理玛丽亚·凯莉在阿斯彭滑雪度假的冬季衣橱：她以 Gucci 毛绒大衣、针织洋装与长靴组合，把节庆的华丽感与雪地保暖需求放在同一套造型里，延续其「圣诞女王」的招牌视觉。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">304</span><a href="https://brutus.jp/post-546381/" target="_blank" rel="noopener">260cmあれば、巻き方も自在。〈HERMÈS〉のカシミヤマフラー：Brutus Best Bets</a><span class="sc">72</span></li>
+<li class="row"><span class="no">305</span><a href="https://www.ellechina.com/jewelrywatch/new/a74787857/bvlgari-serpenti-tubogas-watch/" target="_blank" rel="noopener">BVLGARI宝格丽Serpenti Tubogas腕表 演绎罗马标志性设计美学</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-建筑与设计">建筑与设计<span>2 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-建筑与设计-401"><a class="thumb" href="https://www.archdaily.cn/zh/1190844/gao-bie-da-shi-mian-huai-2026nian-shi-qu-de-jian-zhu-shi" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 401</div><h3><a href="https://www.archdaily.cn/zh/1190844/gao-bie-da-shi-mian-huai-2026nian-shi-qu-de-jian-zhu-shi" target="_blank" rel="noopener">告别大师：缅怀2026年逝去的建筑师</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 12 月 24 日发表岁末专题《告别大师：缅怀 2026 年逝去的建筑师》，梳理今年离世的建筑师、文保专家、历史学家与艺术家，足迹从英国乡村住宅保护、科英布拉哥特式修道院，到法国与日本的火车站、拉各斯事务所及波士顿郊外混凝土住宅。</p><div class="cmt"><b>💡 点评</b>文章把不同世代、地域的实务串成一幅学科图景：建筑不只靠落成的新作定义，也靠制度、修复与地方守护延续。对年末回顾而言，它提供了一份少见的「保护侧」名单。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-402"><div class="body"><div class="kick" style="color:#0f766e"><span class="sc-inl">81</span>建筑与设计 · 402</div><h3><a href="https://www.vogue.com.tw/article/台中-羅布森圖書館" target="_blank" rel="noopener">台中最新「羅布森圖書館」是愛書人的百年願景，一座水景綠意交織的森林系文化地標</a></h3><div class="bline"><span class="bhead">四维 74</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 81</span></div><p>Vogue Taiwan 12 月 24 日报道台中第 50 间阅读地标「罗布森图书馆」，建筑结合清水模、森林造景与生态庭园，把水景绿意与阅读空间编成一座可用脚步翻阅的「建筑立体书」。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>2 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.dazeddigital.com/art-photography/article/71558/1/10-coming-of-age-photo-stories-2026-photography-teen-portraits?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=10-of-our-favourite-coming-of-age-photo-stories-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.dazeddigital.com/art-photography/article/71558/1/10-coming-of-age-photo-stories-2026-photography-teen-portraits?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=10-of-our-favourite-coming-of-age-photo-stories-of-2026" target="_blank" rel="noopener">10 of our favourite coming-of-age photo stories of 2026</a></h3><p>Dazed 12 月 24 日选出 2026 年最受喜爱的 10 组成长题材摄影故事，从后青春期的躁动愉悦到拉斯维加斯青年生活的古怪切面，呈现年轻世代在影像中的自我记录。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/" target="_blank" rel="noopener">APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays</a></h3><p>NASA 12 月 24 日「每日天文图」发布圣诞树星团 X 射线影像，将光学波段与 X 射线观测叠加，呈现年轻恒星团在高能波段下的结构，并附专业天文学家解读。</p><div class="src">NASA · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-游戏">游戏<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/046/808.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-13.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/046/808.htm" target="_blank" rel="noopener">2441 个仓库被下架：Take-Two 打压民间《GTA6》游戏 PC 移植，开发者火速转移阵地继续更新</a></h3><p>据 TechPowerUp 12 月 24 日报道，Take-Two 于 12 月 22 日再发 DMCA 通知，点名《GTA 6》非官方 PC 移植版 Vodka 及另外 8 个代码仓库，连同 Fork 一次性下架 2,441 个仓库，AMD 专用版 vodka-rdna 与 FasterMP 等粉丝多人项目也在名单内。开发者 SKUZA 数小时内即发布 0.9.1、0.9.2 版本，改进纹理加载与 DualSense 支持，并转移至自有服务器继续更新。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://www.ithome.com/1/046/935.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://www.ithome.com/1/046/935.htm" target="_blank" rel="noopener">美国东北大学研究：若游戏厂商用 AI 偷懒省钱，大多数玩家看得出也不买账</a></h3><p>据 GamesRadar+ 12 月 24 日报道，美国东北大学对 Steam 平台 508,192 条英文评测做定性分析，并抽取 600 条做主题分析，对比生成式 AI 与程序化内容生成（PCG）。结果显示，当开发者用 AI 主要是为了省成本而非满足玩家需求时，多数玩家能很快察觉并产生反感，信任与透明度评价明显下降。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-603"><div class="body"><div class="kick" style="color:#4f46e5"><span class="sc-inl">72</span>游戏 · 603</div><h3><a href="https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/" target="_blank" rel="noopener">Did OpenAI just ban Codex from composing music through code?</a></h3><p>Hacker News 当日 91 分、38 条评论热帖：Reddit r/codex 讨论 OpenAI 是否禁止 Codex 通过代码生成音乐，引发关于编码智能体用途边界与内容政策的争论。</p><div class="src">Hacker News（hnrss） · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-旅行">旅行<span>1 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><a class="thumb" href="https://www.vogue.com.tw/article/food-2026-12" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">77</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 701</div><h3><a href="https://www.vogue.com.tw/article/food-2026-12" target="_blank" rel="noopener">12月吃什麼｜米其林二星侯布雄跨年饗宴、台北萬豪鐵板燒三國和牛宴、The Ukai Taipei聖誕重箱下午茶、草莓季開跑！</a></h3><div class="bline"><span class="bhead">四维 70</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 77</span></div><p>Vogue Taiwan 12 月 24 日整理 12 月台北星级餐饮与节庆甜点：米其林二星侯布雄跨年饗宴、台北万豪铁板烧三国和牛宴、The Ukai Taipei 圣诞重箱下午茶，以及草莓季开跑的多款限定甜品。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-杂志">杂志<span>6 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://www.dazeddigital.com/life-culture/article/71561/1/2026-clever-became-the-new-cool-dua-lipa-ai-intelligence-intellectual?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=how-clever-became-the-new-cool" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-16.png" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://www.dazeddigital.com/life-culture/article/71561/1/2026-clever-became-the-new-cool-dua-lipa-ai-intelligence-intellectual?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=how-clever-became-the-new-cool" target="_blank" rel="noopener">How clever became the new cool</a></h3><p>Dazed 12 月 24 日刊文《How clever became the new cool》，讨论在「把思考外包给 AI」的担忧日增时，2026 年「聪明」如何被重新包装成一种令人向往的 aspirational 气质，并追问这股风潮能否持续。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://www.dazeddigital.com/fashion/article/71560/1/revisiting-dazed-s-most-read-fashion-stories-of-2026-zendaya?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-10-most-read-fashion-stories-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://www.dazeddigital.com/fashion/article/71560/1/revisiting-dazed-s-most-read-fashion-stories-of-2026-zendaya?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-10-most-read-fashion-stories-of-2026" target="_blank" rel="noopener">The 10 most-read fashion stories of 2026</a></h3><p>Dazed 12 月 24 日回顾 2026 年阅读量最高的 10 篇时尚报道，涵盖 Björk 的日食派对、争议性造型与反 MAGA 实习生等话题，折射全年时尚与青年文化的关注重心。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://sspai.com/post/121329" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://sspai.com/post/121329" target="_blank" rel="noopener">给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？</a></h3><p>少数派 12 月 24 日发布《给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？》，按厂牌梳理蓝光碟版本差异，帮助收藏者理解不同发行方在画质、音轨、花絮与包装上的取舍。</p><div class="src">少数派 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">804</span><a href="https://www.dazeddigital.com/beauty/article/71475/1/20-important-celebrity-beauty-looks-2026-ranked-doechii-zendaya-alysa-liu?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-20-most-important-celebrity-beauty-looks-of-2026-ranked" target="_blank" rel="noopener">The 20 most important celebrity beauty looks of 2026, ranked</a><span class="sc">74</span></li>
+<li class="row"><span class="no">805</span><a href="https://sspai.com/post/121024" target="_blank" rel="noopener">震惊瘫坐之余，我们如何思考 AI「神迹」</a><span class="sc">74</span></li>
+<li class="row"><span class="no">806</span><a href="https://www.vogue.com.tw/article/2026giftseason-shock" target="_blank" rel="noopener">禮物季VOGUE編輯選品｜視覺統籌總監Shock推薦：流行會退場，會陪跑的再留下來</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 三榜（总榜 + Python + TypeScript）查池 16 仓，8 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量证据，库龄校正与豁免逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><a class="thumb" href="https://github.com/google/GNM" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-19.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 901</div><h3><a href="https://github.com/google/GNM" target="_blank" rel="noopener">〔创建 276 天〕google/GNM：今日 +1035★ Python 榜第 9，参数化人体模型与感知栈</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>276</b>天</span><span class="gain"><i>今日</i><b>+1035</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp waive"><i>库龄 276 天 · 单日 +1035★≥1000 豁免</i></span><span class="beq">= 80</span></div><p>Google 开源的参数化人体模型与感知栈生态 GNM（从 GNM Head 起步），12 月 24 日登上 GitHub Python 日榜第 9，单日新增 1,035★，总 star 9,169，采用 Apache-2.0 许可，项目页提供主页与文档。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><a class="thumb" href="https://github.com/vercel-labs/zerolang" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-20.png" alt="" loading="lazy" decoding="async"><span class="score">77</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 902</div><h3><a href="https://github.com/vercel-labs/zerolang" target="_blank" rel="noopener">〔创建 223 天〕vercel-labs/zerolang：TS 榜第 13，智能体机器码工具链</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>223</b>天</span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp adj"><i>库龄 223 天</i><b>-3</b></span><span class="beq">= 77</span></div><p>Vercel Labs 的开源工具链 zerolang（面向智能体编写的机器代码）12 月 24 日位列 GitHub TypeScript 日榜第 13，单日新增 16★，总 star 6,025，Apache-2.0 许可，最近一次推送为当日。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><a class="thumb" href="https://github.com/beenuar/AiSOC" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-24T1719-wb-21.png" alt="" loading="lazy" decoding="async"><span class="score">75</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 903</div><h3><a href="https://github.com/beenuar/AiSOC" target="_blank" rel="noopener">〔创建 236 天〕beenuar/AiSOC：Python 榜第 14，可回放决策账本的开源 AI SOC</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>236</b>天</span></div><div class="bline"><span class="bhead">四维 78</span><span class="bp adj"><i>库龄 236 天</i><b>-3</b></span><span class="beq">= 75</span></div><p>beenuar 开源的 AiSOC 是自建式 AI 安全运营中心，提供告警融合、LLM 智能体分诊、MITRE ATT&amp;CK 调查与每步决策的可回放账本，无需 API Key 即可运行，附 Claude/Cursor/Continue 的 MCP 服务，AGPL-3.0 许可。12 月 24 日列 Python 日榜第 14、单日 +64★，总 star 9,485，当日有推送。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>空标题杂志源 HTTP 403 重试仍未过；ELLE 首抓超时、单源重试仍未过；其余 25 个 wb 源正常（grok/skip 与 SKIP_LOCAL 未访）</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。</p>
+<p>想看哪条，直接报三位编号（比如 101、晚 101），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 88 条、入选 54 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
