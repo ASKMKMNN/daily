@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>
+try{
+  var t=localStorage.getItem('lg-theme');
+  if(t==='light')document.documentElement.classList.add('light');
+  else document.documentElement.classList.add('dark');
+}catch(e){}
+</script>
+<title>游戏数码动态</title>
+<!--
+设计判断：
+1. 视觉锚点：报纸副刊式编辑风——墨色底、暖白正文、朱红强调，配合等宽数字，像一份"科技档期号外"。
+2. 封面概念：390px 上前两秒看到一行超尺度衬线大标题"只看旗舰正主"，标题本身就是主视觉；标题下直接接纵向时间轨（结构开场）。
+3. 编辑标记：每条档期前的朱红等宽日期编号，全篇沿用。
+本版（v17）按用户 2026-12-06 要求：游戏盯梢范围放宽——前瞻直播、新版本开服日也纳入；新增库洛《不完全燃烧》条目（12-25 PC 技术性测试，12-03 首曝、12-20 招募截止）。
+-->
+<style>
+:root{
+  --paper:#181817;
+  --ink:#e9e5da;
+  --ink-soft:#a39c8f;
+  --accent:#ff6b3d;
+  --accent-soft:rgba(255,107,61,.12);
+  --line:#34322d;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  --display:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+  --body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark light}
+html.light{
+  --paper:#f7f3ea;
+  --ink:#1c1a17;
+  --ink-soft:#57534b;
+  --accent:#d43d1a;
+  --accent-soft:rgba(212,61,26,.09);
+  --line:#d8d0c0;
+}
+html.light body{
+  background-image:repeating-linear-gradient(0deg,transparent 0 2px,rgba(28,26,23,.012) 2px 3px);
+}
+.theme-btn{
+  position:fixed;top:12px;right:14px;z-index:20;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);color:var(--ink-soft);
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  cursor:pointer;min-height:30px;
+}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.75;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.018) 2px 3px);
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+
+/* ---------- 封面 ---------- */
+.cover{padding:34px 0 8px}
+.kicker{
+  font-family:var(--mono);
+  font-size:12px;letter-spacing:.18em;
+  color:var(--accent);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(44px,13vw,72px);
+  line-height:1.06;
+  letter-spacing:.01em;
+  margin:14px 0 6px -4px;
+}
+h1 .accent{color:var(--accent)}
+.cover .lede{
+  font-size:17px;color:var(--ink-soft);
+  margin-top:14px;max-width:30em;
+}
+.cover .lede strong{color:var(--ink)}
+.updated{
+  font-family:var(--mono);font-size:12px;color:var(--ink-soft);
+  margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
+}
+
+/* ---------- 时间轨 ---------- */
+.timeline{padding:30px 0 10px}
+.section-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin-bottom:6px;
+}
+.section-head h2{
+  font-family:var(--display);font-size:24px;font-weight:900;
+}
+.section-head .count{
+  font-family:var(--mono);font-size:12px;color:var(--accent);
+}
+.section-head .hint{
+  font-size:13px;color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.tl{list-style:none;border-left:2px solid var(--ink);margin-left:6px}
+.tl li{position:relative;padding:16px 0 16px 20px;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:none}
+.tl li::before{
+  content:"";position:absolute;left:-7px;top:26px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--paper);border:2.5px solid var(--accent);
+}
+.empty-track{
+  padding:14px 0 4px 20px;
+  font-size:14.5px;color:var(--ink-soft);
+}
+.date-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.date{
+  font-family:var(--mono);font-size:20px;font-weight:700;color:var(--accent);
+  letter-spacing:.02em;
+}
+.date small{font-size:12px;color:var(--ink-soft);font-weight:400}
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  padding:2px 8px;border:1px solid var(--ink);border-radius:2px;
+  color:var(--ink);
+}
+.tag.rumor{border-color:var(--ink-soft);color:var(--ink-soft);border-style:dashed}
+.tl h3{font-size:17px;font-weight:700;margin-top:4px;line-height:1.5}
+.tl h3 a{
+  color:inherit;text-decoration:none;
+  border-bottom:1px dashed rgba(163,156,143,.55);
+  padding-bottom:1px;
+}
+.tl h3 a:hover,.tl h3 a:focus-visible{
+  color:var(--accent);border-bottom-color:var(--accent);
+}
+.tl h3 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tl p{font-size:14.5px;color:var(--ink-soft);margin-top:4px}
+.tl p b{color:var(--ink);font-weight:600}
+.tl figure{margin-top:12px}
+.tl figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.cal-btn{
+  margin-left:auto;
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  padding:4px 12px;min-height:30px;
+  border:1px solid var(--accent);border-radius:999px;
+  background:transparent;color:var(--accent);
+  cursor:pointer;flex-shrink:0;
+}
+.cal-btn:hover,.cal-btn:focus-visible{background:var(--accent-soft)}
+.cal-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.note{
+  margin:36px 0 8px;padding:18px 18px 16px;
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+}
+.note h2{font-family:var(--display);font-size:19px;font-weight:900;margin-bottom:6px}
+.note p{font-size:14.5px;color:var(--ink);margin:0}
+
+.sources{padding:26px 0 40px;border-top:1px solid var(--line)}
+.sources h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:10px}
+.sources li{font-size:12.5px;color:var(--ink-soft);line-height:1.9;list-style:none}
+.sources li a{color:var(--ink-soft)}
+
+footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+
+/* 日期标签：绝对日期兜底 */
+[data-date-absolute]{display:none}
+@media print{
+  [data-date-label]{display:none}
+  [data-date-absolute]{display:inline}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+/* 首屏显现 */
+.cover h1,.cover .lede,.kicker{animation:rise .6s ease-out both}
+.cover .lede{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+<button class="theme-btn" type="button" id="themeBtn" aria-label="切换深色或浅色模式">深浅</button>
+<div class="wrap">
+
+  <!-- 封面 -->
+  <header class="cover">
+    <p class="kicker">数码新品发布日历 · 旗舰与重要新品 · 持续更新</p>
+    <h1>只看旗舰<span class="accent">正主</span>。</h1>
+    <p class="lede">只放<strong>还没发生的</strong>：已发布、已开售的一律移出。一条时间轴按日期往下排，发布会、开售、游戏节点混排——游戏放宽为值得看的都报：官宣、发售、测试、前瞻、开服日，以及有话题性的新作动态；常规补丁仍不报。手机只收主品牌旗舰（标准版按旗舰）；耳机、音箱、VR 等其他电子产品适当放宽，有话题性的中高端新品也收。日期待定的排在最后。</p>
+    <p class="updated">信息整理于 2026年12月25日 · 每天中午前更新盯梢</p>
+  </header>
+
+  <!-- 单一时间轴 -->
+  <section class="timeline">
+    <ul class="tl">
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <span class="date" style="font-size:20px">待定</span>
+          <span class="tag rumor">2027 年春</span>
+        </div>
+        <h3>Meta VR Glasses</h3>
+        <p>Meta 在 2026 年 9 月 Connect 大会发布，官方定价 <b>$1299.99（约 8739 元）</b>，计划 <b>2027 年春季上市</b>，具体日期未定档。分体式设计：眼镜本体约 100g + 外置计算盒，5K Micro-OLED，骁龙 Reality Elite 平台。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/df8cT43CReUAAAAAAAAAAAAAcxjvAQBr/original" alt="Meta VR Glasses 官方渲染图" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <span class="date" style="font-size:20px">待定</span>
+          <span class="tag rumor">2027 年内</span>
+        </div>
+        <h3><a href="https://www.bandainamcoent.com/news" target="_blank" rel="noopener">《装甲核心：囚徒守夜》（ARMORED CORE PRISONER'S VIGIL）</a></h3>
+        <p>TGA 2026（12-11）压轴官宣的 FromSoftware 新作，万代南梦宫发行，<b>2027 年内发售</b>（PS5 / Xbox Series / PC Steam），具体日期未定。系列 30 周年纪念作、体量为系列最大：以 AC6 的机甲动作系统为基础，舞台与故事全新——铁壁封闭的内战国度与人造太阳世界观；新「远程僚机系统」支持双人合作与跨平台联机，是 FS 社首款跨平台作品；新武器「枪械砍刀」亮相。12-16 游民晨报补充：任务数超 AC6、可中途更换机体、高难度 Boss 保留。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/P6URRqGb8YUAAAAAAAAAAAAAcxjvAQBr/original" alt="《装甲核心》系列机甲画面" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit>
+        <div class="date-row">
+          <span class="date" style="font-size:20px">待定</span>
+          <span class="tag rumor">2027 年 3 月</span>
+        </div>
+        <h3>《恶意不息》（No Rest for the Wicked）1.0 正式版</h3>
+        <p>Moon Studios 暗黑风魂系动作 RPG，<b>1.0 正式版定档 2027 年 3 月</b>（PC / PS5，具体日期未公布）。12-17 起 Steam 开放公测（至 2027-01-11），测试存档不继承正式版，想尝鲜的可以趁假期试试。</p>
+      </li>
+      <li data-image-unit data-image-state="none">
+        <div class="date-row">
+          <span class="date" style="font-size:20px">待定</span>
+          <span class="tag rumor">媒体推测 2027 末~2028</span>
+        </div>
+        <h3><a href="https://www.mihoyo.com" target="_blank" rel="noopener">《雨之城》（原 Varsapura）</a></h3>
+        <p>米哈游新作，12-23 官宣定名<b>《雨之城》</b>并发布首支角色 Vlog《纱雪的一天》（中文配音，巡警纱雪视角）。蔡浩宇任制作人的 UE5 都市开放世界，2025-11 首曝 31 分钟实机；官方尚未公布发售时间与玩法新料，媒体推测 2027 年末至 2028 年上线（GameLook 口径，属推测）。定档信号持续盯。</p>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-01-07" aria-label="2027年1月7日">
+            <span data-date-label>2027年1月7日</span>
+            <span data-date-absolute aria-hidden="true">2027年1月7日</span>
+          </time>
+          <small class="date" style="font-size:13px;color:var(--ink-soft)">上午</small>
+          <span class="tag">公测</span>
+          <button type="button" class="cal-btn" data-cal-title="《洛奇英雄传：反抗命运》PC/PS5 公测开启" data-cal-start="20270107" data-cal-desc="Nexon DevCAT UE5动作新作，2027-01-07上午PC/PS5双平台公测（至01-12），无需报名，支持跨平台联机。">加日历</button>
+        </div>
+        <h3><a href="https://vindictusdefyingfate.nexon.com/" target="_blank" rel="noopener">《洛奇英雄传：反抗命运》（Vindictus: Defying Fate）双平台公测</a></h3>
+        <p>Nexon DevCAT 虚幻引擎 5 动作新作，12-18 公测预告片官宣：<b>2027-01-07 上午开启 PC / PS5 双平台公测</b>（此前 TGA 口径为 01-06，已修正），持续至 01-12 上午，01-12 下午至 01-14 另有一轮技术测试；<b>无需报名</b>，PC（Steam/Nexon）与 PS5 支持跨平台联机。凯尔特神话背景的黑暗奇幻 ARPG，硬核动作战斗，闪避、格挡、反击对抗巨型 Boss；6 名可操作角色含新角色赫克、诺克缇亚（游侠/IT之家/17173）。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/mGPPTIxB5xgAAAAAAAAAAAAAcxjvAQBr/original" alt="《洛奇英雄传：反抗命运》主视觉" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-01-07" aria-label="2027年1月7日">
+            <span data-date-label>2027年1月7日</span>
+            <span data-date-absolute aria-hidden="true">2027年1月7日</span>
+          </time>
+          <small class="date" style="font-size:13px;color:var(--ink-soft)">22:00</small>
+          <span class="tag">直面会</span>
+          <button type="button" class="cal-btn" data-cal-title="任天堂《密特罗德 绝境嗜生》专场直面会" data-cal-start="20270107T220000" data-cal-end="20270107T221500" data-cal-desc="约15分钟专场直面会（北京时间22:00），只讲《密特罗德 绝境嗜生》一款作品。">加日历</button>
+        </div>
+        <h3>任天堂《密特罗德 绝境嗜生》专场直面会</h3>
+        <p>任天堂定档 <b>2027-01-07 22:00（北京时间）专场直面会</b>，约 15 分钟、只讲《密特罗德 绝境嗜生》（Metroid Prime 4: Beyond）一款作品。本作 2025-12-04 已登陆 Switch / Switch 2；<b>游戏本体定于 2027-01-18 发售</b>（Switch 2，特别版附两款新 amiibo，12-15 官宣口径补记），专场大概率讲发售前最后宣发，具体以直面会为准。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/g4Z1SrhyBK4AAAAAAAAAAAAAcxjvAQBr/original" alt="《密特罗德 绝境嗜生》宣传画面" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-01-15" aria-label="2027年1月15日">
+            <span data-date-label>2027年1月15日</span>
+            <span data-date-absolute aria-hidden="true">2027年1月15日</span>
+          </time>
+          <small class="date" style="font-size:13px;color:var(--ink-soft)">10:00</small>
+          <span class="tag">公测上线</span>
+          <button type="button" class="cal-btn" data-cal-title="《无限大》全球公测" data-cal-start="20270115T100000" data-cal-end="20270115T110000" data-cal-desc="网易雷火都市开放世界RPG，2027-01-15 10:00 全球全平台同步上线，本体免费。">加日历</button>
+        </div>
+        <h3><a href="https://ananta.163.com/index.html" target="_blank" rel="noopener">《无限大》（ANANTA）全球公测</a></h3>
+        <p>网易雷火 Naked Rain 的二次元都市开放世界 RPG，<b>2027-01-15 10:00 全球全平台同步上线</b>（PC/PS5/移动端，本体免费、放弃抽卡模式）。12-08 发布 8 分钟终极实机并开启 PS5 全球预购（国服预购包 68 元），全球预约约 2700 万+。都市探索 + 功夫战斗 + 社媒粉丝系统，重霄地图以杭州、上海为灵感。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/Ayw2Q5LuieAAAAAAAAAAAAAAcxjvAQBr/original" alt="《无限大》（ANANTA）主视觉" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-01-28" aria-label="2027年1月28日">
+            <span data-date-label>2027年1月28日</span>
+            <span data-date-absolute aria-hidden="true">2027年1月28日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《Fate/EXTRA Record》发售" data-cal-start="20270128" data-cal-desc="Type-Moon《Fate/EXTRA》高清重制版，2027-01-28发售（PS5/PS4/Switch2/Switch/Steam），体验版12-18已上线，存档可继承正式版。">加日历</button>
+        </div>
+        <h3>《Fate/EXTRA Record》发售</h3>
+        <p>Type-Moon《Fate/EXTRA》高清重制版，<b>2027-01-28 发售</b>（PS5 / PS4 / Switch 2 / Switch / Steam，实体通常版 8910 日元）。<b>体验版 12-18 已上线</b>，可完整玩到第一轮结束，存档可继承正式版，想试的直接开玩（游民星空官方通稿）。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/qjLPR4r7x48AAAAAAAAAAAAAcxjvAQBr/original" alt="《Fate/EXTRA Record》主视觉宣传图" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-01-28" aria-label="2027年1月28日">
+            <span data-date-label>2027年1月28日</span>
+            <span data-date-absolute aria-hidden="true">2027年1月28日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《直到黎明2》PS5 发售" data-cal-start="20270128" data-cal-desc="Firesprite开发、索尼PS5独占互动恐怖游戏，2027-01-28发售，12-18官宣送厂压盘，支持简繁中文，实体/数字版已开预购。">加日历</button>
+        </div>
+        <h3>《直到黎明2》（Until Dawn 2）PS5 发售</h3>
+        <p>Firesprite 开发、索尼互动娱乐发行的<b>PS5 独占</b>互动恐怖游戏，<b>2027-01-28 发售</b>，12-18 官宣送厂压盘。网红捉鬼小队深入荒岛废弃度假村，蝴蝶效应式抉择决定角色生死。全系锁 30 帧、无画质模式（PS5 Pro Enhanced 仅改善画质），下载 66GB，支持简繁中文，实体/数字版已开预购（港服 278 港币起），Hill 医生回归（网易/gamemeca）。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/s4F5Q504rDYAAAAAAAAAAAAAcxjvAQBr/original" alt="《直到黎明2》宣传画面" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-02-04" aria-label="2027年2月4日">
+            <span data-date-label>2027年2月4日</span>
+            <span data-date-absolute aria-hidden="true">2027年2月4日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《胧村正怪奇谭》Switch/PS5 发售" data-cal-start="20270204" data-cal-desc="香草社和风ARPG《胧村正》新版本，2027-02-04登陆Switch/PS5，Steam晚一天（02-05），系列首次上PC。">加日历</button>
+        </div>
+        <h3>《胧村正怪奇谭》Switch / PS5 发售</h3>
+        <p>香草社（Vanillaware）和风动作 RPG《胧村正》的新版本，<b>2027-02-04 登陆 Switch / PS5，Steam 晚一天（02-05）</b>——系列首次上 PC。华丽的 2D 手绘与百鬼夜行题材，12-16 游民晨报快讯口径。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/W0E0RqTxcHgAAAAAAAAAAAAAcxjvAQBr/original" alt="《胧村正》和风手绘画面" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-03-04" aria-label="2027年3月4日">
+            <span data-date-label>2027年3月4日</span>
+            <span data-date-absolute aria-hidden="true">2027年3月4日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《星之卡比 跃然世界》Switch 2 发售" data-cal-start="20270304" data-cal-desc="HAL研究所卡比系列新作，2027-03-04发售（Switch 2，数字版69.99美元/8980日元），卡比主题Joy-Con 2同日发售。">加日历</button>
+        </div>
+        <h3>《星之卡比 跃然世界》Switch 2 发售</h3>
+        <p>HAL 研究所开发的卡比系列新作，<b>2027-03-04 发售</b>（Switch 2，数字版 69.99 美元 / 8980 日元），<b>卡比主题 Joy-Con 2 同日发售</b>。3D 立体场景中自由探索，复制能力砍倒巨树、切开钢铁障碍（任天堂官网 12-02 口径补记）。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/upF0Tb0HjO4AAAAAAAAAAAAAcxjvAQBr/original" alt="《星之卡比 跃然世界》官方宣传图" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-03-18" aria-label="2027年3月18日">
+            <span data-date-label>2027年3月18日</span>
+            <span data-date-absolute aria-hidden="true">2027年3月18日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《黄昏血族》Switch 2 独占发售" data-cal-start="20270318" data-cal-desc="FromSoftware Switch2独占PvPvE多人新作，2027-03-18发售，数字版499/549港元，12-13已开启预约。">加日历</button>
+        </div>
+        <h3>《黄昏血族》（The Duskbloods）Switch 2 独占发售</h3>
+        <p>FromSoftware 新作、宫崎英高监督，<b>Switch 2 独占</b>的哥特维多利亚风 PvPvE 多人动作游戏（最多 8 人争夺「始源之血」，FS 社首款以多人为核心的作品）。<b>2027-03-18 发售</b>，数字版 499 / 549 港元，12-13 已开启预约。从 2026 跳票而来，FS 首次离开魂系单打独斗的赛道，值得看成色。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/xkYKRpIrz8oAAAAAAAAAAAAAcxjvAQBr/original" alt="《黄昏血族》官方宣传图：哥特风血誓者" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="none">
+        <div class="date-row">
+          <time data-event-date datetime="2027-03-19" aria-label="2027年3月19日">
+            <span data-date-label>2027年3月19日</span>
+            <span data-date-absolute aria-hidden="true">2027年3月19日</span>
+          </time>
+          <span class="tag">DLC发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《生化危机9：安魂曲》DLC「史班瑟的回响」及周年版发售" data-cal-start="20270319" data-cal-desc="追加故事DLC与周年纪念版2027-03-19同日发售，12-23已开预购；前传故事紧接生化8结局，克里斯回归；Steam国区周年版348元、周年包148元、DLC单买50元。">加日历</button>
+        </div>
+        <h3>《生化危机9：安魂曲》DLC「史班瑟的回响」+ 周年纪念版发售</h3>
+        <p>卡普空为本体（2026-02-27 发售，M 站 88 分、近 20 年正传非重制最高分）推出追加故事 <b>「史班瑟的回响（Echoes of Spencer）」</b>与周年纪念版，<b>2027-03-19 同日发售，12-23 已开放预购</b>。前传故事设定在 2021 年冬、紧接《生化危机 8》结局，猎狼小队「尖齿/猎犬」担任主角，TGA 2026 预告确认<b>克里斯回归</b>。Steam 国区：周年版 348 元、周年包 148 元、DLC 单买 50 元；周年版实体仅 PS5 / Switch 2（3DM/游民星空多源）。</p>
+      </li>
+      <li data-image-unit data-image-state="none">
+        <div class="date-row">
+          <time data-event-date datetime="2027-03-25" aria-label="2027年3月25日">
+            <span data-date-label>2027年3月25日</span>
+            <span data-date-absolute aria-hidden="true">2027年3月25日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《枪墓GORE：血热》发售" data-cal-start="20270325" data-cal-desc="世嘉发行、IGGYMOB开发，UE5完全重构，2027-03-25发售（PS5/PC，游民称含Xbox Series X|S），内藤泰弘重设角色，支持简繁中文。">加日历</button>
+        </div>
+        <h3>《枪墓GORE：血热》（GUNGRAVE G.O.R.E: BLOOD HEAT）发售</h3>
+        <p>世嘉发行、IGGYMOB 开发，<b>虚幻引擎 5 完全重构</b>的《枪墓》系列新作，<b>2027-03-25 发售</b>（PS5 / Steam；游民星空口径含 Xbox Series X|S）。内藤泰弘（《枪神Trigun》作者）重设角色，八方向射击改为 360 度全向操控，支持简繁中文；日版实体 5500 日元 / 下载版 4800 日元。12-17 世嘉官宣（3DM/旅法师营地）。</p>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-04-23" aria-label="2027年4月23日">
+            <span data-date-label>2027年4月23日</span>
+            <span data-date-absolute aria-hidden="true">2027年4月23日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《洛克人：双重超载》发售" data-cal-start="20270423" data-cal-desc="卡普空系列新作，2027-04-23发售（PS4/PS5/Xbox/Switch系/PC），支持简体中文，洛克人与布鲁斯双主角+超载系统。">加日历</button>
+        </div>
+        <h3>《洛克人：双重超载》（ROCKMAN: Dual Override）发售</h3>
+        <p>卡普空《洛克人》系列新作，<b>2027-04-23 发售</b>（PS4 / PS5 / Xbox Series X|S / Xbox One / Switch 系 / PC），支持简体中文。经典 2D 横版动作回归，洛克人与布鲁斯双主角，新增「超载」与自定义芯片系统；12-18 发布第 3 弹宣传片，恰逢系列 39 周年（超能网）。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/7hpNSIO--NUAAAAAAAAAAAAAcxjvAQBr/original" alt="《洛克人：双重超载》宣传图" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit>
+        <div class="date-row">
+          <time data-event-date datetime="2027-04-27" aria-label="2027年4月27日">
+            <span data-date-label>2027年4月27日</span>
+            <span data-date-absolute aria-hidden="true">2027年4月27日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《不义联盟3》发售" data-cal-start="20270427" data-cal-desc="NetherRealm DC格斗系列新作，2027-04-27发售（PC/PS5/Xbox Series+Switch 2），隔十年出第三部，Switch 2版宣传片12-21公布。">加日历</button>
+        </div>
+        <h3>《不义联盟3》（Injustice 3）发售</h3>
+        <p>NetherRealm Studios DC 格斗系列新作，<b>2027-04-27 发售</b>（PC / PS5 / Xbox Series X|S + Switch 2），系列时隔十年多的第三部；任天堂 12-21 公布 Switch 2 版宣传片确认档期，该作被定位为系列「电影化的最终章」（游戏橙报/游戏猫多源）。</p>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-04-30" aria-label="2027年4月30日">
+            <span data-date-label>2027年4月30日</span>
+            <span data-date-absolute aria-hidden="true">2027年4月30日</span>
+          </time>
+          <span class="tag">上映</span>
+          <button type="button" class="cal-btn" data-cal-title="《塞尔达传说》真人电影全球上映" data-cal-start="20270430" data-cal-desc="任天堂×索尼影业，韦斯·鲍尔执导；法国/韩国4-28、日本/中国香港4-29、中国内地/美国4-30上映。12-22首支预告已公开。">加日历</button>
+        </div>
+        <h3>《塞尔达传说》真人电影全球上映</h3>
+        <p>任天堂×索尼影业联手打造，韦斯·鲍尔（《移动迷宫》）执导。<b>12-22 专场直面会公开首支正式预告</b>：海拉鲁草原/城堡/村落、卓拉领地、血月等场景亮相，林克绿色兜帽造型全程未开口；剧情为原创故事，围绕三角神力展开。新公布演员：乌利·拉图基孚饰加侬多夫、迪辰·拉克曼饰英帕、山姆·尼尔饰海拉鲁国王罗姆、西蒙·赫尔伯格饰旅行商人特里；此前已定博·布拉加森饰塞尔达、本杰明·埃文·安斯沃思饰林克。IMAX 特制拍摄，任天堂承担过半制作费，索尼全球发行。排期多地微调：<b>法国/韩国 04-28、日本/中国香港 04-29、中国内地/美国 04-30</b>（3DM/新浪多源）。首支预告 YouTube 24 小时播放近 4700 万（Universo Nintendo 统计口径）。映前宣发节奏持续盯。</p>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-05-28" aria-label="2027年5月28日">
+            <span data-date-label>2027年5月28日</span>
+            <span data-date-absolute aria-hidden="true">2027年5月28日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《仙剑奇侠传四：重制版》全球同步发售" data-cal-start="20270528" data-cal-desc="UP Software开发、UE5完全重制，2027-05-28全球同步发售，登陆PS5/PC，即时回合制战斗。">加日历</button>
+        </div>
+        <h3>《仙剑奇侠传四：重制版》全球同步发售</h3>
+        <p>UP Software 开发、方块游戏发行，<b>虚幻引擎 5 完全重制</b> 2007 年原版，战斗升级为即时回合制，云天河、韩菱纱、柳梦璃、慕容紫英的寻仙之旅原剧情保留。<b>2027-05-28 全球同步发售</b>，登陆 PS5 / PC。国产经典 IP 重制里关注度最高的一部，定档即进轴。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/hBTUQr9wfLoAAAAAAAAAAAAAcxjvAQBr/original" alt="《仙剑奇侠传四：重制版》宣传画面" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-06-30" aria-label="2027年6月30日">
+            <span data-date-label>2027年6月30日</span>
+            <span data-date-absolute aria-hidden="true">2027年6月30日</span>
+          </time>
+          <span class="tag">发售</span>
+          <button type="button" class="cal-btn" data-cal-title="《Squadron 42》PC 发售" data-cal-start="20270630" data-cal-desc="Cloud Imperium《星际公民》单人剧情战役，2027-06-30发售（PC），首发完整VR支持，Mark Hamill等全动捕阵容。">加日历</button>
+        </div>
+        <h3>《Squadron 42》PC 发售</h3>
+        <p>Cloud Imperium《星际公民》的单人剧情战役，12-16 官宣<b>定档 2027-06-30 发售</b>（PC，Steam / RSI Platform），首发完整 VR 支持；Mark Hamill、Gary Oldman 等全动捕出演阵容。跳票多年后终于落定，Steam 最低要求 SSD 200GB；售价与预购尚未公布。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/-YfwR5EOLwoAAAAAAAAAAAAAcxjvAQBr/original" alt="《Squadron 42》宣传画面" loading="lazy" decoding="async"></figure>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 提醒方式 -->
+  <div class="note">
+    <h2>这份日历我替你盯着</h2>
+    <p>每天中午前我会查一遍最新官宣和排期变化：新节点按日期插进这条轴，发生完的自动移出，日期待定的（比如 Meta VR Glasses）等官方定档了再排进去。TGA 2026 已收官：<b>年度游戏《GTA6》</b>，<b>《影之刃零》获最佳动作游戏</b>，继《黑神话》后再为国产游戏摘奖。《塞尔达传说》真人电影首支预告 12-22 已公开，内地仍 04-30 上映。<b>12-25《不完全燃烧》PC 技术性测试已开跑</b>（仅 Windows、删档保密，测试结束时间待官方通知），条目移出时间轴。轴上下一个重点：<b>2027-01-07《洛奇英雄传：反抗命运》公测（上午）+《密特罗德》专场直面会（22:00）</b>，其后 2027-01-15《无限大》全球公测、01-18 密特罗德本体发售。新入待定区：<b>米哈游《雨之城》</b>（原 Varsapura，12-23 定名+首支角色 Vlog，发售未定）。想调整盯的范围随时说。</p>
+    <p style="margin-top:8px">每条日期旁的「加日历」会生成一个日历文件（.ics），下载后点开即可导入手机系统日历；日期待定的条目暂不提供。想让我直接帮你写进日历的节点，跟我说一声就行。</p>
+  </div>
+
+  <!-- 来源 -->
+  <section class="sources">
+    <h2>信息来源与说明</h2>
+    <ul>
+      <li>12月6日改版（v17）：游戏盯梢范围放宽——前瞻直播、新版本开服日也纳入；新增库洛《不完全燃烧》条目。</li>
+      <li>《不完全燃烧》（Burn Nor Blaze）：库洛自研首款多人动作游戏，12-03 全球首曝 PV 并开启 PC 技术性测试招募（招募 12-20 23:59 截止、12-23 前通知资格），测试 12-25 开启，小规模不计费删档、仅 Windows 端、最低配置 RTX 2070；正式发售时间未公布（触乐、游民星空、每日经济新闻、TapTap）。</li>
+      <li>Meta VR Glasses：2026 年 9 月 Connect 大会发布，官方定价 $1299.99（约 8739 元），计划 2027 年春季上市，具体日期官方未定档；分体式设计（眼镜约 100g + 计算盒）、5K Micro-OLED、骁龙 Reality Elite。</li>
+      <li>游戏节点：《白银之城》12-14 公测、预约破 1500 万（中国经营网、红手指）。</li>
+      <li>小米智能音箱 2 Pro：12-03 上架小米商城开启预约，12-10 19:00 发布会揭晓价格（与小米18 同场）、20:00 开售（快科技/凤凰网、微信公众平台多源）；<b>12-10 发布会公布定价 599 元</b>，超出 399 预期线，国补后约 509 元。</li>
+      <li>华为 Pura X Max 全球版 12-10 伊斯坦布尔发布会定档（IT之家、凤凰科技）；11-30 官宣同场八大全场景新品：WATCH Air、FreeBuds 7、MatePad Air Z、FreeClip 2 Color Play/2S、WiFi Mesh X2 Pro 等（搜狐科技转官方）。</li>
+      <li>12月6日口径更新（v20）：经用户确认，主品牌数字旗舰的标准版（数字版）也按旗舰收录，小米18 标准版纳入关注；子品牌与中端机仍不收录。</li>
+      <li>小米18 标准版：12-07 官方定档 12-10 19:00 发布会（界面新闻、网易科技/凤凰科技），12-08 官方公布核心配置——第六代骁龙8至尊版 2nm、徕卡双 2 亿双大底三摄、6.4 英寸 M11 直屏（峰值 4000nits）、7250mAh 金沙江电池 + 100W/50W 双快充、12+256 起步（小米官方微博、IT之家、新浪科技）；12-09 卢伟冰定价表态：2nm 旗舰补贴前最低 5699、4999「确实做不到」（IT之家）；12-10 预热补国补 6000 元线（实付 15% 封顶 500 元，超线无补贴）与同场新品阵容：小米手表6（钛中框/蓝宝石玻璃/1.46mm 窄边框）、小米 AI 眼镜 Pro、米家全效空气净化器 2 Ultra 等（快科技、大众网）。</li>
+      <li>12月7日更新（v22）：新增《异环》1.6 前瞻（12-09 19:30，官方定档）与版本上线（媒体口径 12-17，待前瞻确认）两条；燕云十六声「江南」新版本经用户确认不收录；深色主题经用户确认保留。</li>
+      <li>《异环》1.6「绯愿的终幕曲」：前瞻特别节目 12-09 19:30 播出（官方微博、TapTap、233乐园多源）；媒体称 1.6 版本 12-17 更新、新角色妮夏/绘莉、残虹与伊洛伊复刻，均为爆料口径，以官方为准。</li>
+      <li>12月8日更新（v27）：新增 TGA 2026 颁奖典礼条目——洛杉矶孔雀剧院，北京时间 12-11 08:30 直播（TGA 官方、新浪游戏、Polygon 多源）；年度游戏六强：GTA6（8 项提名领跑）、影之刃零（5 项，唯一国产 GOTY 候选）、生化危机：安魂曲、控制：共振、007 初露锋芒、塞尔达：时之笛重制版；玩家之声终投 12-10 10:00 截止，五强含鸣潮。</li>
+      <li>12月8日更新（v24）：新增《无限大》2027-01-15 全球公测条目（官方定档，PS 国服商店 10:00 上线）；《雷顿教授与蒸汽新世界》经用户确认不收录。</li>
+      <li>《无限大》（ANANTA）：网易雷火 Naked Rain 都市开放世界 RPG，2026-08 科隆展定档 2027-01-15 全球全平台上线，本体免费、放弃抽卡；12-08 发布 8 分钟终极实机并开启 PS5 全球预购（国服预购包 68 元，支持 PS5 Pro 增强），全球预约约 2726 万（快科技、网易、17173、游民星空多源）。</li>
+      <li>12月8日口径更新（v25）：经用户确认，游戏盯梢放宽为「值得看的都报」——官宣、发售、测试、前瞻、开服日及有话题性的新作动态均收，常规补丁仍不报；手机口径不变（主品牌旗舰 + 标准版，子品牌不看）。</li>
+      <li>12月8日口径更新（v26）：经用户确认，耳机、音箱、VR 等手机以外电子产品适当放宽——除重磅产品外，有话题性的中高端新品也收；手机口径不变。</li>
+      <li>12月9日更新（v29）：日历条目标题已加链接，点击标题可跳转该条信息的主来源（官方微博/官网或首发报道）；Meta VR Glasses 暂无可靠官方公告页，待定档后补挂。</li>
+      <li>12月9日晚更新（v30）：《异环》1.6 前瞻结果落定——12-17 版本更新后开启（海外版 12-24），卡池上半妮夏、下半绘莉，新活动「昔日旧影」车轮战（官方公众号）；12-09 前瞻条目已按「发生完移出」规则移除。小米18 补充「发布会结束立即开售」（卢伟冰表态）与媒体预计定价区间 5099–5899（网易科技）。Pura X Max 同场清单补 WATCH Ultimate 2 雪域白，国行出货改用官方口径「上市四个月破 120 万台」。</li>
+      <li>12月10日晚更新（v32）：三节点日收官，三个 12-10 条目按「发生完移出」规则移除，结果如下——①小米18 定价 5499 元起（12+256），国补到手 4999；12+512 首销 5799（国补 5299）、16+512 首销 6299、16+1TB 7499，发布即开售（界面新闻、北京日报、快科技多源）；同场小米 AI 眼镜 Pro 2799 元（首发国补 2379.15）。②音箱 2 Pro 定价 599 元，超 399 预期线。③Pura X Max 全球版伊斯坦布尔发布：海外定价与开售时间未公布，运行 EMUI 16（非鸿蒙），配色零度白/波尔多红/幻夜黑/橄榄金，规格 12+256 / 12+512；国内阔折叠家族累计销量超 500 万台、Pura X Max 一款占 165 万台（截至 11-29，快科技/微信公众平台）。</li>
+      <li>12月11日更新（v33）：标题改为一行；时间轴每条配官方或首发报道配图；新增「加日历」按钮——点击生成 .ics 日历文件，下载后导入手机系统日历，日期待定条目不提供。</li>
+      <li>12月11日午间更新（v34）：TGA 2026 颁奖典礼今晨举行，条目按「发生完移出」规则移除，结果——<b>《影之刃零》获最佳动作游戏</b>，继 2024《黑神话：悟空》后第二款获 TGA 奖项类别的国产游戏（新京报）；其他已确认奖项：最佳叙事与最佳游戏音乐《GTA6》、最佳持续运营《巫师3》、最佳独立《挖掘者米娜》、最佳手游《燕云十六声》、最佳表演曼尼·L·佩雷斯（GTA6）、最佳VR《小小梦魇VR》、最佳艺术指导《时之笛》重制版、最佳电竞《英雄联盟》（腾讯新闻、游民星空、微博知未科技多源）；<b>年度游戏归属截至发稿未见权威确认</b>。压轴新作官宣（网易汇总，低权威）：《巫师4》确认 2028（Lady Gaga 参演）、《双人成行2》官宣 2028、《王国之心4》2027 年末、《喋血复仇2》2027-05-27、《堕落之主2》2027-04-29。小米18 首销战报：开售 4 小时销量超上代同期 28 小时（卢伟冰，IT之家/凤凰网）。</li>
+      <li>12月12日更新（v35）：①TGA 2026 完整结果权威确认——<b>年度游戏《GTA6》</b>，8 项评审提名拿下 7 项（年度游戏、最佳游戏指导、最佳叙事、最佳配乐、最佳音效、最佳动作/冒险、最佳表演），另获玩家之声，合计 8 项为全场最多；唯一失手的评审奖是最佳艺术指导（归《时之笛》重制版）（新京报、游民星空完整名单）。②《白银之城》条目细化：12-14 <b>11:00</b> 全球同步公测、预下载已开启，兑换码 SILVERPALACE1214（12-21 前），预约奖励四星角色考狄莱·坏学生 + 演绎弹×20，PC 需 115GB 存储、推荐 RTX 3060（官方微博、TapTap）。③华为 Pura X Max 全球版海外定价公布：12+256 <b>1849 欧</b>、12+512 <b>1999 欧</b>，英国已开售（YugaTech 等海外媒体，中权威）。④行业动态一句：三星被曝为 Galaxy S27 系列定差异化定价策略——标准版不涨价、Ultra 涨幅控制在 10% 以内（IT之家转 sammyguru，爆料口径）；Counterpoint 预计 2026 全球手机 SoC 出货量降 20%、旗舰 SoC 均价涨约 20%（快科技）。</li>
+      <li>12月13日更新（v36）：《白银之城》公测前最后确认——TGA 2026 现场发布新预告，官方官宣<b>全球预约破 3500 万</b>（此前口径 1500 万），PC/iOS/安卓预下载均已开启；公测奖励邮件有领取时限，开服后记得及时领。导语同步至最新结论。</li>
+      <li>12月14日更新（v37）：<b>《白银之城》今日 11:00 全球公测</b>，条目补齐开服细节：PS5 版支持 PS5 Pro 增强（港服商店页）；PC/iOS/安卓同服数据互通、PS5 互通规则官方 FAQ 未明确，跨端接续尽早绑乐元素通行证邮箱；「疑案开幕」预抽卡领取后不可更改或退回。新增两个定档节点：<b>2027-03-18《黄昏血族》Switch 2 独占发售</b>（数字版 499/549 港元，12-13 开启预约，同花顺游戏早参）、<b>2027-05-28《仙剑奇侠传四：重制版》全球同步发售</b>（PS5/PC，同花顺游戏早参）。《无限大》全网预约破 3000 万（游民星空 12-13，低权威口径），条目维持 2700 万+ 多源口径。导语同步至公测后状态。</li>
+      <li>12月15日更新（v38）：《白银之城》条目按「发生完移出」规则移除——12-14 已全球公测，首日全球下载破 1100 万（游民星空、中关村在线多源）；官方 12-15 至 12-17 连续三天经游戏内邮件发欢迎礼、合计 30 抽，兑换码 SILVERPALACE1214 与前瞻码均 12-21 23:59 前有效。轴上无新定档；下一个重点 12-17《异环》1.6。导语同步更新。</li>
+      <li>12月16日更新（v39）：补报 TGA 2026（12-11）官宣的<b>《装甲核心：囚徒守夜》</b>——FromSoftware 开发、万代南梦宫发行，2027 年内发售（PS5/Xbox Series/PC Steam），系列 30 周年纪念作、体量系列最大，新「远程僚机系统」双人合作 + 跨平台联机（FS 首款跨平台作品），基于 AC6 系统但舞台故事全新（万代官方新闻稿、游民星空、3DM、IGN 专访多源）；具体日期未定，先排待定区。新增两个定档节点：<b>2027-01-06《洛奇英雄传：反抗命运》PC/PS5 双平台公测</b>（TGA 2026 公布，Nexon DevCAT UE5，年内正式发售，游侠晚报）、<b>2027-01-07 任天堂《密特罗德 绝境嗜生》专场直面会</b>（约 15 分钟、只讲这一作，IT之家）。导语与快照日期同步。</li>
+      <li>12月17日更新（v40）：《异环》1.6「绯愿的终幕曲」<b>12-17 版本维护（06:00–11:00）后已上线</b>，条目按「发生完移出」规则移除；维护补偿环石×300 经游戏内邮件发放，新兑换码等官方开服后公告（官方 TapTap 更新公告）。新增三个节点：<b>2027-02-04《胧村正怪奇谭》Switch/PS5 发售</b>（Steam 晚一天 02-05，香草社首次上 PC，游民晨报快讯）、<b>2027-06-30《Squadron 42》PC 发售</b>（12-16 官宣，Cloud Imperium《星际公民》单人剧情战役，首发完整 VR 支持，Mark Hamill/Gary Oldman 全动捕阵容，Steam 最低 SSD 200GB）、<b>《恶意不息》（No Rest for the Wicked）1.0 正式版定档 2027 年 3 月</b>（PC/PS5，具体日期未公布，先排待定区；12-17 起 Steam 公测至 2027-01-11，存档不继承）。《密特罗德》专场直面会补时间：2027-01-07 <b>22:00（北京时间）</b>；《装甲核心：囚徒守夜》补细节：任务数超 AC6、可中途换机体、高难 Boss 保留（游民晨报 12-16）。导语与快照日期同步。</li>
+      <li>12月18日更新（v41）：新增两个定档节点——<b>2027-01-28《Fate/EXTRA Record》发售</b>（Type-Moon《Fate/EXTRA》高清重制版，PS5/PS4/Switch2/Switch/Steam；体验版 12-18 已上线、可玩到第一轮结束，存档继承正式版，游民星空官方通稿）、<b>2027-04-23《洛克人：双重超载》发售</b>（卡普空系列新作，全平台+简体中文，洛克人/布鲁斯双主角+超载系统，12-18 第 3 弹宣传片+39 周年纪念视频，超能网）。平台动态：索尼发布 2027 年 PS5 阵容预告片，约 12 款第一/第三方作品集中亮相（《直到黎明2》《战神：劳菲》《最终幻想7：启示》等），无 Xbox 作品、无《星际：异端先知》；同日索尼 CEO Totoki 给 PS6 2027 年推出的预期降温（3DM 转 Push Square）。Steam 冬促 12-18 开跑、持续至 2027-01-05，第十届 Steam 大奖投票同步（18183）。导语与快照日期同步。</li>
+      <li>12月19日更新（v42）：新增两个定档节点——<b>2027-01-28《直到黎明2》PS5 发售</b>（Firesprite 开发、索尼独占，12-18 官宣送厂压盘；全系锁 30 帧无画质模式引争议，简繁中文，预购已开，网易/gamemeca）、<b>2027-03-25《枪墓GORE：血热》发售</b>（世嘉发行、IGGYMOB 开发，UE5 完全重构，内藤泰弘重设角色，简繁中文，3DM/旅法师营地）。导语与快照日期同步。</li>
+      <li>12月20日更新（v43）：<b>《塞尔达传说》真人电影官宣落定</b>，新增两个节点——<b>2026-12-22 真人电影专场直面会</b>（宫本茂 12-18 官宣，北京时间 22:00，首次公开电影画面、不含游戏消息；任天堂×索尼影业、韦斯·鲍尔执导）、<b>2027-04-30 真人电影全球上映</b>（今日头条/游戏行业新闻）。两处条目更新：<b>《密特罗德 绝境嗜生》游戏本体定档 2027-01-18 发售</b>（Switch 2，特别版附两款新 amiibo，12-15 官宣口径补记）；<b>《洛奇英雄传：反抗命运》公测日期修正为 2027-01-07 上午</b>（12-18 公测预告片官宣，此前 TGA 口径 01-06；持续至 01-12，01-12~01-14 另有技术测试，无需报名，PC+PS5 跨平台，6 名可操作角色含新角色赫克、诺克缇亚，游侠/IT之家/17173）。导语与快照日期同步。</li>
+      <li>12月21日更新（v44）：新增定档节点 <b>2027-03-04《星之卡比 跃然世界》Switch 2 发售</b>（HAL 研究所 3D 开放世界卡比新作，数字版 69.99 美元 / 8980 日元，卡比主题 Joy-Con 2 同日发售，任天堂官网 12-02 口径补记）。《塞尔达传说》真人电影条目补拍摄背景：新西兰拍摄（惠灵顿基地，2025-11 至 2026-04，格林诺奇/皇后镇取景，网易）。导语与快照日期同步。</li>
+      <li>12月22日更新（v45）：新增定档节点 <b>2027-04-27《不义联盟3》发售</b>（NetherRealm DC 格斗系列，PC/PS5/Xbox Series + Switch 2，隔十年第三部；任天堂 12-21 公布 Switch 2 版宣传片确认档期，游戏橙报/游戏猫多源）。《塞尔达传说》直面会条目补一句：节目为提前录制，播后归档至直面会档案（任天堂官网口径）。导语与快照日期同步。</li>
+      <li>12月23日更新（v46）：<b>12-22《塞尔达传说》真人电影专场直面会条目按「发生完移出」规则移除</b>，结果并入上映条目——首支正式预告公开（海拉鲁场景、林克绿帽造型未开口、原创故事围绕三角神力）；新演员：乌利·拉图基孚饰加侬多夫、迪辰·拉克曼饰英帕、山姆·尼尔饰海拉鲁国王罗姆、西蒙·赫尔伯格饰特里；排期多地微调：法国/韩国 04-28、日本/中国香港 04-29、<b>中国内地与美国维持 04-30</b>（3DM/新浪多源，不采信「内地提前至 04-29」的单一来源口径）。《不完全燃烧》条目补 12-23 开放客户端预下载（游侠）。导语与快照日期同步。</li>
+      <li>12月24日更新（v47）：新增定档节点 <b>2027-03-19《生化危机9：安魂曲》DLC「史班瑟的回响」+ 周年纪念版发售</b>（12-23 开放预购，TGA 2026 公布克里斯回归，前传故事紧接生化8结局，Steam 国区周年版 348 元/周年包 148 元/DLC 单买 50 元，3DM/游民星空多源）；本体已于 2026-02-27 发售，不单独入轴。《空洞骑士：丝之歌》第二部免费扩展「钢铁杀手（Steelslayer）」12-23 官宣、2027 年免费推出（三名暗杀者追杀大黄蜂，PC/NS2/PS5/XSX，GNN/4Gamer），有话题性但未定档暂不入轴。塞尔达首支预告 YouTube 24 小时播放近 4700 万（Universo Nintendo 统计，网易 12-24 转载）。导语与快照日期同步。</li>
+      <li>12月25日更新（v48）：<b>《不完全燃烧》条目按「发生完移出」规则移除</b>——12-25 PC 技术性测试开服：小规模、不计费、删档保密，仅 Windows 端，需签 NDA，最低内存 16GB / 推荐 32GB（最低 RTX 2070），测试结束时间待官方通知；开发者信称「欢迎玩家狠狠骂」（微信公众号新游日报/游戏行业新闻多源）。新入待定区：<b>米哈游《雨之城》</b>——原 Varsapura，12-23 官宣定名并发布首支角色 Vlog《纱雪的一天》（中文配音），蔡浩宇制作人的 UE5 都市开放世界，发售时间未公布，媒体推测 2027 末~2028（新浪/每经/腾讯 GameLook 多源）。导语与快照日期同步。</li>
+      <li>页面为快照，整理时间 2026年12月25日，不代表之后的最新变化。默认深色主题（按用户深色偏好），右上角可切换。</li>
+    </ul>
+  </section>
+
+  <footer>数码新品发布日历 · 由灵光持续盯梢整理</footer>
+</div>
+
+<script>
+(() => {
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem('lg-theme'); } catch(e) {}
+  const isDark = () => saved !== 'light';
+  function apply() {
+    const dark = isDark();
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    btn.textContent = dark ? '浅色' : '深色';
+  }
+  btn.addEventListener('click', () => {
+    saved = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('lg-theme', saved); } catch(e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+<script>
+(() => {
+  const timeZone = 'Asia/Shanghai';
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const nodes = [...document.querySelectorAll('time[data-event-date]')];
+  let lastDay = '';
+  function refresh(force = false) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date())
+      .map(part => [part.type, part.value]));
+    const today = `${parts.year}-${parts.month}-${parts.day}`;
+    if (!force && today === lastDay) return;
+    lastDay = today;
+    const next = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + 1));
+    const tomorrow = next.toISOString().slice(0, 10);
+    for (const node of nodes) {
+      const date = node.getAttribute('datetime');
+      const [year, month, day] = date.split('-').map(Number);
+      const absolute = `${year}年${month}月${day}日`;
+      node.setAttribute('aria-label', absolute);
+      node.querySelector('[data-date-absolute]').textContent = absolute;
+      let label;
+      if (date === today) label = '今天';
+      else if (date === tomorrow) label = '明天';
+      else label = `${month}月${day}日`;
+      node.querySelector('[data-date-label]').textContent = label;
+    }
+  }
+  refresh(true);
+  setInterval(() => refresh(), 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh(true);
+  });
+  window.addEventListener('pageshow', () => refresh(true));
+})();
+</script>
+<script>
+(() => {
+  const pad = n => String(n).padStart(2,'0');
+  const esc = s => s.replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;').replace(/\r?\n/g,'\\n');
+  function icsFor(btn){
+    const title = btn.dataset.calTitle || '日程';
+    const start = btn.dataset.calStart || '';
+    const end = btn.dataset.calEnd || '';
+    const desc = btn.dataset.calDesc || '';
+    const allDay = !start.includes('T');
+    const now = new Date();
+    const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//lingguang//game-digital-calendar//CN','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${Date.now()}-${Math.random().toString(36).slice(2)}@lingguang`,`DTSTAMP:${stamp}`,`SUMMARY:${esc(title)}`];
+    if (allDay) {
+      lines.push(`DTSTART;VALUE=DATE:${start}`);
+      const y = +start.slice(0,4), m = +start.slice(4,6), d = +start.slice(6,8);
+      const next = new Date(Date.UTC(y, m-1, d+1));
+      lines.push(`DTEND;VALUE=DATE:${next.getUTCFullYear()}${pad(next.getUTCMonth()+1)}${pad(next.getUTCDate())}`);
+    } else {
+      lines.push(`DTSTART:${start}`);
+      if (end) lines.push(`DTEND:${end}`);
+    }
+    if (desc) lines.push(`DESCRIPTION:${esc(desc)}`);
+    lines.push('END:VEVENT','END:VCALENDAR');
+    return lines.join('\r\n');
+  }
+  document.querySelectorAll('.cal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      try {
+        const blob = new Blob([icsFor(btn)], {type:'text/calendar;charset=utf-8'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${btn.dataset.calTitle}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      } catch(e) {}
+    });
+  });
+  document.querySelectorAll('.tl li[data-image-unit] img').forEach(img => {
+    img.addEventListener('error', () => {
+      const unit = img.closest('[data-image-unit]');
+      if (!unit) return;
+      unit.setAttribute('data-image-state','unavailable');
+      const region = img.closest('[data-image-region]');
+      if (region) region.remove();
+    });
+  });
+})();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body>
+</html>
