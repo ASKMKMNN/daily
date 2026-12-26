@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- 2026-12-26 Sat 10:59 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HardenedVault — Enterprise AI and Security, from the Kernel to the Application</title>
+<meta name="author" content="HardenedVault" />
+<meta name="generator" content="Org Mode" />
+<style>
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<meta charset="UTF-8">
+<link rel="icon" type="image/webp" href="/img/favicon.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="styles.css"/>
+<link rel="stylesheet" type="text/css" href="css/home.css"/>
+<!-- SEO: basic -->
+<meta name="description" content="Enterprise AI and security products, built on our own stack from the kernel to the application and delivered on your infrastructure: SonicBoom Enterprise, VED Enterprise and ASOC Enterprise.">
+<meta name="keywords" content="SonicBoom Enterprise, VED Enterprise, ASOC Enterprise, ASOC, agentic service-oriented computing, enterprise AI transformation, NekoSense, AgentOS, AI appliance, on-premises AI, VED, Linux kernel security, kernel exploit defense, AI infrastructure, private LLM deployment, SonicBoom, Linux consulting, security hardening, compiler engineering, embedded Linux, Guile Scheme, GNU Artanis, Animula, Chiba, HardenedLinux">
+<meta name="author" content="HardenedVault">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hardenedvault.com/">
+<!-- SEO: Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hardenedvault.com/">
+<meta property="og:title" content="HardenedVault — Enterprise AI and Security, from the Kernel to the Application">
+<meta property="og:description" content="Enterprise AI and security products on our own stack, from the kernel to the application, delivered on your infrastructure.">
+<meta property="og:image" content="https://hardenedvault.com/img/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="HardenedVault">
+<!-- SEO: Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HardenedVault — Enterprise AI and Security, from the Kernel to the Application">
+<meta name="twitter:description" content="Enterprise AI and security products on our own stack, from the kernel to the application, delivered on your infrastructure.">
+<meta name="twitter:image" content="https://hardenedvault.com/img/logo.png">
+<!-- SEO: Schema.org Organization -->
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Organization",
+"name": "HardenedVault",
+"url": "https://hardenedvault.com",
+"logo": "https://hardenedvault.com/img/logo.png",
+"description": "Enterprise AI and security products on our own stack, from the kernel to the application. Makers of SonicBoom, VED, GNU Artanis, AgentOS and Animula.",
+"sameAs": [
+"https://github.com/hardenedlinux",
+"https://hardenedvault.net"
+],
+"contactPoint": {
+"@type": "ContactPoint",
+"email": "contact@hardenedvault.com",
+"contactType": "sales"
+}
+}
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-mark"><span class="logo-h">H</span><span class="logo-v">V</span></span>
+            <span class="en">Hardened<span class="logo-v">V</span>ault</span>
+            <span class="zh">赛博堡垒</span>
+        </a>
+        <div class="nav-right">
+            <ul id="navMenu">
+                <li><a href="index.html#products"><span class="en">Products</span><span class="zh">产品</span></a></li>
+                <li><a href="services.html"><span class="en">Services</span><span class="zh">服务</span></a></li>
+                <li><a href="cases.html"><span class="en">Customers</span><span class="zh">客户案例</span></a></li>
+                <li><a href="ai-lab.html" class="nav-ai"><span class="en">AI Lab</span><span class="zh">AI 实验室</span></a></li>
+                <li><a href="blog.html"><span class="en">Best Practices</span><span class="zh">最佳实践</span></a></li>
+                <li><a href="rss.xml" target="_blank"><span class="en">RSS</span><span class="zh">订阅</span></a></li>
+                <li>
+                    <a href="https://hardenedvault.net" target="_blank" class="nav-cta">
+                        <span class="en">Security Lab ↗</span>
+                        <span class="zh">安全实验室 ↗</span>
+                    </a>
+                </li>
+                <li><a href="index.html#contact" class="nav-contact"><span class="en">Contact us</span><span class="zh">联系我们</span></a></li>
+            </ul>
+            <button class="lang-toggle" id="langBtn" onclick="toggleLang()">中文</button>
+            <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+<script>
+function toggleNav() {
+  const menu = document.getElementById('navMenu');
+  const btn = document.getElementById('navToggle');
+  const open = menu.classList.toggle('open');
+  btn.classList.toggle('active', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('#navMenu a');
+  if (!link) return;
+  const menu = document.getElementById('navMenu');
+  const btn = document.getElementById('navToggle');
+  if (menu && menu.classList.contains('open')) {
+    menu.classList.remove('open');
+    if (btn) {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+});
+</script>
+
+<div class="hv">
+
+<section class="hv-hero"><div class="wrap">
+  <div class="eyebrow"><span class="en">Enterprise products · Operating systems · Compilers · Security · AI</span><span class="zh">企业级产品 · 操作系统 · 编译器 · 安全 · AI</span></div>
+  <h1 class="en">Enterprise AI and security, <span class="dim">every layer built by us, from the kernel to the application.</span></h1>
+  <h1 class="zh">企业级 AI 与安全，<span class="dim">从内核到应用，每一层都由我们亲手打造。</span></h1>
+  <p class="lead en">We make the products and we deliver them: an AI compiler for inference and training, kernel exploit defense, and enterprise AI transformation, deployed on your hardware and inside your network by the engineers who wrote them.</p>
+  <p class="lead zh">产品是我们自己做的，交付也由我们完成：面向推理与训练的 AI 编译器、内核漏洞利用防御、企业 AI 改造，由写下这些代码的工程师部署在您的硬件上、您的网络内。</p>
+  <div class="actions">
+    <a class="btn btn-light" href="#products"><span class="en">Enterprise products →</span><span class="zh">企业级产品 →</span></a>
+    <a class="btn btn-line" href="services.html"><span class="en">Services</span><span class="zh">服务</span></a>
+    <a class="btn btn-line" href="cases.html"><span class="en">Customer results</span><span class="zh">客户成果</span></a>
+  </div>
+</div></section>
+
+<div class="proof"><div class="wrap">
+  <div class="k"><div class="num">3<small><span class="en">yrs</span><span class="zh">年</span></small></div><p class="en">Validator keys protected without a single exposure</p><p class="zh">验证者密钥受保护，从未泄露</p></div>
+  <div class="k"><div class="num">0<small><span class="en">incidents</span><span class="zh">起事故</span></small></div><p class="en">In more than two years of VED in production at our customers</p><p class="zh">VED 在客户生产环境运行两年多的安全事故数</p></div>
+  <div class="k"><div class="num">657.3<small>tok/s</small></div><p class="en">SonicBoom code editing on a desktop RTX 3050 (Gemma 4 E4B)</p><p class="zh">SonicBoom 在桌面级 RTX 3050 上的代码编辑速度（Gemma 4 E4B）</p></div>
+  <div class="k"><div class="num">10+<small><span class="en">yrs</span><span class="zh">年</span></small></div><p class="en">Shipping kernels, compilers and security in production</p><p class="zh">在生产环境交付内核、编译器与安全系统</p></div>
+</div></div>
+
+<section class="block" id="stack"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">Our stack</span><span class="zh">我们的技术栈</span></div>
+      <h2 class="en">Every layer is ours.</h2><h2 class="zh">每一层都是我们自己的。</h2></div>
+    <div><p class="en">We do not assemble other people's parts. Each layer below is our own product, built with the same kernel, compiler and security discipline, so one accountable team can deliver and support the whole system.</p>
+      <p class="zh">我们不拼装别人的零件。下面每一层都是我们自己的产品，用同一套内核、编译器与安全工程纪律打造，所以整套系统可以由一个团队交付、负责到底。</p></div>
+  </div>
+  <div class="caps">
+    <div class="cap"><div class="t"><span class="en">01 · Kernel &amp; firmware</span><span class="zh">01 · 内核与固件</span></div><h3>VED Enterprise</h3>
+      <p class="en">Exploit defense in the kernel, with AI active defense on top.</p><p class="zh">内核中的漏洞利用防御，以及其上的 AI 主动防御。</p>
+      <ul class="en"><li>VED</li><li>Animula-Boom</li><li>Secure boot &amp; firmware</li></ul>
+      <ul class="zh"><li>VED</li><li>Animula-Boom</li><li>安全启动与固件</li></ul></div>
+    <div class="cap ai"><div class="t"><span class="en">02 · AI runtime</span><span class="zh">02 · AI 运行时</span></div><h3>SonicBoom Enterprise</h3>
+      <p class="en">Our own AI compiler for inference and training.</p><p class="zh">自研 AI 编译器，覆盖推理与训练。</p>
+      <ul class="en"><li>SonicBoom</li><li>Model training &amp; fine-tuning</li><li>AI appliance integration</li></ul>
+      <ul class="zh"><li>SonicBoom</li><li>模型训练与微调</li><li>一体机适配与集成</li></ul></div>
+    <div class="cap"><div class="t"><span class="en">03 · Services &amp; agents</span><span class="zh">03 · 服务与智能体</span></div><h3>ASOC Enterprise</h3>
+      <p class="en">Enterprise AI transformation: your services and AI agents in one governed architecture.</p><p class="zh">企业 AI 改造：您的业务服务与 AI 智能体在同一套受治理的架构里。</p>
+      <ul class="en"><li>GNU Artanis</li><li>AgentOS</li><li>Kernel-sandboxed execution</li></ul>
+      <ul class="zh"><li>GNU Artanis</li><li>AgentOS</li><li>内核沙箱化执行</li></ul></div>
+    <div class="cap"><div class="t"><span class="en">04 · Applications</span><span class="zh">04 · 应用</span></div><h3><span class="en">Your applications</span><span class="zh">您的应用</span></h3>
+      <p class="en">AI applications built on the three layers, delivered as one system.</p><p class="zh">建立在以上三层之上的 AI 应用，作为一个整体交付。</p>
+      <ul class="en"><li>Case: NekoSense</li><li>Enterprise AI transformation</li><li>AI appliances</li></ul>
+      <ul class="zh"><li>案例：NekoSense</li><li>企业 AI 改造</li><li>AI 一体机</li></ul></div>
+  </div>
+</div></section>
+
+<section class="block tight" id="products"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">Enterprise products</span><span class="zh">企业级产品</span></div>
+      <h2 class="en">Products we build, deliver and stand behind.</h2><h2 class="zh">我们打造、交付并负责到底的产品。</h2></div>
+    <div><p class="en">Each enterprise edition is delivered on your infrastructure, tuned for your hardware and maintained by its authors. Every product also has an open-source community edition, so you can read the code before you sign. Scope, licensing and terms are agreed in the contract.</p>
+      <p class="zh">每个企业版都部署在您的基础设施上，针对您的硬件调优，由原作者维护。每个产品同时提供开源社区版，签约之前您可以先读代码。范围、授权方式与条款按合同约定。</p></div>
+  </div>
+  <div class="prod">
+    <div class="pc ved">
+      <div class="kind"><span class="en">Flagship · Linux kernel security</span><span class="zh">旗舰产品 · Linux 内核安全</span></div>
+      <h3>VED Enterprise</h3>
+      <div class="sub"><span class="en">A vaccine for the Linux kernel.</span><span class="zh">Linux 内核的疫苗。</span></div>
+      <p class="en">Most kernel defenses wait for a bug to be found and patched. VED stops the exploitation itself, so an attack on an unknown flaw fails the same way an attack on a known one does, including rootkits and persistence.</p>
+      <p class="zh">多数内核防护要等漏洞被发现、被修补。VED 直接阻断漏洞利用本身，攻击未知漏洞和攻击已知漏洞一样失败，rootkit 与持久化也在其列。</p>
+      <div class="pc-ent">
+        <b><span class="en">Enterprise</span><span class="zh">企业版</span></b>
+        <span class="en">Deployment across your fleet and kernel versions, policy tuning for your environment, and support from the team that wrote it.</span>
+        <span class="zh">覆盖您的集群与内核版本的部署、按您的环境调优的策略，以及来自作者团队的支持。</span>
+      </div>
+      <div class="vedstats">
+        <div><b>2+</b><span class="en">years without an incident on a smart factory's production nodes</span><span class="zh">年零安全事故：智能工厂生产节点</span></div>
+        <div><b>2+</b><span class="en">years without an incident in an offline digital asset vault</span><span class="zh">年零安全事故：离线数字资产金库</span></div>
+      </div>
+      <div class="ad">
+        <div class="kind"><span class="en">Active Defense edition · VED + Animula-Boom</span><span class="zh">主动防御版 · VED + Animula-Boom</span></div>
+        <h4><span class="en">Autonomous judgment inside the kernel.</span><span class="zh">内核态的自主判定。</span></h4>
+        <p class="en">Tamper-proof LSM/VED event windows enter as S-expressions; <a href="https://huggingface.co/HardenedLinux/Animula-Boom-Sec-Blue-0.5B-Community" target="_blank">Animula-Boom-Sec-Blue-0.5B</a>, running on sonicboom-lite in a 10 KB bytecode VM, returns a structured verdict. Zero human intervention, Zero Python. New attacks are hot-patched as signed .lef policies and distilled into the model's weights over time.</p>
+        <p class="zh">防篡改的 LSM/VED 事件窗口以 S-Expression 输入；运行在 10 KB 字节码虚拟机与 sonicboom-lite 之上的 <a href="https://huggingface.co/HardenedLinux/Animula-Boom-Sec-Blue-0.5B-Community" target="_blank">Animula-Boom-Sec-Blue-0.5B</a> 输出结构化判据。<span class="zero">零</span>人工介入，<span class="zero">零</span> Python。新型攻击以签名的 .lef 策略即时热修补，并持续蒸馏回模型权重。</p>
+        <div class="vedstats three">
+          <div><b>10 KB</b><span class="en">minimum RAM for the bytecode VM, Zero JIT, Zero eval</span><span class="zh">字节码虚拟机最低内存，零 JIT、零 eval</span></div>
+          <div><b>0.9962</b><span class="en">LinuxNative F1 across 22 Linux LSM/VED primitives</span><span class="zh">LinuxNative F1，覆盖 22 个 Linux LSM/VED 原语</span></div>
+          <div><b>RCU</b><span class="en">lockless hot-swap of independently signed policies and models</span><span class="zh">独立签名的策略与模型无锁热替换</span></div>
+        </div>
+        <div class="pc-ent"><b><span class="en">Enterprise</span><span class="zh">企业版</span></b><span class="en">We train small detection models for your environment on SonicBoom, write custom defense policies and harden jointly with VED.</span><span class="zh">我们用 SonicBoom 针对您的环境训练小型检测模型、定制防御策略，并与 VED 联合加固。</span></div>
+      </div>
+      <div class="pc-links"><a href="#contact"><span class="en">Ask about Enterprise →</span><span class="zh">咨询企业版 →</span></a><a href="https://hardenedvault.net" target="_blank"><span class="en">Security Lab ↗</span><span class="zh">安全实验室 ↗</span></a><a href="animula/index.html"><span class="en">Animula-Boom →</span><span class="zh">Animula-Boom →</span></a><a href="software-defined-devices.html"><span class="en">Software-defined devices →</span><span class="zh">软件定义设备 →</span></a><a href="https://huggingface.co/HardenedLinux/Animula-Boom-Sec-Blue-0.5B-Community" target="_blank"><span class="en">Model on Hugging Face ↗</span><span class="zh">Hugging Face 模型 ↗</span></a></div>
+    </div>
+    <div class="prod-side">
+      <div class="pc"><div class="kind"><span class="en">AI runtime · inference &amp; training</span><span class="zh">AI 运行时 · 推理与训练</span></div><h3>SonicBoom Enterprise</h3>
+        <p class="en">Our own AI compiler in C++ and CUDA. Zero Python. Inference that is bit-identical with speculation on or off and 1.39× llama.cpp's fastest speculative mode on the same card; a 35B MoE on 8 GB of VRAM; reproducible LoRA training from data prep to evaluation in one pipeline. Our own models are trained on it, such as <a href="https://huggingface.co/HardenedLinux/Animula-Boom-Sec-Blue-0.5B-Community" target="_blank">Animula-Boom-Sec-Blue-0.5B ↗</a>.</p>
+        <p class="zh">自研 C++/CUDA AI 编译器，零 Python。推测解码开关输出逐位一致，同卡比 llama.cpp 最快推测模式快 1.39 倍；8 GB 显存运行 35B MoE；从数据准备到评估一条流水线完成可复现的 LoRA 训练。我们自己的模型就在它上面训练，例如 <a href="https://huggingface.co/HardenedLinux/Animula-Boom-Sec-Blue-0.5B-Community" target="_blank">Animula-Boom-Sec-Blue-0.5B ↗</a>。</p>
+        <div class="pc-ent"><b><span class="en">Enterprise</span><span class="zh">企业版</span></b><span class="en">AI appliance adaptation and integration, on-premises delivery, and model training: private fine-tuning and small domain models trained on your own data.</span><span class="zh">AI 一体机适配与集成、本地化私有交付，以及模型训练：用您自己的数据进行私有微调、训练小型领域模型。</span></div>
+        <div class="pc-links"><a href="#contact"><span class="en">Ask about Enterprise →</span><span class="zh">咨询企业版 →</span></a><a href="https://github.com/hardenedlinux/SonicBoom/releases/latest" target="_blank"><span class="en">Community edition ↗</span><span class="zh">社区版 ↗</span></a></div></div>
+      <div class="pc"><div class="kind"><span class="en">Enterprise AI transformation · GNU Artanis + AgentOS</span><span class="zh">企业 AI 改造 · GNU Artanis + AgentOS</span></div><h3>ASOC Enterprise</h3>
+        <p class="en">GNU Artanis serves your business; AgentOS runs the agents. Models plan and judge, ordinary programs execute inside rootless Landlock, seccomp and cgroup v2 sandboxes. One binary each, Zero Docker, Zero Python framework.</p>
+        <p class="zh">GNU Artanis 承载您的业务服务，AgentOS 运行智能体。模型负责规划与判断，普通程序在无 root 的 Landlock、seccomp 与 cgroup v2 沙箱中执行。各自单一二进制，零 Docker，零 Python 框架。</p>
+        <div class="pc-ent"><b><span class="en">Enterprise</span><span class="zh">企业版</span></b><span class="en">We find the workflows worth giving to agents, turn your existing systems into services agents can call, build the agents, and connect them to MCP and your existing APIs to your requirements, with sandbox policy, audit and local models.</span><span class="zh">我们梳理值得交给智能体的业务流程，把现有系统改造成智能体可调用的服务，定制智能体，并按您的需求对接 MCP 与现有接口，配套沙箱策略、审计与本地模型。</span></div>
+        <div class="pc-links"><a href="#asoc"><span class="en">What is ASOC?</span><span class="zh">什么是 ASOC？</span></a><a href="https://artanis.dev" target="_blank">GNU Artanis ↗</a><a href="https://github.com/hardenedlinux/AgentOS" target="_blank">AgentOS ↗</a></div></div>
+      <div class="pc"><div class="kind"><span class="en">Case · our whole stack in one product</span><span class="zh">案例 · 全面使用我们技术栈的产品</span></div><h3>NekoSense</h3>
+        <p class="en">Our own AI marketing agent: market intelligence, content localized across cultures, product imagery and voice. GNU Artanis serves it, SonicBoom generates it, AgentOS orchestrates it, VED guards it.</p>
+        <p class="zh">我们自己的 AI 营销智能体：市场情报、跨文化本地化内容、产品图与语音。GNU Artanis 承载、SonicBoom 生成、AgentOS 编排、VED 守护。</p>
+        <div class="pc-links"><a href="cases.html#marketing-agent"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></a><a href="https://nekosense.com" target="_blank">nekosense.com ↗</a></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block tight" id="asoc"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">ASOC · Agentic Service-Oriented Computing</span><span class="zh">ASOC · 智能体服务计算</span></div>
+      <h2 class="en">Agents become services, and services become something agents can use safely.</h2><h2 class="zh">让智能体成为服务，也让服务能被智能体安全地使用。</h2></div>
+    <div><p class="en">Your business already runs on services: APIs, databases, ERP, whether built as SOA, microservices or neither. ASOC is how AI agents join them. Each agent becomes a service with a contract, and every action it takes follows the same rules as your services: composed, governed, audited and secured. Agent frameworks wire a model to tools; ASOC engineers the whole system. ASOC is a direction set out in service-computing research (<a href="https://arxiv.org/abs/2607.12619" target="_blank">manifesto ↗</a>); ASOC Enterprise is how we bring it to your enterprise.</p>
+      <p class="zh">您的业务本来就运行在各种服务之上：API、数据库、ERP，不论它是 SOA、微服务还是两者都不是。ASOC 解决的是 AI 智能体如何加入其中：每个智能体都成为有明确契约的服务，它的每一个动作都与您现有的服务遵守同一套规则：可组合、可治理、可审计、可管控。一般的智能体框架只是把模型和工具接在一起，ASOC 则把整个系统做到工程级。ASOC 是服务计算研究提出的方向（<a href="https://arxiv.org/abs/2607.12619" target="_blank">宣言 ↗</a>），ASOC Enterprise 是我们把它带进您企业的方式。</p></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3><span class="en">Services</span><span class="zh">服务</span></h3>
+      <p class="en">GNU Artanis exposes your business as services with routing, sessions, caching and WebSocket on a high-concurrency core.</p>
+      <p class="zh">GNU Artanis 在高并发核心上，以路由、会话、缓存与 WebSocket 把您的业务开放为服务。</p></div>
+    <div class="step"><div class="n">02</div><h3><span class="en">Agents</span><span class="zh">智能体</span></h3>
+      <p class="en">AgentOS lets models plan and judge while every action runs in a kernel sandbox, so what an agent can touch is enforced, not hoped for.</p>
+      <p class="zh">AgentOS 让模型负责规划与判断，每一步执行都在内核沙箱中进行：智能体能碰什么，是强制约束的，而不是靠期望。</p></div>
+    <div class="step"><div class="n">03</div><h3><span class="en">Trust</span><span class="zh">信任</span></h3>
+      <p class="en">Local models on SonicBoom give reproducible, auditable answers, and VED guards every node underneath.</p>
+      <p class="zh">运行在 SonicBoom 上的本地模型给出可复现、可审计的结果，VED 守护底下的每一个节点。</p></div>
+  </div>
+</div></section>
+
+<section class="block tight" id="automotive"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">Automotive</span><span class="zh">汽车</span></div>
+      <h2 class="en">Breaking the exploit chain, link by link.</h2><h2 class="zh">把攻击链一环一环打断。</h2></div>
+    <div><p class="en">A connected car is attacked through a chain: a radio, a chip's firmware, the infotainment kernel, then the vehicle network. Each link we harden is one an attacker can no longer use, from the SoC firmware up to the Linux kernel.</p>
+      <p class="zh">联网汽车遭受的攻击是一条链：无线模块、芯片固件、车机内核，再到整车网络。我们加固的每一环，攻击者都无法再利用，从 SoC 固件一直到 Linux 内核。</p></div>
+  </div>
+  <div class="band-grid auto-grid">
+    <div>
+      <div class="caps auto-caps">
+        <div class="cap"><div class="t">STANDARDS</div><h3><span class="en">AUTOSAR</span><span class="zh">AUTOSAR</span></h3>
+          <p class="en">In 2021 we submitted proposed changes to the security requirements of the AUTOSAR Adaptive Platform.</p>
+          <p class="zh">2021 年，我们向 AUTOSAR 提交了 Adaptive Platform 安全要求的修改建议。</p></div>
+        <div class="cap"><div class="t">SOC</div><h3><span class="en">Firmware first</span><span class="zh">固件优先</span></h3>
+          <p class="en">Chipset firmware is opened up and reviewed, because the chain usually starts below the operating system.</p>
+          <p class="zh">芯片组固件要打开审查，因为攻击链往往从操作系统之下开始。</p></div>
+        <div class="cap"><div class="t">KERNEL</div><h3><span class="en">VED on board</span><span class="zh">VED 上车</span></h3>
+          <p class="en">Kernel privilege escalation on the head unit is a step attack contests put a high price on. VED is built to stop it.</p>
+          <p class="zh">车机内核提权是漏洞攻防赛事重金悬赏的环节，VED 正是为阻断这一步而生。</p></div>
+        <div class="cap ai"><div class="t">AI</div><h3><span class="en">AI that can ship</span><span class="zh">能上车的 AI</span></h3>
+          <p class="en">Reproducible, Python-free inference with a small software bill of materials, ready for certification and audit.</p>
+          <p class="zh">可复现、无 Python 依赖、物料清单精简的推理，为认证与审计做好准备。</p></div>
+      </div>
+      <p class="note en">ISO/SAE 21434-aligned threat modeling, ECU hardening and secure in-vehicle communication. Detailed material is available to OEMs and Tier 1 suppliers on request.</p>
+      <p class="note zh">符合 ISO/SAE 21434 的威胁建模、ECU 加固与车内通信安全。详细材料可应整车厂与 Tier 1 供应商要求提供。</p>
+    </div>
+    <div class="bench">
+      <div class="row head"><span><span class="en">Wi-Fi SoC exploit stage</span><span class="zh">Wi-Fi SoC 攻击阶段</span></span><b><span class="en">Mitigation</span><span class="zh">缓解措施</span></b></div>
+      <div class="row"><span><span class="en">SoC info leak: DMA to locate kernel symbols</span><span class="zh">SoC 信息泄露：通过 DMA 定位内核符号</span></span><b>IOMMU / SMMU</b></div>
+      <div class="row"><span><span class="en">Kernel hijack: overwriting the code</span><span class="zh">劫持内核：覆写代码</span></span><b>CFI</b></div>
+      <div class="row"><span><span class="en">Heap shaping: crafting a predictable layout</span><span class="zh">堆布局：构造可预测的内存布局</span></span><b><span class="en">Freelist randomization</span><span class="zh">空闲链随机化</span></b></div>
+      <div class="row"><span><span class="en">Kernel privilege escalation</span><span class="zh">内核提权</span></span><b>VED</b></div>
+      <div class="foot"><span class="en">Situational hardening: each stage of a long exploit chain is defeated on its own.</span><span class="zh">情境化加固：长攻击链的每一个阶段都被单独击破。</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block tight" id="recognition"><div class="wrap">
+  <div class="label"><span class="en">Standards &amp; public policy</span><span class="zh">标准与公共政策</span></div>
+  <div class="recog">
+    <div><b>AUTOSAR · 2021</b><span class="en">Proposed changes to the security requirements of the Adaptive Platform.</span><span class="zh">提交 Adaptive Platform 安全要求修改建议。</span></div>
+    <div><b><span class="en">Hong Kong Monetary Authority · 2022</span><span class="zh">香港金融管理局 · 2022</span></b><span class="en">Technical feedback on the e-HKD technical whitepaper, acknowledged in writing by the HKMA.</span><span class="zh">就 e-HKD 技术白皮书提交技术意见，获金管局书面致谢。</span></div>
+  </div>
+</div></section>
+
+<section class="block tight" id="cases"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">Customer results</span><span class="zh">客户成果</span></div>
+      <h2 class="en">Measured in years without an incident.</h2><h2 class="zh">用零事故的年数来衡量。</h2></div>
+    <div><p class="en">Customer names are withheld at their request.</p><p class="zh">应客户要求，客户名称不予公开。</p></div>
+  </div>
+  <div class="cases">
+    <a class="case" href="cases.html#manufacturing">
+      <div class="ind"><span><span class="en">Smart manufacturing</span><span class="zh">智能制造</span></span><span class="tag red"><span class="en">Security</span><span class="zh">安全</span></span></div>
+      <h3 class="en">Kernel 0-days stopped on the factory floor</h3><h3 class="zh">把内核 0day 挡在工厂车间之外</h3>
+      <p class="en">Connected production lines turned every device into a way in, and no signature can catch an unknown kernel exploit. VED now runs on every production node.</p>
+      <p class="zh">联网产线让每台设备都成了入口，特征库拦不住未知的内核漏洞利用。如今每个生产节点都运行着 VED。</p>
+      <div class="out"><div class="big">2+ <span class="en">years</span><span class="zh">年</span><small><span class="en">without a security incident</span><span class="zh">零安全事故</span></small></div><span class="more"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></span></div>
+    </a>
+    <a class="case" href="cases.html#custody">
+      <div class="ind"><span><span class="en">Digital asset custody</span><span class="zh">数字资产托管</span></span><span class="tag red"><span class="en">Security</span><span class="zh">安全</span></span></div>
+      <h3 class="en">Rootkits stopped where no alert can get out</h3><h3 class="zh">在发不出警报的地方拦住 rootkit</h3>
+      <p class="en">An offline vault cannot call for help, and its real threat is the implant that steals slowly. We built the threat model, deployed VED and tested it in production for two years.</p>
+      <p class="zh">离线金库无法向外求救，真正的威胁是悄悄窃取的植入物。我们建立威胁模型、部署 VED，并在生产环境测试两年。</p>
+      <div class="out"><div class="big">2+ <span class="en">years</span><span class="zh">年</span><small><span class="en">without a security incident</span><span class="zh">零安全事故</span></small></div><span class="more"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></span></div>
+    </a>
+    <a class="case" href="cases.html#staking">
+      <div class="ind"><span><span class="en">Ethereum staking</span><span class="zh">以太坊质押</span></span><span class="tag red"><span class="en">Security</span><span class="zh">安全</span></span></div>
+      <h3 class="en">Validator keys safe for three years, on a lean security budget</h3><h3 class="zh">三年密钥零泄露，安全开支保持精简</h3>
+      <p class="en">Six months of joint simulation on AWS proved the design. The operator then deployed it to production themselves, with our guidance.</p>
+      <p class="zh">在 AWS 上联合仿真六个月验证方案，随后客户在我们指导下自主完成生产部署。</p>
+      <div class="out"><div class="big">3 <span class="en">years</span><span class="zh">年</span><small><span class="en">keys never exposed</span><span class="zh">密钥从未泄露</span></small></div><span class="more"><span class="en">Read the case →</span><span class="zh">阅读案例 →</span></span></div>
+    </a>
+    <a class="case" href="cases.html#marketing-agent">
+      <div class="ind"><span><span class="en">Marketing · NekoSense</span><span class="zh">营销 · NekoSense</span></span><span class="tag ai">AI</span></div>
+      <h3 class="en">NekoSense: an AI marketing agent built on everything we make</h3><h3 class="zh">NekoSense：一个集我们全部技术于一身的 AI 营销智能体</h3>
+      <p class="en">Daily market intelligence, content localized across cultures, product imagery and voice, generated on our own AI runtime and served by our own stack, with VED guarding every node.</p>
+      <p class="zh">每日市场情报、跨文化本地化内容、产品图与语音，由自研 AI 运行时生成、自有技术栈承载，VED 守护每一个节点。</p>
+      <div class="out"><div class="big stack">Artanis · SonicBoom<br>VED · AgentOS<small><span class="en">one system, every layer ours</span><span class="zh">一套系统，每一层都是自己的</span></small></div><span class="more"><span class="en">Read more →</span><span class="zh">了解更多 →</span></span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="block band" id="ai"><div class="wrap band-grid">
+  <div>
+    <div class="eyebrow"><span class="en">HardenedVault AI Lab</span><span class="zh">HardenedVault AI 实验室</span></div>
+    <h2 class="en">We don't wrap someone else's runtime. We wrote our own.</h2>
+    <h2 class="zh">我们不套壳别人的运行时，我们自己写了一个。</h2>
+    <p class="lead en">SonicBoom is an optimized AI compiler in C++ and CUDA with its own IR and kernels. <span class="zero">Zero</span> Python, one shared library, and output that stays bit-identical with speculative decoding on or off.</p>
+    <p class="lead zh">SonicBoom 是用 C++ 与 CUDA 编写的优化 AI 编译器，拥有自己的 IR 与算子。<span class="zero">零</span> Python，只有一个动态库，开关推测解码输出逐位一致。</p>
+    <div class="actions"><a class="btn btn-light" href="ai-lab.html"><span class="en">Visit the AI Lab →</span><span class="zh">进入 AI 实验室 →</span></a><a class="btn btn-line" href="https://github.com/hardenedlinux/SonicBoom/releases/latest" target="_blank"><span class="en">Download SonicBoom <span class="sb-ver">latest</span> ↗</span><span class="zh">下载 SonicBoom <span class="sb-ver">latest</span> ↗</span></a><a class="btn btn-line" href="sonicboom/index.html"><span class="en">Documentation</span><span class="zh">文档</span></a></div>
+  </div>
+  <div class="bench">
+    <div class="row"><span><span class="en">Gemma 4 E4B code editing, speculative</span><span class="zh">Gemma 4 E4B 代码编辑，推测解码</span></span><b><em>657.3</em> tok/s (1.39×)</b></div>
+    <div class="row"><span><span class="en">Qwen2.5-7B code editing, speculative</span><span class="zh">Qwen2.5-7B 代码编辑，推测解码</span></span><b><em>518.6</em> tok/s (1.38×)</b></div>
+    <div class="row"><span><span class="en">Turns identical with speculation on and off</span><span class="zh">推测开关输出一致的轮次</span></span><b>10 / 10 (<span class="zero">Zero</span> OD)</b></div>
+    <div class="row"><span><span class="en">35B MoE (Qwen3.6-35B-A3B) on 8 GB VRAM</span><span class="zh">8 GB 显存运行 35B MoE（Qwen3.6-35B-A3B）</span></span><b>RTX 3050</b></div>
+    <div class="foot">RTX 3050 8 GB · vs llama.cpp fastest speculative · <a href="https://github.com/hardenedlinux/SonicBoom/releases/latest" target="_blank">SonicBoom <span class="sb-ver">latest</span> ↗</a> · <a href="sonicboom/benchmark.html">methodology</a></div>
+  </div>
+</div></section>
+
+<section class="block" id="opensource"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">Community editions</span><span class="zh">社区版</span></div>
+      <h2 class="en">Our record is public.</h2><h2 class="zh">我们的履历公开可查。</h2></div>
+    <div><p class="en">Every enterprise product starts from open code you can read and run today. When you work with us, you work with the people who wrote it. Most of it lives under the HardenedLinux organization.</p>
+      <p class="zh">每个企业级产品都源自您今天就能阅读和运行的开源代码。与我们合作，就是与写这些代码的人合作。其中大部分托管在 HardenedLinux 组织下。</p></div>
+  </div>
+  <div class="oss">
+    <a href="https://github.com/hardenedlinux/SonicBoom" target="_blank"><b>SonicBoom</b><span class="en">Optimized AI compiler for inference and training.</span><span class="zh">面向推理与训练的优化 AI 编译器。</span></a>
+    <a href="https://artanis.dev" target="_blank"><b>GNU Artanis</b><span class="en">Production web framework for GNU Guile.</span><span class="zh">GNU Guile 生产级 Web 框架。</span></a>
+    <a href="animula/index.html"><b>Animula</b><span class="en">Pure bytecode Scheme VM (10 KB RAM) &amp; Animula-Boom kernel active defense.</span><span class="zh">10 KB 纯字节码 Scheme 虚拟机与 Animula-Boom 内核主动防御。</span></a>
+    <a href="https://github.com/hardenedlinux/AgentOS" target="_blank"><b>AgentOS</b><span class="en">Self-hosted agent runtime with kernel sandboxes.</span><span class="zh">带内核沙箱的自托管智能体运行时。</span></a>
+    <a href="https://github.com/hardenedlinux/chiba" target="_blank"><b>Chiba</b><span class="en">Fleet management for OpenBMC data centers via Redfish.</span><span class="zh">通过 Redfish 管理 OpenBMC 数据中心集群。</span></a>
+    <a href="https://github.com/hardenedlinux" target="_blank"><b>HardenedLinux</b><span class="en">Kernel hardening, toolchain security and a hardened distribution.</span><span class="zh">内核加固、工具链安全与加固发行版。</span></a>
+    <a href="blog.html"><b><span class="en">Best Practices</span><span class="zh">最佳实践</span></b><span class="en">Engineering notes from real projects.</span><span class="zh">来自真实项目的工程笔记。</span></a>
+  </div>
+</div></section>
+
+<section class="block tight" id="engage"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label"><span class="en">Services</span><span class="zh">服务</span></div>
+      <h2 class="en">From first call to production.</h2><h2 class="zh">从第一次沟通到上线运行。</h2></div>
+    <div><p class="en">Vertical model training and fine-tuning, high-performance inference deployment, AI appliance integration, hardening and compliance-ready engineering — delivered around our products by the engineers who wrote them.</p>
+      <p class="zh">垂直模型训练与微调、高性能推理部署、AI 一体机集成、安全加固与合规工程交付——围绕我们的产品，由写代码的工程师亲自交付。</p>
+      <div class="actions"><a class="btn btn-line" href="services.html"><span class="en">See all services →</span><span class="zh">查看全部服务 →</span></a></div></div>
+  </div>
+</div></section>
+
+<section class="block band" id="contact"><div class="wrap contact">
+  <div>
+    <div class="label"><span class="en">Contact</span><span class="zh">联系我们</span></div>
+    <h2 class="en">Bring us the hard problem.</h2><h2 class="zh">把最难的问题交给我们。</h2>
+    <p class="lead en">A private LLM that has to run on your own hardware, a fleet that has to survive the next kernel 0-day, a toolchain nobody else will touch. An engineer replies, not a sales desk.</p>
+    <p class="lead zh">要在自有硬件上运行的私有大模型、要扛住下一个内核 0day 的服务器集群、没人愿意碰的工具链。回复您的是工程师，不是销售。</p>
+  </div>
+  <form class="contact-form" method="POST" action="https://airform.io/contact@hardenedvault.com">
+    <div class="form-row">
+      <div class="form-field">
+        <label class="form-label"><span class="en">Given name <span class="req">*</span></span><span class="zh">名 <span class="req">*</span></span></label>
+        <input class="form-input" type="text" name="first_name" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label"><span class="en">Surname <span class="req">*</span></span><span class="zh">姓 <span class="req">*</span></span></label>
+        <input class="form-input" type="text" name="last_name" required>
+      </div>
+    </div>
+    <div class="form-field">
+      <label class="form-label"><span class="en">Work email <span class="req">*</span></span><span class="zh">工作邮箱 <span class="req">*</span></span></label>
+      <input class="form-input" type="email" name="email_address" placeholder="you@company.com" required>
+    </div>
+    <div class="form-field">
+      <label class="form-label"><span class="en">What are you working on?</span><span class="zh">您在做什么项目？</span></label>
+      <textarea class="form-input form-textarea" name="message" rows="5"></textarea>
+    </div>
+    <button class="form-submit" type="submit"><span class="en">Send message</span><span class="zh">发送</span><span class="form-arrow">→</span></button>
+  </form>
+</div></section>
+
+</div>
+
+<footer>
+		<div class="footer-inner">
+				<p>© <script>document.write(new Date().getFullYear());</script> HardenedVault · hardenedvault.com</p>
+				<ul class="footer-links">
+						<li><a href="/index.html#products">Products</a></li>
+						<li><a href="/services.html">Services</a></li>
+						<li><a href="/cases.html">Customers</a></li>
+						<li><a href="/ai-lab.html">AI Lab</a></li>
+						<li><a href="https://github.com/hardenedlinux" target="_blank">HardenedLinux</a></li>
+						<li><a href="https://hardenedvault.net" target="_blank">Security Lab</a></li>
+						<li><a href="/cdn-cgi/l/email-protection#4d2e2223392c2e390d252c3f29282328293b2c38213963232839">Contact</a></li>
+				</ul>
+		</div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function () {
+  var els = document.querySelectorAll('.sb-ver');
+  if (!els.length) return;
+  var KEY = 'sb_latest_ver';
+  var TTL = 3600 * 1000;
+  function apply(ver) {
+    if (!ver || !/^v?\d+\.\d+/.test(ver)) return;
+    for (var i = 0; i < els.length; i++) els[i].textContent = ver;
+  }
+  try {
+    var cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (cached && cached.v && (Date.now() - cached.t < TTL)) {
+      apply(cached.v);
+      return;
+    }
+  } catch (e) {}
+  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 3000) : null;
+  fetch('https://api.github.com/repos/hardenedlinux/SonicBoom/releases/latest',
+        ctrl ? { signal: ctrl.signal } : undefined)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.tag_name && /^v?\d+\.\d+/.test(d.tag_name)) {
+        apply(d.tag_name);
+        try { localStorage.setItem(KEY, JSON.stringify({ v: d.tag_name, t: Date.now() })); } catch (e) {}
+      }
+    })
+    .catch(function () {})
+    .finally(function () { if (timer) clearTimeout(timer); });
+})();
+</script>
+
+<script>
+function toggleLang() {
+  const html = document.documentElement;
+  const btn = document.getElementById('langBtn');
+  const next = html.lang === 'zh' ? 'en' : 'zh';
+  html.lang = next;
+  btn.textContent = next === 'zh' ? 'EN' : '中文';
+  try { localStorage.setItem('hv-lang', next); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('hv-lang');
+  if (saved === 'zh') {
+    document.documentElement.lang = 'zh';
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+</script>
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a95fb75b6b234c9790b35e06fdacf00e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
