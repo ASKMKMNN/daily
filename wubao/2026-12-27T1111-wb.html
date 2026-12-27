@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣午报 · 2026.12.27</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣午报</div><div class="meta"><b>入选 81 / 157</b><br><b>2026.12.27　周日</b><br>午报 · 卡片 32 张 · 9 个主题 · 特别关注 有更新</div></div>
+<p class="note">兴趣午报 · 2026.12.27。今天入选 81 条 / 9 个主题，本场够 84 分的有 15 条，破百 1 条（Tier 0 DSH 106）。最值得先看的三件：① 财新披露 50 多家支付机构银企直连账户遭 AI 辅助入侵，个别企业被盗划数百万元；② DeepSeek Harness 发 v0.4.0-rc.1，新增会话全文搜索、按任务辅助模型与多目录工作区；③ Epoch 测算前沿 AI 能力下放到笔记本开放模型约滞后 11 个月，HN 820 分当日最热。建议读长文的是 Dazed 关于拉拉掰手腕社群的报道，以及 BRUTUS 带读东京亀有 SKAC 扩建的现场长文，一条有具体人物与城市组织史，一条把高架下闲置空间如何变成公共文化设施讲得很实。特别关注四家中仅 DSH 出卡，Apple 仅 iOS 27.4 App Store 实时活动代码与销量/爆料、Sony 仅 PS6 补贴预测与隐私政策更新、国内个人助手两轮检索无当日新品节点；开源三条含两个 ≤90 天新仓（Visualize 46 天、Moltskin-Browser 63 天）和总榜第 5 的 reverse-api-engineer。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>22</b></a>
+<a href="#t-数码消费">数码消费<b>13</b></a>
+<a href="#t-国际时尚">国际时尚<b>7</b></a>
+<a href="#t-建筑与设计">建筑与设计<b>8</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>7</b></a>
+<a href="#t-游戏">游戏<b>11</b></a>
+<a href="#t-旅行">旅行<b>3</b></a>
+<a href="#t-杂志">杂志<b>7</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+<article class="card" id="c-特别关注-1"><div class="body"><div class="kick" style="color:#333"><span class="sc-inl">106</span>特别关注 · 001</div><h3><a href="https://github.com/deepseek-ai/DeepSeek-Harness/releases/tag/v0.4.0-rc.1" target="_blank" rel="noopener">DeepSeek Harness v0.4.0-rc.1 发布：会话全文搜索、按任务配置辅助模型与多目录工作区</a></h3><div class="bline"><span class="bhead">四维 92</span><span class="bp mul"><i>Tier 0 · DSH</i><b>×1.15</b></span><span class="beq">= 106</span></div><p>深度求索 12 月 27 日 00:19（北京时间）在 GitHub 发布 DeepSeek Harness 0.4.0 首个 rc 版本 rc.1（上一版为 12 月 26 日的 v0.4.0-alpha.3），并有 IT之家同日整理更新详情。新版本新增会话全文搜索（侧边栏可搜标题、正文、思考与工具调用，并接入模型搜索工具）、按任务选择辅助模型（标题、翻译、时间线、自动审查），工作区支持配置多个本地目录；同时重做上下文压缩策略、加入 MCP 导入 Kimi Code／ZCode／Antigravity 来源，并把 agent 启动与创建迁移到 AgentFactory.start / agents.create 等新接口。</p><div class="cmt"><b>💡 点评</b>这是 DSH 本体在 12 月 23 日 v0.4.0-alpha.1 之后的又一次实质发版，不是单纯候选号递增：会话全文搜索与按任务辅助模型直接改变长会话的可检索性与算力成本，多目录工作区和上下文压缩重写则指向真实多项目场景，属于 Tier 0 重大进展，按 ×1.15 得 106。要留意 rc.1 仍是候选版，agent 创建接口与自定义上下文压缩配置需按官方升级指南迁移，社区插件跟进新 API 也需要时间；第三方 DSH 插件与衍生仓不算本体，仍归开源热议。</div><div class="src">DeepSeek Harness GitHub / IT之家 · 原文 →</div></div></article>
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><div class="body"><div class="kick" style="color:#2563eb"><span class="sc-inl">90</span>科技/AI · 101</div><h3><a href="https://www.ithome.com/1/048/031.htm" target="_blank" rel="noopener">曝黑客借 AI 攻击国内支付机构结算账户，有企业被盗划数百万元</a></h3><p>财新 12 月 26 日报道，多位支付行业人士称 50 多家第三方支付机构的银企直连业务端口结算账户遭黑客借助 AI 工具入侵，个别企业账户被盗划数百万元，最近一波攻击发生在 12 月 24 日夜间。攻击路径指向企业内部系统：网银接口多接金蝶、用友等 ERP，攻击者利用漏洞进入企业侧 ERP 与 OA，修改代码后向银行下发划款指令；一名受损企业所用银企直连服务由上海某第三方支付机构的第四方代理商提供。这是今年 9 月以来黑客借 AI 密集攻击全球金融系统潮的首个中国大陆案例。</p><div class="cmt"><b>💡 点评</b>这条最值得警惕的是攻击面不在支付机构的核心系统，而在企业侧 ERP/OA 与第四方接入的接缝：AI 把过去需要人工逐个摸清的网银接口与代码改动流程压成了可批量复制的链路，数百万元损失已经不是理论风险。报道目前未公开具体漏洞与全部涉事机构，不宜把「AI 自动化攻击」当成已定性的技术细节，但银企直连的权限边界与异常划款二次核验显然要重做一遍。对使用 ERP 直连的企业，这比模型能力新闻更该马上核对。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>22 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><div class="body"><div class="kick" style="color:#2563eb"><span class="sc-inl">86</span>科技/AI · 102</div><h3><a href="https://www.ithome.com/1/048/036.htm" target="_blank" rel="noopener">吸干流量却零分成：Meta 版权诉讼案法庭文件解封，内部员工坦言 AI 正截留出版商流量</a></h3><p>随着 AI 助手直接给答案、把流量留在对话里，传统出版商担忧读者不再访问原站。12 月 23 日，美国《企业家》杂志出版商 Entrepreneur Media 诉 Meta 侵犯版权案中一份未经删节的法律文件公开，此前被涂黑的约 4600 个单词得以披露。文件显示 Meta 内部员工曾警告「Meta AI 正在将用户流量从出版商网站引走，却没有与内容提供方分享相应收益」，并引用内部测试结果说明 Meta AI 回答中外链引用的情况。</p><div class="cmt"><b>💡 点评</b>4600 个涂黑词被解封，最硬的不是「AI 抢流量」这个结论，而是它来自 Meta 内部员工的书面警告与内部测试数据——这类证据比出版商的外部推断更难被否认。它把版权诉讼的争点从「有没有抓取」推向「摘要式回答是否实质替代了原站访问、是否应分成」，也可能成为后续内容授权谈判的基准材料。对内容方来说，眼下更现实的应对不是堵抓取，而是重新计量自身内容在 AI 答案里的可见度与转化损失。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-01.png" alt=""><span class="score">86</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Frontier AI arrives in laptop-sized open models approximately 11 months later</a></h3><p>Epoch AI 发布数据洞察称，前沿 AI 能力传导到笔记本可运行的开放权重模型，大约需要 11 个月；该研究以 ECI（等效计算指数）对比前沿模型与本地开放模型的能力差距，给出可量化的滞后曲线。相关讨论 12 月 26–27 日登上 Hacker News 首页，获 820 分／345 条评论，是当日 HN 最热帖。</p><div class="cmt"><b>💡 点评</b>11 个月这个数字把「本地模型追不上前沿」从体感变成了可核对的时间差：它意味着今天笔记本上能跑的最佳开源模型，大致对标去年初的前沿水平，而这一传导速度本身正在决定端侧 AI 的产品节奏。HN 820 分／345 评论的讨论热度，也反映开发者正在把「等 11 个月就行」当作选型依据。需要注意的是 ECI 是基于算力与能力的换算指标，不直接等于具体任务上的实测胜率，落地仍要看模型在具体场景的验证。</div><div class="src">Hacker News（hnrss） · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-104"><a class="thumb" href="https://www.ithome.com/1/048/009.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-02.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 104</div><h3><a href="https://www.ithome.com/1/048/009.htm" target="_blank" rel="noopener">SK 海力士宣布完成 HBM4E 研发，正式进入量产</a></h3><p>SK 海力士 12 月 27 日宣布完成新一代超高性能 DRAM HBM4E 研发并正式进入量产，率先量产的是 8 层堆叠、由 8 颗 32Gb DRAM 裸片组成的 32GB HBM4E。公司称客户对 HBM 容量与堆叠层数的需求正重新聚焦到 8 层 32GB 规格，此次量产是提前应对这一趋势；今年 6 月已向客户提供 12 层 48GB HBM4E 样品，并将配合客户日程继续推进。</p><div class="cmt"><b>💡 点评</b>从 12 层 48GB 样品转向先量产 8 层 32GB，说明 HBM4E 的第一波需求更看重良率、成本与供货节奏，而非单纯堆层数。对 AI 加速器厂商而言，8 层 32GB 更容易在现有封装与散热预算内落地，也让高带宽内存的供给瓶颈有望比预期更早缓解。后续要看它与竞品 HBM4 在带宽、功耗和单价上的实测对比，量产声明本身还不等于大批量交付。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-105"><a class="thumb" href="https://www.ithome.com/1/048/008.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-03.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 105</div><h3><a href="https://www.ithome.com/1/048/008.htm" target="_blank" rel="noopener">表面可能存在液态水：研究人员用 GPT-6.3 Astra 揪出一颗位于恒星宜居带的潜在系外行星</a></h3><p>研究人员 Emmett Bicker 借助 GPT-6.3 Astra 分析 NASA TESS 巡天卫星 2018–2025 年数据，发现编号 TIC 38515255 的恒星亮度出现周期性下降，据此推测其周围有一颗位于宜居带的潜在系外行星。该行星围绕约 196 光年外的橙矮星运行，半径约为地球的 1.36–1.37 倍，公转周期 142.79 天、轨道距离约 7000 万公里（约 0.45 AU），表面可能存在液态水。</p><div class="cmt"><b>💡 点评</b>这条的价值在于把大模型用成了海量光变数据的筛选与复核工具：TESS 多年积累的恒星亮度曲线里，周期信号需要跨年份比对和排除假阳性，AI 辅助能把这类初筛加速。但「潜在宜居带行星」只是基于光变与半径的候选推断，尚未经径向速度或凌日光谱确认大气与表面状态，不能当成「发现第二个地球」来读；真正的验证还在后续观测。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-106"><a class="thumb" href="https://www.ithome.com/1/048/027.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-04.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 106</div><h3><a href="https://www.ithome.com/1/048/027.htm" target="_blank" rel="noopener">博主万字帖文造谣上市公司：刻意隐瞒文章由 AI 生成，法院判赔 1 万元、赔礼道歉</a></h3><p>据央视新闻 12 月 27 日报道，广州互联网法院近期审结一起涉 AI 生成内容的网络侵权责任纠纷案：曹某运营标注注册会计师等资质的财经公众号，2025 年将一份 1700 字、来源无法核实的文档输入生成式 AI，指令扩写为不少于 1 万字深度长文；AI 经 7 次深度思考与联网搜索产出约 1.5 万字文章《某集团公司某高管的 3.2 亿犯罪细节曝光》，含对原告公司数据异常、虚增利润与涉嫌财务造假的指控，且曹某刻意隐瞒由 AI 生成。法院判赔 1 万元并赔礼道歉。</p><div class="cmt"><b>💡 点评</b>判例的意义在「明知来源不实仍用 AI 放大成万字指控、并隐瞒生成事实」这条主观链条：法院没有把责任推给模型，而是按内容发布者的注意义务与误导行为来判。1 万元赔偿额不高，但对财经自媒体是一个明确边界——AI 扩写不减轻核实义务，伪造专业资质背书再借 AI 批量生产指控性内容，会直接构成侵权。对读者而言，这也提醒长篇「深度爆料」的篇幅与语气并不能替代原始证据。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/048/031.htm" target="_blank" rel="noopener">曝黑客借 AI 攻击国内支付机构结算账户，有企业被盗划数百万元</a><span class="sc">90</span></li>
+<li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/047/991.htm" target="_blank" rel="noopener">科学家发现幽门螺杆菌天然抗体，在小鼠实验中成功预防胃癌</a><span class="sc">82</span></li>
+<li class="row"><span class="no">108</span><a href="https://www.ithome.com/1/048/023.htm" target="_blank" rel="noopener">AI 网络攻击引发恐慌却带火传统打印技术：施乐股价一度大涨 42.7%，但仍难改公司长期颓势</a><span class="sc">82</span></li>
+<li class="row"><span class="no">109</span><a href="https://www.ithome.com/1/048/004.htm" target="_blank" rel="noopener">微软工程师为 Linux 7.5 内核引入优化补丁：消除二次复杂度冗余遍历，令多核心服务器启动更快</a><span class="sc">80</span></li>
+<li class="row"><span class="no">110</span><a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root" target="_blank" rel="noopener">Proxmox VE flaw lets container console users run commands as root on the host</a><span class="sc">80</span></li>
+<li class="row"><span class="no">111</span><a href="https://namios.dev/#" target="_blank" rel="noopener">Simpler, Faster, Alternative to Nix</a><span class="sc">80</span></li>
+<li class="row"><span class="no">112</span><a href="https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology" target="_blank" rel="noopener">The bitter lesson of biology: Compute doesn’t always win</a><span class="sc">80</span></li>
+<li class="row"><span class="no">113</span><a href="https://www.ithome.com/1/047/993.htm" target="_blank" rel="noopener">微软确认 OneDrive 和 SharePoint 开发已引入 AI 智能体编程，此前公司部分项目已有超 20% 代码为自动生成</a><span class="sc">78</span></li>
+<li class="row"><span class="no">114</span><a href="https://www.ithome.com/1/048/021.htm" target="_blank" rel="noopener">全新 Linux 桌面环境 Sinty Desktop 开放测试：基于 Wayland 构建、提供 52 款自带应用</a><span class="sc">78</span></li>
+<li class="row"><span class="no">115</span><a href="https://www.ithome.com/1/048/007.htm" target="_blank" rel="noopener">基于开源鸿蒙的智能硬件正式突破 13.5 亿台，星闪芯片累计出货超 3.8 亿颗</a><span class="sc">76</span></li>
+<li class="row"><span class="no">116</span><a href="https://www.ithome.com/1/047/982.htm" target="_blank" rel="noopener">韩国总统李在明发文力推全民 AI：不能把命脉交给他国民营企业</a><span class="sc">76</span></li>
+<li class="row"><span class="no">117</span><a href="https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr" target="_blank" rel="noopener">London's facial recognition cameras blur the lines between security and privacy</a><span class="sc">76</span></li>
+<li class="row"><span class="no">118</span><a href="https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b" target="_blank" rel="noopener">Is buffer overflow detection already clean in Qwen3-32B?</a><span class="sc">74</span></li>
+<li class="row"><span class="no">119</span><a href="https://rysana.com/ftlc" target="_blank" rel="noopener">C/C++: Faster Than Light Compiler</a><span class="sc">74</span></li>
+<li class="row"><span class="no">120</span><a href="https://ukpirateradio.co.uk/" target="_blank" rel="noopener">UK Pirate Radio – Archive of British pirate radio stations</a><span class="sc">72</span></li>
+<li class="row"><span class="no">121</span><a href="https://news.ycombinator.com/item?id=51061881" target="_blank" rel="noopener">Tell HN: Everyone is building something and no one is using anything</a><span class="sc">72</span></li>
+<li class="row"><span class="no">122</span><a href="https://www.ithome.com/1/047/976.htm" target="_blank" rel="noopener">马斯克回应 xAI 与 Anthropic 技术差距：我们的成立时间只有对方一半、OpenAI 四分之一，当年创办 OpenAI 只是当副业</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>13 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/048/035.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/048/035.htm" target="_blank" rel="noopener">华为手机首款万级电池容量曝光，消息称 nova 17 超能版将搭载 11200mAh 电池</a></h3><p>IT之家 12 月 27 日援引博主 @熊猫很禿然 爆料，华为 nova 17 系列及全场景新品发布会定档 2027 年 1 月 5 日 14:30，nova 17 超能版将搭载 11200mAh 电池与麒麟 8020；同系列 nova 17 标准版为 7200mAh＋麒麟 9010S，nova 17 View 为 7000mAh＋麒麟 9015S。若属实，超能版将是华为首款万级容量电池手机。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://9to5mac.com/2026/12/26/belkin-semi-state-batteries-for-iphone-hands-on/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://9to5mac.com/2026/12/26/belkin-semi-state-batteries-for-iphone-hands-on/" target="_blank" rel="noopener">Hands-on: Belkin’s new semi solid state batteries make for a much lighter carry</a></h3><p>9to5Mac 12 月 26 日上手 Belkin 两款半固态电池移动电源：一款 10000mAh 配 USB-C 口，另一款 5000mAh 支持 MagSafe 15W Qi2 无线充电。两款均采用铝合金外壳、手感偏凉，主打比同容量传统锂电明显更轻的携带体验。</p><div class="src">9to5Mac · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/047/988.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/047/988.htm" target="_blank" rel="noopener">华为 Mate 90 Air 推送鸿蒙 HarmonyOS 7.0.0.136 SP9 版本：新增录屏批注、随选朗读等功能</a></h3><p>华为 Mate 90 Air 12 月 26 日推送 HarmonyOS 7.0.0.136 SP9：系统新增录屏批注功能，录屏时可通过实况胶囊进入画笔实时手写、圈画；「关怀和无障碍」新增随选朗读，轻触内容即可朗读或点击播放自动朗读全文，同时优化系统稳定性与桌面壁纸显示。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/048/018.htm" target="_blank" rel="noopener">代码显示苹果正为 iOS 27.4 的 App Store 引入实时活动功能，可在锁屏 / 灵动岛显示应用下载安装进度</a><span class="sc">76</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/047/990.htm" target="_blank" rel="noopener">4199 元起华为 Mate 80/Pro 系列官方翻新机上市：非凡大师最高 9999 元，较新机低 1200~2300 元</a><span class="sc">76</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/048/025.htm" target="_blank" rel="noopener">华为 nova 17 View 阔直板手机全版本现身官网，最高 12GB+1TB 规格</a><span class="sc">74</span></li>
+<li class="row"><span class="no">207</span><a href="https://9to5mac.com/2026/12/26/iphone-20-pro-solid-state-buttons-possibility/" target="_blank" rel="noopener">Remembering ‘Project Bongo’: Could solid-state buttons finally debut on iPhone 20 Pro?</a><span class="sc">74</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/048/033.htm" target="_blank" rel="noopener">盛色推出“S63Q”23.8 英寸显示器：2K 260Hz 超频 + 圆偏光技术，1101 元（国补后 919 元）</a><span class="sc">74</span></li>
+<li class="row"><span class="no">209</span><a href="https://www.ithome.com/1/048/030.htm" target="_blank" rel="noopener">技嘉“G25F30T”24.5 英寸显示器发售：1080P 300Hz，699 元</a><span class="sc">72</span></li>
+<li class="row"><span class="no">210</span><a href="https://www.ithome.com/1/047/998.htm" target="_blank" rel="noopener">小米米家冰箱巨能装 Pro 513L 法式发售：双系统设计、机身薄至 60cm，2999 元</a><span class="sc">72</span></li>
+<li class="row"><span class="no">211</span><a href="https://www.ithome.com/1/047/997.htm" target="_blank" rel="noopener">荣耀 HONOR Life FlyClip 3 开放式蓝牙耳机发售：43 小时续航、主打“空气感佩戴”，349 元</a><span class="sc">72</span></li>
+<li class="row"><span class="no">212</span><a href="https://www.ithome.com/1/048/005.htm" target="_blank" rel="noopener">三星 Galaxy S27 Ultra 手机配色曝光：提供蓝黑、奶油、覆盆子红等五款风格可选</a><span class="sc">72</span></li>
+<li class="row"><span class="no">213</span><a href="https://www.ithome.com/1/047/971.htm" target="_blank" rel="noopener">零刻 SER8 新增 AMD R5 8540U 版本：24GB 内存型号 3299 元</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>7 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">76</span>国际时尚 · 301</div><h3><a href="https://www.elle.com/fashion/shopping/a74032952/oversize-clutch-trend/" target="_blank" rel="noopener">Forget Tiny Bags, Oversize Clutches Are Taking Over</a></h3><p>ELLE 12 月 26 日报道，晚宴包正从「越小越精致」转向 oversize 大号手拿包：修长廓形、松垮 pouch 与复古硬框取代迷你尺寸，能真正装下日常必需品；材质涵盖毛绒、流苏、彩色麂皮、动物纹与金属光泽。编辑给出的搭配包括棕色皮革简洁款，以及 25 美元以下的蛇纹效果平价选择。</p><div class="src">ELLE · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><a class="thumb" href="https://www.harpersbazaar.com/celebrity/latest/a74795963/kate-middleton-christmas-service-pillbox-hat-new-coat-prince-george-princess-charlotte-prince-louis-photos/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 302</div><h3><a href="https://www.harpersbazaar.com/celebrity/latest/a74795963/kate-middleton-christmas-service-pillbox-hat-new-coat-prince-george-princess-charlotte-prince-louis-photos/" target="_blank" rel="noopener">Princess Kate Wears a New Coat With a Classic Pillbox Hat for Christmas</a></h3><p>Harper's BAZAAR 12 月 26 日报道，凯特王妃 12 月 25 日与威廉王子及乔治、夏洛特、路易斯三位孩子前往桑德灵厄姆 St. Mary Magdalene 教堂参加圣诞晨祷，穿了一件全新棕色羊毛混纺大衣：来自 Maria de la Orden 的 Carnot 大衣（约 600 美元），立领、直筒廓形、深棕盘扣与超大贴袋，配夸张人造毛袖口。配饰为反复佩戴的 Lock &amp; Co. 棕色毡pillbox 帽、手套与酒红色绗缝 Chanel 包；夏洛特公主穿 Catherine Walker 酒红色天鹅绒镶边外套。</p><div class="src">Harper's BAZAAR · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">76</span>国际时尚 · 303</div><h3><a href="https://www.elle.com/fashion/jewelry/a74751217/vintage-lockets-trend-2026/" target="_blank" rel="noopener">Why Jewelry Obsessives Can’t Get Enough of Vintage Lockets</a></h3><p>ELLE 12 月 26 日梳理古董相盒项链（vintage locket）回潮：近几季 Chloé、Meryll Rogge、Celine 都在秀场推出层叠项链与相盒式吊坠，Lily James、Salma Hayek、Malin Akerman、Jennifer Lopez 佩戴 Marie Lichtenberg 的复古款，Demi Moore 则戴 Monica Rich Kosann。前 Saint Laurent 与 Celine 买手 Tennessee McIntyre 新做古董珠宝选品，称单颗凸面宝石或珍珠、星芒纹及 19 世纪法国 18K 金相盒最快售罄，建议用狗扣链搭配白衬衫与牛仔裤。</p><div class="src">ELLE · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">304</span><a href="https://www.vogue.com/article/street-styles-most-sparkling-looks-to-inspire-your-holiday-dressing" target="_blank" rel="noopener">Sparkle Sparkle: Some Glittery, Shimmery Street Style Outfits to Inspire Your New Year’s Eve Outfit</a><span class="sc">74</span></li>
+<li class="row"><span class="no">305</span><a href="https://www.harpersbazaar.com/celebrity/latest/a74796103/meghan-markle-shares-rare-glimpse-sussex-family-christmas-photos/" target="_blank" rel="noopener">Duchess Meghan Celebrates the Holidays With an Intimate Look Into Her Family Christmas</a><span class="sc">74</span></li>
+<li class="row"><span class="no">306</span><a href="https://www.vogue.com/slideshow/judi-dench-heavenly-old-images" target="_blank" rel="noopener">27 Heavenly Old Images of Stage and Screen Icon Judi Dench</a><span class="sc">72</span></li>
+<li class="row"><span class="no">307</span><a href="https://brutus.jp/post-542302/" target="_blank" rel="noopener">〈トム ブラウン〉〈バブアー〉〈ラルフローレン〉etc. 愛犬とおそろいのファッションコーデ</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-建筑与设计">建筑与设计<span>8 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-建筑与设计-401"><a class="thumb" href="https://www.archdaily.cn/zh/1190560/piao-fu-xing-shi-zhi-wu-muaz-rahman-architects" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 401</div><h3><a href="https://www.archdaily.cn/zh/1190560/piao-fu-xing-shi-zhi-wu-muaz-rahman-architects" target="_blank" rel="noopener">漂浮形式之屋 / MUAZ RAHMAN ARCHITECTS</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>ArchDaily 刊出 MUAZ RAHMAN ARCHITECTS 设计的「漂浮形式之屋」：住宅位于印度科钦，占地半英亩、建筑面积约 12,000 平方英尺（1115 平方米），以悬浮体块与重叠体量探讨重力、平衡与空间开放性。最具标志性的悬挂墙体伸出建筑外壳之外，既塑造立面，也遮住西晒烈日；其下的悬挑体量覆盖遮阴外廊与玻璃围合的居住空间，形成光影交织的韵律。</p><div class="cmt"><b>💡 点评</b>这栋房子把「悬挂」做成了气候装置而非纯造型：伸出外壳的墙体正好挡西晒，悬挑体量又给外廊制造阴凉，热带地区的被动式遮阳被整合进立面语言。半英亩场地与 1115 平方米体量之间留出的景观余量，让住宅在科钦湿热环境里更像一处林荫庇护所；图文稿里悬挑结构与外廊的交接值得细看。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-402"><a class="thumb" href="https://www.archdaily.cn/zh/1190591/cote-bougie-qi-jian-dian-benhamou-studio" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 402</div><h3><a href="https://www.archdaily.cn/zh/1190591/cote-bougie-qi-jian-dian-benhamou-studio" target="_blank" rel="noopener">Côté Bougie 旗舰店 / Benhamou Studio</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>ArchDaily 刊出 Benhamou Studio 设计的 Côté Bougie 卡萨布兰卡旗舰店，面积 107 平方米。项目由室内建筑师兼创意总监 Youssef Benhamou 主持，为这家诞生于马拉喀什的香薰蜡烛品牌打造「体验感优先于商品陈列」的空间，把建筑、材质与光影编织为一体。</p><div class="cmt"><b>💡 点评</b>107 平方米的零售空间不靠堆货架，而是把材质与光影本身当作嗅觉体验的前奏，这跟香薰品牌要卖的「氛围」是一致的。马拉喀什到卡萨布兰卡的地域迁移，也让设计需要在摩洛哥本土材料语汇与现代商业空间之间找分寸；对做小面积体验店的人，这种「先定体验再定陈列」的顺序很有借鉴价值。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-403"><a class="thumb" href="https://www.archdaily.cn/zh/1190783/the-green-house-lille-loren-park-oslo-hrtb-arkitekter" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 403</div><h3><a href="https://www.archdaily.cn/zh/1190783/the-green-house-lille-loren-park-oslo-hrtb-arkitekter" target="_blank" rel="noopener">The Green House: Lille Løren Park, Oslo / HRTB arkitekter</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 刊出 HRTB arkitekter 设计的 The Green House：作为奥斯陆 Lille Løren 公园综合体开发的收官之作，坐落在公园西侧显著位置，含 37 套公寓、公共设施与客房公寓。该片区由原 Løren 工业区转型而来，整个开发还包含幼儿园、社区广场、共享街道与社区设施，建筑被设计为融合建筑、景观与日常生活的绿色地标。</p><div class="cmt"><b>💡 点评</b>把工业旧区收官楼放到公园西侧，关键不在单栋造型，而在它如何把 37 户住宅与幼儿园、共享街道和社区设施缝成一个可步行的日常网络。绿色地标若只停留在立面绿化很容易流于口号，这里更值得看的是公共界面与住户动线如何交错；作为片区开发的最后一环，它也是检验前期规划是否兑现的样本。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+<article class="card" id="c-建筑与设计-404"><a class="thumb" href="https://brutus.jp/post-549295/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-12.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 404</div><h3><a href="https://brutus.jp/post-549295/" target="_blank" rel="noopener">拡張する亀有の〈SKAC〉。その現在と未来を〈DAIKEI MILLS〉の中村圭佑さんが案内</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>BRUTUS 带读者走访东京亀有 JR 常磐线高架下扩建后的 SKAC（SKWAT KAMEARI ART CENTRE）：由 DAIKEI MILLS 代表中村圭佑从构想、设计到运营一手推动，2024 年开设后新增介绍建材与加工过程的〈MM〉以及现代艺术团队〈目［mé］〉的〈space III〉。高架下旧仓库内汇集建筑事务所、艺术书与唱片物流仓、咖啡与展厅，户外〈MM YARD〉陈列可触摸的石料与断面；2027 年春还将把〈Assemble〉等团队的作品移建到空地为儿童游乐场。</p><div class="cmt"><b>💡 点评</b>SKAC 最值得记的是把「后台」直接变成展览：建材样品、施工脚手架改的货架、可上手堆叠的石料和能坐下来读画的椅子，都不设「请勿触摸」牌子，设计事务所的日常工作本身成了公共内容。从 2024 年艺术书、唱片、咖啡这些低门槛入口，到素材研究与当代艺术，再到 2027 年春的户外儿童场地，这是一条明确按社区关系逐年外扩的「余白」策略，对高架桥下等闲置基础设施活化很有参考价值。</div><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">405</span><a href="https://www.archdaily.cn/zh/1190891/qia-la-sang-si-gong-yu-iterare-arquitectos" target="_blank" rel="noopener">卡拉桑斯公寓 / Iterare arquitectos</a><span class="sc">81</span></li>
+<li class="row"><span class="no">406</span><a href="https://www.archdaily.cn/zh/1067108/maree-zhu-zhai-circle-studio-architects" target="_blank" rel="noopener">Maree 住宅 / Circle Studio Architects</a><span class="sc">81</span></li>
+<li class="row"><span class="no">407</span><a href="https://www.archdaily.cn/zh/1190681/casamirador-catarina-da-lou-gisele-borges-arquitetura" target="_blank" rel="noopener">Casamirador Catarina 大楼 / Gisele Borges Arquitetura</a><span class="sc">79</span></li>
+<li class="row"><span class="no">408</span><a href="https://www.archdaily.cn/zh/1066311/yan-shi-zhu-zhai-ppaa" target="_blank" rel="noopener">岩石住宅 / PPAA</a><span class="sc">79</span></li>
+</ul>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>7 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.ithome.com/1/047/987.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-13.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.ithome.com/1/047/987.htm" target="_blank" rel="noopener">科学家通过碳十四测年破解敦煌藏经洞百年谜题，封闭年代锁定公元 1002 年至 1022 年</a></h3><p>据新华社 12 月 26 日报道，敦煌研究院与西北大学、英国牛津大学等机构联合研究，通过碳十四测年等方法把敦煌藏经洞的最终封闭时间锁定在公元 1002 年至 1022 年。1900 年王圆箓道士清沙时发现这条裂缝，不足 8 平方米的窟室内出土汉文、藏文、于阗文等 7.3 万余件文物，涵盖佛经、官府文书、契约与账簿，此后多数流失至 10 余国 40 多家机构。</p><div class="cmt"><b>💡 点评</b>这道悬了百余年的年代题终于有了可核对的物理测年区间，而不是只靠洞内最晚文书的纪年反推。1002–1022 年恰好落在归义军政权末期与西夏兴起前后，把封闭时间钉在这一窗口，会直接影响学者对这批文书为何集中封存、以及哪部分属于此后扰动的理解；对敦煌学来说，这是基础年表层面的一次校正。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://www.dazeddigital.com/art-photography/article/71592/1/kaws-on-skate-culture-the-escapism-of-painting-and-his-new-absolut-collab?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=kaws-on-skate-culture-the-escapism-of-painting-and-his-new-absolut-collab" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://www.dazeddigital.com/art-photography/article/71592/1/kaws-on-skate-culture-the-escapism-of-painting-and-his-new-absolut-collab?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=kaws-on-skate-culture-the-escapism-of-painting-and-his-new-absolut-collab" target="_blank" rel="noopener">KAWS on skate culture, the escapism of painting and his new Absolut collab</a></h3><p>Dazed 冬季刊专访 KAWS（Brian Donnelly）：他成长于新泽西滑板少年时期，曾涂改安迪·沃霍尔为 Absolut 伏特加设计的公交亭广告，如今与 Absolut 推出 Artist Edition 联名瓶，以原创绘画中的 Chum 形象完成闭环。他称绘画像「时光机」，在画室里同时面对一年级、当下与未来，并谈到自己作为「囤积者」保存动画时期编号色卡与艺术书档案的习惯。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-503"><a class="thumb" href="https://www.dazeddigital.com/life-culture/article/71542/1/queer-youth-lesbianville-usa-northampton-massachusetts-lesbian-bar-viral?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-queer-youth-keeping-the-spirit-of-lesbianville-usa-alive" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-15.png" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 503</div><h3><a href="https://www.dazeddigital.com/life-culture/article/71542/1/queer-youth-lesbianville-usa-northampton-massachusetts-lesbian-bar-viral?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-queer-youth-keeping-the-spirit-of-lesbianville-usa-alive" target="_blank" rel="noopener">The queer youth keeping the spirit of ‘Lesbianville, USA’ alive</a></h3><p>Dazed「State of Youth」系列走访马萨诸塞州北安普顿的年轻酷儿与跨性别群体：该地 1992 年被《Daily Hampshire Gazette》称作「Lesbianville, U.S.A.」，长期聚集 Smith、Mount Holyoke 两所女子学院、独立出版与变装社群。受访者谈到本地至少四处可提供性别肯定诊疗的机构、Broadside Bookshop 等社区空间，也回应了格林菲尔德 Last Ditch 酒吧疫情政策争议被外部舆论放大的风波。</p><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">504</span><a href="https://www.dazeddigital.com/fashion/article/71594/1/charli-xcx-saturday-night-live-snl-house-sofia-castellon-designer-on-the-rise?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=sofia-castellon-is-the-designer-behind-charli-xcx-s-viral-snl-look" target="_blank" rel="noopener">Sofia Castellon is the designer behind Charli xcx’s viral SNL look</a><span class="sc">74</span></li>
+<li class="row"><span class="no">505</span><a href="https://moonotype.jross.dev/" target="_blank" rel="noopener">Moonotype: A font that runs Lua</a><span class="sc">74</span></li>
+<li class="row"><span class="no">506</span><a href="https://slate.com/life/2026/01/holzhausen-woodpile-stack-house-german-scandinavian.html" target="_blank" rel="noopener">The Art of the Holzhausen</a><span class="sc">72</span></li>
+<li class="row"><span class="no">507</span><a href="https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/" target="_blank" rel="noopener">Filling arbitrary shapes with non-overlapping procedural floral patterns</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-游戏">游戏<span>11 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/048/022.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-16.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/048/022.htm" target="_blank" rel="noopener">任天堂 PlayStation 原型机失传文件被找到，含完整 SDK、BIOS 镜像等</a></h3><p>Limited Run Games 创始人乔什·费尔赫斯特 12 月 22 日在 X 透露，游戏工作室 Screaming Villains 创始人泰勒·霍格尔在一块存有开发商 Digital Pictures 备份数据的硬盘中，发现了「任天堂 PlayStation」原型机的完整 SDK、BIOS 镜像、一份 Demo 项目，以及《夜间陷阱》（Night Trap）与《下水道鲨鱼》（Sewer Shark）两款未发行游戏的源代码。这批资料对应 1990 年代任天堂与索尼合作未果的主机原型。</p><div class="cmt"><b>💡 点评</b>这是游戏考古里少见的一次「整套齐全」：SDK、BIOS、Demo 和两款未发行游戏源码同时出现，意味着研究者不只知道这台原型机长什么样，还能重构它的开发环境与软件栈。它可能改写 Sega CD 时代互动电影游戏与任天堂平台策略的交接史，但源代码归属与能否公开释出仍受版权约束，眼下先按「发现」而非「可用归档」计。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://www.ithome.com/1/048/028.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://www.ithome.com/1/048/028.htm" target="_blank" rel="noopener">开发者成功为破解版任天堂 Switch 2 带来 Steam 客户端，可通过 Wine 运行 Windows 版游戏</a></h3><p>开发者 Marcus André 在 GitHub 发布 Steamgrator，把 Steam 客户端带到破解后的任天堂 Switch 2：支持二维码登录、游戏库浏览、下载运行、成就同步与云存档；项目由 Switch 2 端客户端与移植版 Valve Wine 兼容层组成，未装 Wine 时仍可登录、浏览和下载，但无法直接启动 Windows 游戏，另提供可选 PC 端工具 Steamgrator Proxy。</p><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-603"><a class="thumb" href="https://www.ithome.com/1/048/014.htm" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 603</div><h3><a href="https://www.ithome.com/1/048/014.htm" target="_blank" rel="noopener">第三方团队将索尼 PS2 赛车游戏《Jak X: Combat Racing》手工反编译移植至 PC 平台，另有爱好者利用 AI 辅助为项目加入多人模式</a></h3><p>粉丝团队 OpenGOAL 宣布将索尼 PS2 时代赛车游戏《Jak X: Combat Racing》手工反编译并移植到 PC，离线模式已可运行、本地分屏预计可用，暂不支持在线比赛。另一批团队 Project Reborn 基于 OpenGOAL 成果加入 PC 与 PS2 实机联机竞速的多人模式，并坦言开发中使用了 AI 辅助写代码、每个版本由成员人工审查测试；OpenGOAL 则明确不接受新贡献者提交的 AI 生成游戏代码。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">604</span><a href="https://www.ithome.com/1/047/981.htm" target="_blank" rel="noopener">涨价与供应短缺：Steam Deck 2026 年销量预计仅 27 万台，同比下降约 76%</a><span class="sc">80</span></li>
+<li class="row"><span class="no">605</span><a href="https://www.ithome.com/1/047/983.htm" target="_blank" rel="noopener">索尼 PS5 最新 14.42 固件发布约一周后遭破解，ElNino 越狱工具新增支持</a><span class="sc">80</span></li>
+<li class="row"><span class="no">606</span><a href="https://www.ithome.com/1/047/978.htm" target="_blank" rel="noopener">贝恩调查：美英 25% 的 PC 与主机玩家拒绝 AI 生成游戏，手游拒绝率升至 23%</a><span class="sc">80</span></li>
+<li class="row"><span class="no">607</span><a href="https://www.ithome.com/1/047/977.htm" target="_blank" rel="noopener">Steam 为开发者引入 Sumsub 身份验证，等待时间从 3 个月缩至 5 分钟</a><span class="sc">78</span></li>
+<li class="row"><span class="no">608</span><a href="https://www.ithome.com/1/048/002.htm" target="_blank" rel="noopener">索尼实体游戏营销翻车后，任天堂晒出相隔 28 年的两份《塞尔达传说》圣诞礼物</a><span class="sc">78</span></li>
+<li class="row"><span class="no">609</span><a href="https://www.ithome.com/1/047/989.htm" target="_blank" rel="noopener">卡普空社长辻本春弘谈 AI：角色设计、操作手感等创意性环节应由人类完成</a><span class="sc">76</span></li>
+<li class="row"><span class="no">610</span><a href="https://www.ithome.com/1/047/979.htm" target="_blank" rel="noopener">任天堂 Switch 2《漫威争锋》主题配件曝光，网易仍未公布 NS2 版游戏发售日期</a><span class="sc">72</span></li>
+<li class="row"><span class="no">611</span><a href="https://www.ithome.com/1/047/992.htm" target="_blank" rel="noopener">Epic 喜加一：原价 98 元《UNBEATABLE》游戏免费领取</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-旅行">旅行<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><div class="body"><div class="kick" style="color:#b45309"><span class="sc-inl">86</span>旅行 · 701</div><h3><a href="https://www.vogue.com.tw/article/鐵道旅行-les-saveurs-志摩-志摩之風" target="_blank" rel="noopener">Vogue去哪玩｜誰說名古屋很無聊？2026 首航「Les Saveurs 志摩」與經典「志摩之風」，改寫日本大人系鐵道旅行</a></h3><div class="bline"><span class="bhead">四维 78</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 86</span></div><p>Vogue Taiwan 实测近畿日本铁道的「Les Saveurs 志摩」餐厅列车：2026 年 11 月 1 日首航，由志摩观光饭店米其林主厨监修法式料理，车厢采用斜向 15 度车窗与半私密包厢设计，连接名古屋与贤岛。文章给出与经典观光特急「志摩之风（Shimakaze）」搭配的双星路线——去程法餐沙龙、回程双层景观咖啡厅——并附票价、订位时间与伊势志摩沿线住宿建议。</p><div class="cmt"><b>💡 点评</b>这趟列车把「移动」本身变成行程目的：15 度斜窗与半私密包厢针对的是成人系铁道旅行的安静与观景需求，而不是亲子打卡。去程餐厅列车配回程双层观光特急的双向排法具体到可预订层级，加上米其林监修菜单与订位时间，比泛泛推荐「伊势志摩值得去」更能直接照着排一天。</div><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-旅行-702"><a class="thumb" href="https://brutus.jp/post-526322/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">81</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 702</div><h3><a href="https://brutus.jp/post-526322/" target="_blank" rel="noopener">新しいカルチャーを育むブックカフェを教えて！：BRUTUS CITY JOURNAL</a></h3><div class="bline"><span class="bhead">四维 74</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 81</span></div><p>BRUTUS「CITY JOURNAL」向 12 个城市的通讯作者征集「培育新文化的书店咖啡馆」：北京单向街书店由记者许知远参与创办，在实体书店收缩期持续展店并办对谈活动，2023 年还在京郊山间开出融合户外与咖啡的大型店；此外收录纽约 McNally Jackson、巴黎女权与 LGBT+ 专题书店 Violette and Co（约 7500 册、15 座咖啡区）、巴塞罗那故意不提供 Wi-Fi 的 LA CENTRAL、首尔完全预约制无人运营的 Odd's book（1 小时 7000 韩元起）等。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+<article class="card" id="c-旅行-703"><div class="body"><div class="kick" style="color:#b45309"><span class="sc-inl">79</span>旅行 · 703</div><h3><a href="https://www.vogue.com.tw/article/行李箱-清潔-產品-方法" target="_blank" rel="noopener">「6大行李箱清潔保養攻略」清除托運條碼避免運送異常、降低病毒傳播風險、軟硬殼專屬清潔建議！秋冬新款推薦打造型格旅人</a></h3><div class="bline"><span class="bhead">四维 72</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 79</span></div><p>Vogue Taiwan 整理 6 大行李箱清洁保养攻略：重点包括清除托运条码以免后续运送异常、降低病毒传播风险，并按硬壳与软壳材质给出不同的清洁建议，文末附秋冬新款行李箱推荐。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-杂志">杂志<span>7 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://www.dazeddigital.com/life-culture/article/71552/1/the-lesbian-arm-wrestling-boom-gouine-de-fer-paris-lesben-wrestlen-arm-vienna?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=they-say-we-re-brawlers-inside-the-lesbian-arm-wrestling-boom" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-20.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://www.dazeddigital.com/life-culture/article/71552/1/the-lesbian-arm-wrestling-boom-gouine-de-fer-paris-lesben-wrestlen-arm-vienna?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=they-say-we-re-brawlers-inside-the-lesbian-arm-wrestling-boom" target="_blank" rel="noopener">‘They say we’re brawlers’: Inside the lesbian arm-wrestling boom</a></h3><p>Dazed 报道拉拉掰手腕（lesbian arm-wrestling）在欧美走红：从费城 Sapphic Struggle、巴黎 Gouine de Fer 到维也纳 Lesben Wrestlen Arm，酒吧吧台与野餐桌上举行比赛，伴随啤酒、Y2K 音乐、俯卧撑赛和临时纹身站，奖品不是奖杯而是成人用品与指甲剪。巴黎集体源于 2024 年为濒临关闭的拉拉酒吧 La Mutinerie 筹款而办，后来扩展到巴塞罗那、苏黎世乃至突尼斯；维也纳小组今年 9 月才成立，最近两场人数已让创办人惊讶。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://brutus.jp/post-545203/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-21.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://brutus.jp/post-545203/" target="_blank" rel="noopener">主役になるセーター「WARM ELEGANCE」</a></h3><p>BRUTUS「WARM ELEGANCE」专题列出本季四件能单独撑起整套造型的主角毛衣：普拉达亮粉色设得兰羊毛款（346,500 日元）在袖口加正式双折边；Junya Watanabe 以嵌花织出复古森林风景（110,000 日元）；Marni 的羊绒条纹配镂空编织与做旧（254,100 日元）；Maison Margiela 取 90 年代 Grunge 灵感，用拉毛羊驼毛与羊毛混纺做嵌花（275,000 日元）。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://brutus.jp/post-546520/" target="_blank" rel="noopener"><img src="../assets/issue/wubao/2026-12-27T1111-wb-22.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://brutus.jp/post-546520/" target="_blank" rel="noopener">「WELL-MADE」Vol.16〈LACOSTE〉バーシティジャケット</a></h3><p>BRUTUS「WELL-MADE」Vol.16 聚焦 LACOSTE 棒球夹克：栏目从创始人 René Lacoste 改写网球着装传统讲起，强调这件单品同时保有运动服的轻松与法式裁剪的体面，适合不想在随意与讲究之间二选一的成年人。</p><div class="src">BRUTUS.jp | ブルータスのウェブ · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">804</span><a href="https://www.vogue.com/slideshow/judi-dench-heavenly-old-images" target="_blank" rel="noopener">27 Heavenly Old Images of Stage and Screen Icon Judi Dench</a><span class="sc">72</span></li>
+<li class="row"><span class="no">805</span><a href="https://zhuchangsile.xyz/digger-brief-2026-12-26" target="_blank" rel="noopener">⛏️ 掘墓晚报 📰 · DJ Sammy B 逝世，Jane Remover 新单曲，Lost Bar 开业｜2026-12-26</a><span class="sc">72</span></li>
+<li class="row"><span class="no">806</span><a href="https://www.dazeddigital.com/beauty/article/71584/1/ranking-looksmaxxing-hacks-by-how-ridiculous-they-are-clavicular?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=rating-looksmaxxing-hacks-by-how-ridiculous-they-are" target="_blank" rel="noopener">Rating looksmaxxing hacks by how ridiculous they are</a><span class="sc">70</span></li>
+<li class="row"><span class="no">807</span><a href="https://www.dazeddigital.com/beauty/article/71581/1/so-you-want-to-smell-like-arsenal-midfielder-eberechi-eze-maison-crivelli?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=arsenal-midfielder-eberechi-eze-shares-his-fragrance-secrets" target="_blank" rel="noopener">Arsenal midfielder Eberechi Eze shares his fragrance secrets</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 三榜（总榜 + Python + TypeScript）查池 26 仓，6 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量或 HN 讨论证据，库龄校正与豁免逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">87</span>开源热议 · 901</div><h3><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">〔创建 369 天〕reverse-api-engineer：今日 +1380★ 总榜第 5，把任意网站逆向成类型化 API 客户端</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>369</b>天</span><span class="gain"><i>今日</i><b>+1380</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 84</span><span class="bp adj"><i>库龄 369 天（&gt;1 年）−5 + 总榜第 5／单日 +1380★ 双豁免改 +3</i><b>+3</b></span><span class="beq">= 87</span></div><p>kalil0321/reverse-api-engineer 用 agent 把任意网站逆向为带类型的 API 客户端，可配合 Claude Code、Codex、Cursor 与 OpenCode 使用，官网 reverseapi.dev，MIT 许可。仓库创建于 2025 年 12 月 23 日（369 天），累计约 13,036 star、1,195 fork，最近提交在 12 月 26 日；今天 GitHub Trending 总榜第 5、Python 榜第 4，单日 +1,380★。</p><div class="cmt"><b>💡 点评</b>今天的新动静是单日 +1,380★ 且进入总榜第 5，首次进 3 天池并满足「前 10 + 单日破千」双豁免，库龄减分改为 +3。它对应的是 vibe coding 之后很实际的一层需求：要把一个没有文档的站点接进自己的工具链，先得可靠地反推出接口 schema 与类型，而不是靠模型猜。13,036 star 与持续提交说明它已过了一时热度的阶段，但逆向生成的代码在鉴权与条款合规上仍须人工复核。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">85</span>开源热议 · 902</div><h3><a href="https://github.com/Aaryan1524/Visualize" target="_blank" rel="noopener">〔创建 46 天〕Visualize：HN 88 分／13 评论，一句话生成可校验、可练习的交互图解课</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>46</b>天</span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp adj"><i>库龄 46 天（≤90 天）</i><b>+5</b></span><span class="beq">= 85</span></div><p>Aaryan1524/Visualize 是一个开源 Agent Skill，把一句话请求变成可逐步操作的图解课：生成一张对照运行中模型校验过的图、一段讲解语音，以及让读者先预测再练习的交互流程；示例覆盖高涵道比涡扇发动机、Raptor、ASML EUV 光刻机与 Vera Rubin NVL72 等 WebGL 3D 剖切。仓库创建于 2026 年 11 月 11 日（46 天），12 月 26 日发布 v5.0.0，累计 3,133 star、350 fork，MIT 许可；相关帖子登上 Hacker News 首页，获 88 分／13 条讨论（https://news.ycombinator.com/item?id=51053961）。</p><div class="cmt"><b>💡 点评</b>今天的新动静是 12 月 26 日发布 v5.0.0 并登上 HN 首页（88 分／13 评论），46 天新仓按库龄 +5。它切的是「看懂」而不是「生成」：图要跟运行中的模型对照校验，读者还得先做预测再练习，这比让 AI 直接吐一份漂亮示意图更接近可验证的教学。课程可离线成单文件、画廊里的例子不装也能试，适合拿来当技术讲解与自学的样板。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">83</span>开源热议 · 903</div><h3><a href="https://github.com/yushui2022/Moltskin-Browser" target="_blank" rel="noopener">〔创建 63 天〕Moltskin-Browser：今日 +370★，面向 AI Agent 的开源指纹隔离浏览器</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>63</b>天</span><span class="gain"><i>今日</i><b>+370</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 78</span><span class="bp adj"><i>库龄 63 天（≤90 天）</i><b>+5</b></span><span class="beq">= 83</span></div><p>yushui2022/Moltskin-Browser 是基于打补丁 Chromium 的开源反检测指纹浏览器，提供隔离配置、代理与本地运行环境，面向 Claude、GPT/Codex、Antigravity 与 MCP 等 AI Agent，MIT 许可。仓库创建于 2026 年 10 月 25 日（63 天），累计 856 star、186 fork，最近提交在 12 月 26 日；今天登上 GitHub Python Trending，单日 +370★。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>2 个源失败：一个空标题的杂志源（culturedmag.com，HTTP 403，重试一次仍失败）；Harper's BAZAAR tw 握手超时，重试一次仍失败；其余 25 源正常，共 958 条。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。</p>
+<p>想看哪条，直接报三位编号（比如 101、晚 101），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 157 条、入选 81 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
