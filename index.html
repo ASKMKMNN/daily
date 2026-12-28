@@ -254,7 +254,7 @@
       <img src="assets/card-tuku.jpg" alt="个人图库封面">
       <div class="body">
         <h2>个人图库</h2>
-        <p>网盘图片收藏在线翻，试点 011 文件夹。</p>
+        <p>网盘图片收藏在线翻。</p>
         <span class="tag">试点 294 张</span>
       </div>
     </a>
@@ -390,6 +390,21 @@
         task.then(function (dest) { location.assign(dest); });
       });
     })(cards[i]);
+  }
+
+  // 个人图库：角标数量从图库站 count.json 取，失败保留原文字
+  var tukuCard = document.querySelector('a.card[href="https://gerentuku.pages.dev/"]');
+  var tukuTag = tukuCard && tukuCard.querySelector(".tag");
+  if (tukuTag) {
+    fetch("https://gerentuku.pages.dev/count.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function (j) {
+        var n = j && j.count;
+        if (n !== null && n !== undefined && n !== "" && isFinite(Number(n))) {
+          tukuTag.textContent = Number(n) + " 张";
+        }
+      })
+      .catch(function () {});
   }
 })();
 </script>
