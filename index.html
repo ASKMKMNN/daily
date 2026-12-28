@@ -93,6 +93,7 @@
   /* 卡片顺序会变，配图裁切按栏目锚定，不跟 nth-child 走（2026-12-10 调序） */
   .card[href="wanbao/"] img { object-position: center 84%; }
   .card[href="tujian/"] img { object-position: center 18%; }
+  .card[href="tuku/"] img { object-position: center 18%; }
   .card .body {
     position: absolute;
     left: 0;
@@ -197,7 +198,7 @@
     <img src="assets/hero.jpg" alt="英伟达 Rubin GPU 渲染图">
     <div class="hero-text">
       <h1>每日情报</h1>
-      <p>兴趣日报 · 每日博客 · 影视推荐 · <span data-private>图鉴 · </span>读书归档</p>
+      <p>兴趣日报 · 每日博客 · 影视推荐 · <span data-private>图鉴 · 图库 · </span>读书归档</p>
     </div>
   </div>
 
@@ -247,6 +248,14 @@
         <h2>读书摘录归档</h2>
         <p>读过的句子，都收在这里。</p>
         <span class="tag">12-08 更新</span>
+      </div>
+    </a>
+    <a class="card" href="tuku/" data-private>
+      <img src="assets/card-tuku.jpg" alt="个人图库封面">
+      <div class="body">
+        <h2>个人图库</h2>
+        <p>网盘图片收藏在线翻，试点 011 文件夹。</p>
+        <span class="tag">试点 294 张</span>
       </div>
     </a>
   </main>
