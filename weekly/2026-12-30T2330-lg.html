@@ -120,7 +120,7 @@ h1 .accent{color:var(--accent)}
   padding:14px 0 4px 20px;
   font-size:14.5px;color:var(--ink-soft);
 }
-.date-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .date{
   font-family:var(--mono);font-size:20px;font-weight:700;color:var(--accent);
   letter-spacing:.02em;
@@ -148,26 +148,28 @@ h1 .accent{color:var(--accent)}
 .tl figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
 .cal-btn{
   margin-left:auto;
-  font-size:15px;line-height:1;
-  padding:6px 10px;min-height:34px;
-  border:1px solid var(--accent);border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;padding:0;
+  border:none;border-radius:7px;
   background:transparent;color:var(--accent);
   cursor:pointer;flex-shrink:0;
 }
 .cal-btn:hover,.cal-btn:focus-visible{background:var(--accent-soft)}
 .cal-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cal-btn svg{width:13px;height:13px;display:block}
 
 .dislike-btn{
-  margin-left:8px;
-  font-size:15px;line-height:1;
-  padding:6px 10px;min-height:34px;
-  border:1px solid var(--line);border-radius:999px;
+  margin-left:2px;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;padding:0;
+  border:none;border-radius:7px;
   background:transparent;color:var(--ink-soft);
   cursor:pointer;flex-shrink:0;
 }
-.dislike-btn:hover,.dislike-btn:focus-visible{border-color:var(--accent);color:var(--accent)}
+.dislike-btn:hover,.dislike-btn:focus-visible{color:var(--accent)}
 .dislike-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.dislike-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dislike-btn.on{color:var(--accent)}
+.dislike-btn.on svg{stroke-width:2.4}
 .dislike-btn.push{margin-left:auto}
 
 .fb-section{padding:26px 0 10px;border-top:1px solid var(--line)}
@@ -189,17 +191,6 @@ h1 .accent{color:var(--accent)}
 .fb-btn:hover,.fb-btn:focus-visible{background:var(--accent-soft)}
 .fb-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fb-status{font-size:12.5px;color:var(--ink-soft)}
-
-.fb-pill{
-  position:fixed;right:16px;bottom:16px;z-index:60;display:none;
-  font-family:var(--mono);font-size:12.5px;
-  padding:10px 16px;min-height:44px;
-  border:1px solid var(--accent);border-radius:999px;
-  background:var(--accent);color:#fff;cursor:pointer;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);
-}
-.fb-pill.show{display:block}
-.fb-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .note{
   margin:36px 0 8px;padding:18px 18px 16px;
@@ -395,7 +386,7 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
   <div class="note">
     <h2>这份日历我替你盯着</h2>
     <p>每天中午前我会查一遍最新官宣和排期变化：新节点按日期插进这条轴，发生完的自动移出，日期待定的（比如 Meta VR Glasses）等官方定档了再排进去。TGA 2026 已收官：<b>年度游戏《GTA6》</b>，<b>《影之刃零》获最佳动作游戏</b>，继《黑神话》后再为国产游戏摘奖。《塞尔达传说》真人电影首支预告 12-22 已公开，内地仍 04-30 上映。<b>12-25《不完全燃烧》PC 技术性测试已开跑</b>（仅 Windows、删档保密，测试结束时间待官方通知），条目移出时间轴。《无限大》Steam 商店页 12-26 已上线、可加愿望单，12-27 官方公开「新启手册」并获 App Store Today 推荐。轴上下一个重点：<b>2027-01-07《洛奇英雄传：反抗命运》公测（上午，01-05 开预下载）</b>，其后 2027-01-15《无限大》全球公测、01-21《下一站青城》EA。待定区新信号：<b>米哈游《雨之城》</b>（原 Varsapura，12-23 定名+首支角色 Vlog，发售未定；9 月宣讲口径年底或有测试）。想调整盯的范围随时说。</p>
-    <p style="margin-top:8px">每条日期旁的 📅 会生成一个日历文件（.ics），下载后点开即可导入手机系统日历；日期待定的条目暂不提供。觉得哪条不感兴趣，点它旁边的 👎，选完到页面底部复制反馈发我即可。想让我直接帮你写进日历的节点，跟我说一声就行。</p>
+    <p style="margin-top:8px">每条日期旁的日历小图标会生成一个日历文件（.ics），下载后点开即可导入手机系统日历；日期待定的条目暂不提供。觉得哪条不感兴趣，点它旁边的划线眼睛小图标，选完到页面底部复制反馈发我即可。想让我直接帮你写进日历的节点，跟我说一声就行。</p>
   </div>
 
   <!-- 来源 -->
@@ -443,6 +434,8 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
       <li>12月30日更新（v53）：《千里之路》条目补背景——前身为《射雕》（武侠开放世界 MMO，2024-03 上线、2025-09 停运），更名后制作人来自字节跳动《JungoJam》；玩法大改，扮演女娲捏出的小泥人、乘卷轴游历山水、修复天柱补全山河图，社区猜测类《光遇》社交冒险玩法（游民星空 12-28）；测试资格走问卷招募+评论区激活码掉落，测试奖励为可永久保留至正式上线的外观，官网 qlzl.163.com 可预约，硬件要求 Android 12+/8GB 内存/骁龙 8 Gen 2 或天玑 9200 以上（网易官方招募公告 12-28）。《洛奇英雄传：反抗命运》公测分两阶段——01-07 10:00 至 01-12 09:59 公开测试，随后 01-12 16:00 至 01-14 15:59 技术测试（检服务器稳定性），无需报名（游侠网/IT之家 12-18/19 口径），与轴内既有日期一致，仅细化表述。《神鬼寓言4》Steam 商店页已上线（预购标准版 $69.99、135GB 存储要求），发售日 2027-02-23 维持不变。数码专项：本轮检索无值得报新品。追番档案核对无变化。导语与快照日期同步。</li>
       <li>12月30日更新（v54）：时间轴每条新增「不感兴趣」按钮——点中的条目会攒进页面底部的反馈框，一键复制后发到聊天里即可移出；选择暂存本机，反馈后自动清。导语与快照日期同步。</li>
       <li>12月30日晚更新（v55）：按用户反馈一次移出 11 条不感兴趣的条目（恶意不息 1.0、密特罗德专场直面会、千里之路首测、Fate/EXTRA Record、直到黎明2、神鬼寓言4、生化危机9 DLC+周年版、枪墓GORE、不义联盟3、仙剑四重制版、Squadron 42），以后不再报；「加日历」与「不感兴趣」按钮改为小图标（📅 / 👎），手机上一行放得下。</li>
+      <li>12月30日晚更新（v56）：按钮再改版——去掉彩色 emoji 和外圈，改为页面内嵌的线条图标（日历样式 = 加日历，划线眼睛 = 不感兴趣），随主题变色、不突兀；日期行改垂直居中，手机上一行放得下。</li>
+      <li>12月30日晚更新（v57）：按用户反馈——线条图标调小一号（图标 13px、按钮 28px），右下角悬浮提示整块移除；旧版本攒下的选择自动清空，不再常驻。</li>
       <li>页面为快照，整理时间 2026年12月30日，不代表之后的最新变化。默认深色主题（按用户深色偏好），右上角可切换。</li>
     </ul>
   </section>
@@ -451,10 +444,9 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
 </div>
 
 <!-- 不感兴趣反馈 -->
-<button type="button" class="fb-pill" id="fbPill">已选 <span id="fbPillN">0</span> 条 · 去底部复制</button>
 <section class="fb-section" id="fbSection">
   <h2>不感兴趣反馈</h2>
-  <p>时间轴每条日期旁有两个小图标：<b>📅</b> 把这条加进手机日历，<b>👎</b> 标记不感兴趣。点中的条目会攒在下面的框里，选完点「复制」，回聊天里粘贴发给我，我就把这些条目移出日历、以后也不再报同类。选择会留在页面上，慢慢攒也行。</p>
+  <p>时间轴每条日期旁有两个线条小图标：日历样式的是「加日历」，划掉眼睛样式的是「不感兴趣」。点中的条目会攒在下面的框里，选完点「复制」，回聊天里粘贴发给我，我就把这些条目移出日历、以后也不再报同类。选择会留在页面上，慢慢攒也行。</p>
   <div class="fb-box">
     <textarea id="fbText" readonly aria-label="反馈内容，可全选复制" placeholder="还没选任何条目。点时间轴上的「不感兴趣」，这里会自动生成反馈内容。"></textarea>
     <div class="fb-actions">
@@ -549,8 +541,9 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
     lines.push('END:VEVENT','END:VCALENDAR');
     return lines.join('\r\n');
   }
+  const CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
   document.querySelectorAll('.cal-btn').forEach(btn => {
-    btn.textContent = '📅';
+    btn.innerHTML = CAL_SVG;
     btn.setAttribute('aria-label', '加日历');
     btn.setAttribute('title', '加日历：' + (btn.dataset.calTitle || ''));
     btn.addEventListener('click', () => {
@@ -579,14 +572,22 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
 <script>
 (() => {
   const KEY = 'lg-dislike';
+  const VER_KEY = 'lg-dislike-ver';
+  const VER = 'v27';
   const items = [...document.querySelectorAll('.tl li[data-image-unit]')];
   let picked = [];
-  try { picked = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { picked = []; }
+  try {
+    if (localStorage.getItem(VER_KEY) !== VER) {
+      localStorage.removeItem(KEY);
+      localStorage.setItem(VER_KEY, VER);
+      picked = [];
+    } else {
+      picked = JSON.parse(localStorage.getItem(KEY) || '[]');
+    }
+  } catch(e) { picked = []; }
   if (!Array.isArray(picked)) picked = [];
   const text = document.getElementById('fbText');
   const status = document.getElementById('fbStatus');
-  const pill = document.getElementById('fbPill');
-  const pillN = document.getElementById('fbPillN');
 
   function titleOf(li){
     const h = li.querySelector('h3');
@@ -600,8 +601,6 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
     } else {
       text.value = '';
     }
-    pillN.textContent = picked.length;
-    pill.classList.toggle('show', picked.length > 0);
     status.textContent = '';
   }
   items.forEach(li => {
@@ -611,7 +610,7 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'dislike-btn' + (row.querySelector('.cal-btn') ? '' : ' push');
-    b.textContent = '👎';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
     b.setAttribute('aria-label', '不感兴趣：' + title);
     b.setAttribute('title', '不感兴趣：' + title);
     b.setAttribute('aria-pressed', picked.includes(title) ? 'true' : 'false');
@@ -643,7 +642,6 @@ footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink
     document.querySelectorAll('.dislike-btn.on').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
     render();
   });
-  pill.addEventListener('click', () => document.getElementById('fbSection').scrollIntoView({behavior:'smooth'}));
   render();
 })();
 </script>
