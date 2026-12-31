@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
 
   // 页面，以及阅读脚本等 .js：网络优先，拿不到才用缓存
-  if (req.mode === 'navigate' || isScript(url.pathname) || isLatest(url.pathname) || url.pathname === '/daily/watch/data.json') {
+  if (req.mode === 'navigate' || isScript(url.pathname) || isLatest(url.pathname)) {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       try {
