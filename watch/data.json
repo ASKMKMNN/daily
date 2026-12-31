@@ -14,7 +14,10 @@
       "credit": "S-GAME《影之刃零》官方截图（PlayStation Blog）",
       "imageSource": "https://blog.playstation.com/2023/05/24/phantom-blade-zero-a-new-beginning-in-a-long-journey/",
       "updated": "2026-12-31T14:15:44+08:00",
-      "event": null
+      "event": null,
+      "watchDates": [
+        { "date": "2027-01-05", "title": "杉果冬促结束" }
+      ]
     },
     {
       "id": "pico_space_pro_price",
@@ -44,7 +47,13 @@
       "credit": "Apple Mac mini 官方产品图",
       "imageSource": "https://www.apple.com.cn/mac-mini/",
       "updated": "2026-12-31T14:15:44+08:00",
-      "event": null
+      "event": null,
+      "watchDates": [
+        { "date": "2027-01-04", "title": "天猫年货节开售" },
+        { "date": "2027-01-12", "title": "京东年货节预热" },
+        { "date": "2027-01-14", "title": "京东开门红" },
+        { "date": "2027-02-12", "title": "年货节返场结束" }
+      ]
     },
     {
       "id": "lawrence_ku_live",
@@ -59,7 +68,10 @@
       "credit": "顾忠山 Lawrence Ku（网易云音乐艺人页）",
       "imageSource": "https://music.163.com/artist?id=34241",
       "updated": "2026-12-31T14:15:44+08:00",
-      "event": "2026-12-31"
+      "event": null,
+      "history": [
+        { "date": "2026-12-31", "title": "深圳跨年演出（留档）" }
+      ]
     },
     {
       "id": "claude_unsubscribe_wave",
@@ -74,7 +86,10 @@
       "credit": "Anthropic 官方 News 页头图",
       "imageSource": "https://www.anthropic.com/news",
       "updated": "2026-12-31T14:15:44+08:00",
-      "event": "2026-12-30"
+      "event": null,
+      "history": [
+        { "date": "2026-12-30", "title": "拟议集体诉讼正式提交" }
+      ]
     },
     {
       "id": "spring_festival_flights_nkg_dlc",
@@ -89,7 +104,12 @@
       "credit": "南京禄口国际机场官网首页图（停机坪与客机）",
       "imageSource": "https://www.njiairport.com",
       "updated": "2026-12-31T15:24:08+08:00",
-      "event": "2027-02-02"
+      "event": null,
+      "watchDates": [
+        { "date": "2027-02-02", "title": "去程晚班最低价（南京→大连）" },
+        { "date": "2027-02-03", "title": "去程晚班最低价（南京→大连）" },
+        { "date": "2027-02-15", "title": "返程 大连→南京" }
+      ]
     },
     {
       "id": "rain_city_version_approval",
@@ -104,7 +124,151 @@
       "credit": "《雨之城》官方 Vlog《（临时标题）纱雪的一天》画面（游民星空转载）",
       "imageSource": "https://www.gamersky.com/Item/2278271.aspx",
       "updated": "2026-12-31T15:24:08+08:00",
-      "event": "2026-12-30"
+      "event": null,
+      "milestones": [
+        { "date": "2026-12-30", "title": "获移动+客户端双端版号" }
+      ],
+      "pending": "发售日待定"
+    },
+    {
+      "id": "vindictus_defying_fate_obt",
+      "category": "游戏数码",
+      "title": "洛奇英雄传：反抗命运 · 双平台公测",
+      "summary": "Nexon UE5 动作新作，2027-01-07 上午开启 PC / PS5 双平台公测，持续至 01-12 上午；01-05 开放预下载，01-12 下午至 01-14 另有一轮技术测试，无需报名。",
+      "comment": "凯尔特神话黑暗奇幻 ARPG，硬核动作战斗对抗巨型 Boss，PC 与 PS5 支持跨平台联机；付费以外观+通行证为主，公测窗口就一周，想试别错过 01-05 预下载。",
+      "detail": "12-18 公测预告片官宣：2027-01-07 上午开启 PC（Steam/Nexon）/ PS5 双平台公测（此前 TGA 口径为 01-06，已修正），持续至 01-12 上午；01-12 下午 16:00 至 01-14 15:59 另有一轮技术测试（检服务器稳定性），均无需报名。1 月 5 日开放预下载（12-25 制作人专访口径）。6 名可操作角色含新角色赫克、诺克缇亚；12-26 总监专访：诺克缇亚优先登场、伊菲确定以法师身份登场，追加「团结」亲密度系统（单人可带 1 或 3 名伙伴），3 月封闭焦点小组测试打击感满意度 77%。",
+      "source": "Nexon 官方（游侠网/IT之家）",
+      "url": "https://vindictusdefyingfate.nexon.com/",
+      "image": "images/vindictus_kv.jpg",
+      "credit": "Nexon《洛奇英雄传：反抗命运》官方公测宣传图",
+      "imageSource": "https://vindictusdefyingfate.nexon.com/",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": null,
+      "milestones": [
+        { "date": "2027-01-05", "title": "开放预下载" },
+        { "date": "2027-01-07", "title": "PC / PS5 公测开启（至 01-12）" },
+        { "date": "2027-01-12", "title": "技术测试（至 01-14）" }
+      ]
+    },
+    {
+      "id": "ananta_global_launch",
+      "category": "游戏数码",
+      "title": "无限大（ANANTA）· 全球公测",
+      "summary": "网易雷火二次元都市开放世界 RPG，2027-01-15 10:00 全球全平台同步上线（PC/PS5/移动端），本体免费、放弃抽卡模式。",
+      "comment": "全球预约约 2700 万+，Steam 页 12-26 已上线可加愿望单，PC 版确认支持光追 + DLSS 4；上线前节点（预下载、预购）继续盯，届时顺带问你在哪个平台玩。",
+      "detail": "2027-01-15 10:00 全球全平台同步上线。12-08 发布 8 分钟终极实机并开启 PS5 全球预购（国服预购包 68 元）。12-27 官方公开「新启手册」：30+ 种休闲玩法（保龄球、载具定制等）与犬魔社、蓝猫物流等势力设定，角色立绘陆续公开，获 App Store Today 推荐。都市探索 + 功夫战斗 + 社媒粉丝系统，重霄地图以杭州、上海为灵感。",
+      "source": "网易《无限大》官方",
+      "url": "https://ananta.163.com/index.html",
+      "image": "images/ananta_kv.jpg",
+      "credit": "网易《无限大》官方主视觉",
+      "imageSource": "https://ananta.163.com/index.html",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": "2027-01-15T10:00:00+08:00"
+    },
+    {
+      "id": "qingcheng_ea_test",
+      "category": "游戏数码",
+      "title": "下一站青城 · EA 测试",
+      "summary": "开放世界国风神话单机，虚幻 5 引擎，「下一站」系列第三代，2027-01-21 开启 EA 测试。",
+      "comment": "官网称其为唯一类《上古卷轴 5》的国风单机；EA 测试资格与配置要求后续盯官方渠道。",
+      "source": "新浪游戏",
+      "url": "https://store.steampowered.com/app/3638680/",
+      "image": "images/qingcheng_steam.jpg",
+      "credit": "Steam《下一站青城》商店页头图",
+      "imageSource": "https://store.steampowered.com/app/3638680/",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": "2027-01-21"
+    },
+    {
+      "id": "kirby_world_beyond",
+      "category": "游戏数码",
+      "title": "星之卡比 跃然世界 · Switch 2 发售",
+      "summary": "HAL 研究所开发的卡比系列新作，2027-03-04 发售（Switch 2，数字版 69.99 美元 / 8980 日元），卡比主题 Joy-Con 2 同日发售。",
+      "comment": "3D 立体场景中自由探索，复制能力砍倒巨树、切开钢铁障碍；同捆与实体版渠道价格临近发售再比。",
+      "source": "任天堂官网",
+      "url": "https://www.nintendo.com/hk/topics/article/4x9TBHKwUtlAJta7isZPFx",
+      "image": "images/kirby_kv.jpg",
+      "credit": "任天堂《星之卡比 跃然世界》官方图",
+      "imageSource": "https://www.nintendo.com/hk/topics/article/4x9TBHKwUtlAJta7isZPFx",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": "2027-03-04"
+    },
+    {
+      "id": "megaman_dual_override",
+      "category": "游戏数码",
+      "title": "洛克人：双重超载 · 发售",
+      "summary": "卡普空《洛克人》系列新作，2027-04-23 发售（PS4/PS5/Xbox Series/Xbox One/Switch 系/PC），支持简体中文。",
+      "comment": "经典 2D 横版动作回归，双主角为洛克人与布鲁斯（TGS 访谈确认 ZERO 不同台）；新增「超载」与自定义芯片系统，12-17 起全平台预约开启。",
+      "detail": "12-18 发布第 3 弹宣传片，恰逢系列 39 周年。预约奖为「无头盔」外观 + 「原型辅助芯片」，官微 12-30 开奖。全平台预约已开启，发售前盯预购价格与限定版口径。",
+      "source": "卡普空官方（超能网）",
+      "url": "https://www.capcom-games.com/megaman/do/zh-hans/",
+      "image": "images/megaman_kv.jpg",
+      "credit": "卡普空《洛克人：双重超载》官方图",
+      "imageSource": "https://www.capcom-games.com/megaman/do/zh-hans/",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": "2027-04-23"
+    },
+    {
+      "id": "zelda_live_action_movie",
+      "category": "游戏数码",
+      "title": "塞尔达传说 · 真人电影上映",
+      "summary": "任天堂×索尼影业联手打造，韦斯·鲍尔执导，2027-04-30 中国内地/美国上映（法国/韩国 04-28、日本/中国香港 04-29）。",
+      "comment": "12-22 专场直面会公开首支正式预告，YouTube 24 小时播放近 4700 万；IMAX 特制拍摄，映前宣发节奏持续盯。",
+      "detail": "首支正式预告：海拉鲁草原/城堡/村落、卓拉领地、血月等场景亮相，林克绿色兜帽造型全程未开口；剧情为原创故事，围绕三角神力展开。演员：乌利·拉图基孚饰加侬多夫、迪辰·拉克曼饰英帕、山姆·尼尔饰海拉鲁国王罗姆、西蒙·赫尔伯格饰旅行商人特里；博·布拉加森饰塞尔达、本杰明·埃文·安斯沃思饰林克。任天堂承担过半制作费，索尼全球发行。",
+      "source": "腾讯新闻（3DM/新浪多源）",
+      "url": "https://news.qq.com/rain/a/20261227A0FC1A00",
+      "image": "images/zelda_movie.jpg",
+      "credit": "《塞尔达传说》真人电影官方海报（腾讯新闻转载）",
+      "imageSource": "https://news.qq.com/rain/a/20261227A0FC1A00",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": "2027-04-30"
+    },
+    {
+      "id": "meta_vr_glasses_2027",
+      "category": "游戏数码",
+      "title": "Meta VR Glasses",
+      "summary": "Meta 2026 年 9 月 Connect 大会发布，官方定价 $1299.99（约 8739 元），计划 2027 年春季上市，具体日期未定档。",
+      "comment": "分体式设计：眼镜本体约 100g + 外置计算盒，5K Micro-OLED，骁龙 Reality Elite 平台；定档信号一出即更新。",
+      "source": "Meta 官方",
+      "url": "https://www.meta.com/",
+      "image": "images/meta_vr_kv.jpg",
+      "credit": "Meta VR Glasses 官方渲染图",
+      "imageSource": "https://www.meta.com/",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": null,
+      "pending": "2027 年春季上市，具体日期未定档"
+    },
+    {
+      "id": "armored_core_prisoners_vigil",
+      "category": "游戏数码",
+      "title": "装甲核心：囚徒守夜",
+      "summary": "TGA 2026 压轴官宣的 FromSoftware 新作，万代南梦宫发行，2027 年内发售（PS5 / Xbox Series / PC Steam），具体日期未定。",
+      "comment": "系列 30 周年纪念作、体量为系列最大：以 AC6 机甲动作为基础，内战国度与人造太阳全新世界观；新「远程僚机系统」支持双人合作与跨平台联机，FS 社首款跨平台作品。",
+      "detail": "新武器「枪械砍刀」亮相。12-16 游民晨报补充：任务数超 AC6、可中途更换机体、高难度 Boss 保留。定档信号一出即更新。",
+      "source": "游民星空",
+      "url": "https://www.gamersky.com/news/202612/2265684.shtml",
+      "image": "images/armored_core_kv.jpg",
+      "credit": "FromSoftware《装甲核心：囚徒守夜》官宣图（游民星空转载）",
+      "imageSource": "https://www.gamersky.com/news/202612/2265684.shtml",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": null,
+      "pending": "2027 年内发售，具体日期未定"
+    },
+    {
+      "id": "burn_nor_blaze_test",
+      "category": "游戏数码",
+      "title": "不完全燃烧（Burn Nor Blaze）",
+      "summary": "库洛自研首款多人动作游戏，12-25 PC 技术性测试开跑（仅 Windows、删档保密、需签 NDA），正式发售未公布。",
+      "comment": "12-28 媒体试玩报道确认不做角色扭蛋（角色免费获取，商业化在外观），共享世界+小队副本+任务三层框架；测试结束时间待官方通知，有消息顺带报。",
+      "detail": "12-03 全球首曝 PV 并开启 PC 技术性测试招募（12-20 23:59 截止、12-23 前通知资格），最低配置 RTX 2070 / 16GB。12-27 技术测实机流出：四人共斗、预约破百万，官方称「很快更大规模公测」。主创承认镜头/特效/手感仍有毛刺。",
+      "source": "库洛游戏官方",
+      "url": "https://bnb.kurogames.com/",
+      "image": "images/burn_nor_blaze_kv.webp",
+      "credit": "库洛《不完全燃烧》官网主视觉",
+      "imageSource": "https://bnb.kurogames.com/",
+      "updated": "2026-12-31T20:16:00+08:00",
+      "event": null,
+      "pending": "PC 技术性测试进行中，正式发售未公布"
     }
   ]
 }
