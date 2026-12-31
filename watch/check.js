@@ -4,12 +4,17 @@ function validWatchDate(s){
 }
 function validate(d,now=Date.now()){
  if(!d||d.version!==1||!Array.isArray(d.items))throw Error("需要 version:1 和 items 数组");
- const ids=new Set(),url=s=>{try{let u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}};
+ const titles=new Set(),ids=new Set(),url=s=>{try{let u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}};
  const bad=(x,k)=>{throw Error((x?.id||'item')+' / '+k)};
  for(const x of d.items){
  if(!x||typeof x!=='object')bad(x,'item');
  for(let k of ['id','category','title','summary','comment','source','url','image','credit','imageSource','updated'])if(typeof x[k]!=='string'||!x[k].trim())bad(x,k);
  if(!/^[a-z0-9_-]{1,70}$/.test(x.id)||ids.has(x.id))bad(x,'id');ids.add(x.id);
+ const canonical=x.title.normalize('NFKC').toLowerCase().replace(/[\s·:：]/g,'');
+ if(titles.has(canonical))bad(x,'标题重复，请合并事件');titles.add(canonical);
+ if(/机票|航班|航线|出行日期|个人行程|去程|返程|flight[s_]|目标价|个人预算|提醒线|静默盯价|内部口径|破线|心理价|出手时点|你的预算|你在哪个|[?&](?:access_token|token|signature|auth|session|x-amz-signature)=/i.test(JSON.stringify(x)))bad(x,'请移除私人条件或敏感链接');
+ if(x.event&&Array.isArray(x.milestones)&&!x.milestones.some(m=>m?.date===x.event))bad(x,'旧档期冲突');
+ if(x.watchDates?.length&&!priceOnly(x))bad(x,'普通项目请用 milestones');
  for(let k of ['url','imageSource'])if(!url(x[k]))bad(x,k);
  if(!url(x.image)&&!/^images\/[a-zA-Z0-9_-]+\.(webp|png|jpe?g)$/.test(x.image))bad(x,'image');
  if(x.detail!=null&&typeof x.detail!=='string')bad(x,'detail');
@@ -56,4 +61,3 @@ if(typeof module!=='undefined'&&require.main===module){
  for(let x of d.items)if(x.image.startsWith('images/')&&!fs.existsSync(p.join(p.dirname(file),x.image)))throw Error(x.id+' missing image');
  console.log('OK',d.items.length)
 }
-

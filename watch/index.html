@@ -388,13 +388,23 @@ dialog textarea{width:100%;margin:15px 0;padding:12px;font:14px var(--body);colo
 .ongoing summary span,.ongoing summary time{grid-column:2}
 .ongoing summary span:empty{display:none}
 }
+</style><style>
+.changes{margin:14px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--stripe);padding:12px 16px}
+.changes summary{cursor:pointer;color:var(--accent);font-size:14px}
+.changes button{display:grid;text-align:left;width:100%;gap:4px;padding:11px 0;border-top:1px solid var(--line);margin-top:8px;white-space:normal}
+.changes button span{font-size:13px;color:var(--ink-soft)}
+#news .band li.brief{align-self:start;min-height:0;border-left:2px solid var(--accent);padding:8px 16px;margin-block:8px}
+#news li:focus{outline:2px solid var(--accent);outline-offset:-2px}
+#news .brief h3{font-size:18px;margin:4px 0}
+#news .brief p{font-size:14px;margin:4px 0}
+#news .brief .date-row{padding-top:8px}
 </style></head><body><main>
 <nav><a href="../">Daily.</a> / <b>关注动态</b><button id="feedback">反馈 <sup id="sum"></sup></button><button class="theme-btn" id="themeBtn">浅色</button></nav>
 <section class="mast"><div class="flex"><h1 id="heading">今天的关注</h1><button id="reload">刷新 ↻</button></div><p id="line" aria-live="polite">正在读取…</p><div id="err"></div></section>
 <div id="layout"><aside id="track"><div id="rail" aria-label="时间轴"></div></aside><div id="news"></div></div></main>
 <dialog id="feedbackBox"><div class="flex">反馈清单<button onclick="this.closest('dialog').close()">关闭</button></div>NG 表示不感兴趣。「详细」中可以选择继续深挖。选择仅存在本机，复制后发到 ChatGPT 的 Watch 对话。<textarea id="feed" readonly rows="7"></textarea><button id="copy">复制</button> <button id="clear">清空</button> <span id="message"></span></dialog>
 <dialog id="cal"><form><div class="flex"><b id="calTitle"></b><button type="button" onclick="this.closest('dialog').close()">关闭</button></div><p id="calInfo"></p><input required type="date" id="date" aria-label="日期"> <input type="time" id="time" aria-label="北京时间"><p>时间按北京时间，留空为全天。下载后请在日历中导入。</p><br><button>下载 .ics</button></form></dialog>
-<script src="check.js?v=timeline4"></script><script>
+<script src="check.js?v=public5"></script><script>
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,c,p,t)=>{let n=document.createElement(tag);n.className=c;p.append(n);if(t)n.textContent=t;return n};
 function load(k){try{return localStorage.getItem('daily_watch_'+k)}catch{}}
@@ -402,6 +412,7 @@ function save(k,v){try{localStorage.setItem('daily_watch_'+k,v)}catch{}}
 function theme(light){document.documentElement.className=light?'light':'dark';$('#themeBtn').textContent=light?'深色':'浅色'}
 theme(load('theme')==='light');$('#themeBtn').onclick=()=>{const l=!document.documentElement.classList.contains('light');theme(l);save('theme',l?'light':'dark')};
 const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+try{localStorage.removeItem('daily_watch_last')}catch{}
 let choices=new Map(),rows=[],day='',current;
 try{choices=new Map(JSON.parse(load('choices')||'[]'))}catch{}
 function sync(){
@@ -421,13 +432,24 @@ $('#cal form').onsubmit=e=>{
  e.preventDefault();let x=current,d=$('#date').value,t=$('#time').value;
  const fmt=n=>new Date(n).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',esc=s=>s.replace(/\\/g,'\\\\').replace(/\r?\n|\r/g,'\\n').replace(/[,;]/g,'\\$&');
  const start=t?Date.parse(d+'T'+t+':00+08:00'):Date.parse(d);
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daily//Watch//ZH','BEGIN:VEVENT','UID:'+x.id+'-'+(x.slot||0)+'-'+start+'@daily.watch','DTSTAMP:'+fmt(Date.now()),t?'DTSTART:'+fmt(start):'DTSTART;VALUE=DATE:'+d.replaceAll('-',''),t?'DTEND:'+fmt(start+3600000):'DTEND;VALUE=DATE:'+fmt(start+86400000).slice(0,8),'SUMMARY:'+esc((x.event?'':'回看 · ')+x.title),'DESCRIPTION:'+esc(x.summary+'\n'+x.url),'END:VEVENT','END:VCALENDAR',''];
- const a=el('a','',document.body);a.download=x.id+'.ics';a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('#cal').close()
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daily//Watch//ZH','BEGIN:VEVENT','UID:'+x.id+'-'+(x.slot||0)+'-'+start+'@daily.watch','DTSTAMP:'+fmt(Date.now()),t?'DTSTART:'+fmt(start):'DTSTART;VALUE=DATE:'+d.replaceAll('-',''),t?'DTEND:'+fmt(start+3600000):'DTEND;VALUE=DATE:'+fmt(start+86400000).slice(0,8),'SUMMARY:'+esc((x.event?'':'回看 · ')+x.title),'DESCRIPTION:'+esc(x.url),'END:VEVENT','END:VCALENDAR',''];
+ const a=el('a','',document.body);a.download='watch-'+d+'.ics';a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('#cal').close()
 }
 function link(p,t,u){const a=el('a','',p,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
 function card(p,x){
- const li=el('li',x.brief?'brief':'',p),fig=el('figure','',li),img=el('img','',fig);
- img.alt=x.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>fig.remove();if(!x.brief)img.src=x.image;else fig.hidden=true;
+ const li=el('li',x.brief?'brief':'',p);
+ if(x.brief){
+  el('div','when',li,x.event?.slice(11,16)||x.label);
+  el('h3','',li,x.title);
+  if(x.nodeText)el('p','',li,x.nodeText);
+  const bar=el('div','date-row',li);link(bar,x.source,x.url);
+  el('button','',bar,'查看主卡').onclick=()=>jump(x.id);
+  el('button','',bar,'加日历').onclick=()=>calendar(x);
+  return
+ }
+ li.id='subject-'+x.id;li.tabIndex=-1;
+ const fig=el('figure','',li),img=el('img','',fig);
+ img.alt=x.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>fig.remove();img.src=x.image;
  link(el('figcaption','',fig),x.credit,x.imageSource);
  let fresh=x.updated.startsWith(day),dt=x.updated.slice(0,16).replace('T',' ');
  const when=el('div','when',li);el('span',fresh?'fresh':'',when,(fresh?'今天 '+dt.slice(-5):dt)+' 更新');
@@ -442,7 +464,7 @@ function card(p,x){
  const f=el('div','date-row',li);link(f,x.source,x.url);
  flag(x,'ng',el('button','',f,'NG'));const b=el('button','',f,'详细');el('button','',f,'加日历').onclick=()=>calendar(x);
  const more=el('div','detail',li);more.hidden=true;b.setAttribute('aria-expanded','false');b.onclick=()=>{more.hidden=!more.hidden;b.textContent=more.hidden?'详细':'收起';b.setAttribute('aria-expanded',!more.hidden)};
- if(x.brief)el('p','',more,x.summary);
+ if(x.nodeText&&x.summary!==x.nodeText)el('p','',more,x.nodeText);
  el('p','',more,x.detail||'详见原始报道。');link(more,'原文 ↗',x.url);flag(x,'more',el('button','',more,'继续深挖'))
 }
 let sections=[];
@@ -465,41 +487,56 @@ function watchRank(name){
  if(name==='价格观察')return watchOrder.length;
  return i<0?watchOrder.length-1:i;
 }
-// An update and its scheduled occurrence are independent. Never infer dates from prose.
+// One full card per subject. Other dates carry only their own action and source.
 function agenda(ordered,day){
  const groups=new Map([[day,[]]]);
- function add(d,x){
-  if(!groups.has(d))groups.set(d,[]);
-  groups.get(d).push(x);
- }
+ function add(d,x){if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x)}
  for(const x of ordered){
-  const fresh=x.updated.startsWith(day), price=priceOnly(x);
-  const nodes=price?(x.watchDates||[]):(x.milestones??(x.event?[{date:x.event,title:''}]:[]));
-  const active=nodes.filter(m=>m.date.slice(0,10)>=day).sort((a,b)=>a.date.localeCompare(b.date));
-  const due=active.some(m=>m.date.startsWith(day));
+  const price=priceOnly(x),fresh=x.updated.startsWith(day);
+  const dates=price?(x.watchDates||[]):(x.milestones??(x.event?[{date:x.event,title:''}]:[]));
+  const nodes=dates.filter(m=>!price||m.date.slice(0,10)>=day).slice().sort((a,b)=>a.date.localeCompare(b.date));
   const pending=!price&&x.pending;
-  const ongoing=price||(!nodes.length&&!pending&&!x.history?.length);
-  const showMain=!due&&(fresh||ongoing);
-  if(showMain)add(day,{...x,event:null,main:true,quiet:!fresh,
-    label:price?'持续盯价':fresh?'今日更新':'持续关注'});
-  if(pending)add('pending',{...x,event:null,main:true,label:pending,brief:showMain});
-  const seen=new Set();
   const history=price?[]:(x.history||[]);
+  const due=nodes.find(m=>m.date.startsWith(day));
+  const next=nodes.find(m=>m.date.slice(0,10)>day);
+  const ongoing=price||(!pending&&!nodes.length&&!history.length);
+  const anchor=due||(!ongoing&&(next||(!pending&&!fresh&&(nodes.at(-1)||history.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1)))));
+  const base={...x,event:null,main:true};
+  if(!anchor&&!pending)add(day,{...base,quiet:!fresh,label:price?'持续盯价':fresh?'今日更新':'持续关注'});
+  if(pending)add('pending',{...base,main:!anchor,brief:!!anchor,label:pending});
+  const seen=new Set();
   nodes.concat(history).forEach((m,i)=>{
-   const d=m.date.slice(0,10),key=m.date+'|'+m.title;
-   if(seen.has(key)||price&&d<day)return;
+   const d=m.date.slice(0,10),key=m.date+'|'+m.title.trim();
+   if(seen.has(key))return;
    seen.add(key);
-   const past=d<day||i>=nodes.length;
+   const past=d<day||i>=nodes.length,main=m===anchor;
    const title=m.title&&!x.title.endsWith(m.title)?x.title+' · '+m.title:x.title;
-   const brief=!m.summary&&(showMain||pending||nodes.length>1)&&d!==day;
-   add(d,{...x,title,baseTitle:x.title,summary:m.summary||x.summary,
-    comment:m.comment||(m.summary?'':x.comment),detail:m.detail||x.detail,
+   const update=main&&fresh&&!due;
+   add(d,{...x,title,baseTitle:x.title,summary:update?x.summary:(m.summary||x.summary),
+    comment:update?x.comment:(m.comment||x.comment),detail:m.detail||x.detail,
+    nodeText:m.summary&&m.summary!==x.summary?m.summary:'',
     source:m.source||(m.url?'节点出处':x.source),url:m.url||x.url,slot:i+1,event:past?null:m.date,
-    main:!past&&m===active[0]&&!showMain&&!pending,brief,
-    label:i>=nodes.length?'历史更新':d===day?'今天发生':past?'历史事件':price?'关键日程':'已定档'});
+    main,brief:!main,label:i>=nodes.length?'历史更新':d===day?'今天发生':past?'历史事件':price?'关键日程':'已定档'});
   });
  }
  return groups
+}
+function jump(id){
+ const target=document.getElementById('subject-'+id);
+ if(!target)return;
+ const details=target.closest('details');if(details)details.open=true;
+ target.scrollIntoView({block:'center',inline:'nearest'});
+ target.focus({preventScroll:true});
+}
+function quickLinks(s,items){
+ if(!items.length)return;
+ const box=el('details','changes',s);
+ el('summary','',box,'今日更新中另有 '+items.length+' 项已列入档期或待定');
+ for(const x of items){
+  const b=el('button','',box);
+  el('strong','',b,x.title);el('span','',b,x.summary.split(/[。；]/)[0]);
+  b.onclick=()=>jump(x.id);
+ }
 }
 function render(){
  day=today();const rail=$('#rail'),news=$('#news');rail.replaceChildren();news.replaceChildren();sections=[];
@@ -508,6 +545,7 @@ function render(){
  const fresh=ordered.filter(x=>x.updated.startsWith(day));
  $('#heading').textContent=day.slice(5).replace('-',' / ')+'　今天的关注';
  const groups=agenda(ordered,day),now=groups.get(day);
+ const otherUpdates=fresh.filter(x=>!now.some(y=>y.id===x.id));
  const patrolled=ordered.filter(x=>x.checked&&x.checked.startsWith(day)).length;
  $('#line').textContent='今日更新 '+fresh.length+' 项　今日事件 '+now.filter(x=>x.event).length+' 个　持续盯价 '+ordered.filter(priceOnly).length+' 项　今日已查 '+patrolled+' 项';
  const future=[...groups].filter(([k])=>k!=='pending'&&k>day).flatMap(([,v])=>v);
@@ -517,6 +555,7 @@ function render(){
  for(const d of dates){
  const s=el('section','day',news),b=el('button','',rail,d===day?'今天':d==='pending'?'待定':d.slice(5).replace('-','.'));b.title=d==='pending'?'待定':d;sections.push([s,b]);b.onclick=()=>d===day?window.scrollTo(0,0):s.scrollIntoView();
  const all=groups.get(d),quiet=all.filter(x=>x.quiet),items=all.filter(x=>!x.quiet);
+ if(d===day)quickLinks(s,otherUpdates);
  if(d===day&&quiet.length){
   const box=el('div','ongoing',s);
   el('h3','',box,'持续关注');
@@ -526,12 +565,10 @@ function render(){
    const checked=x.checked?.startsWith(day);
    el('span',checked?'nochange':'',head,checked?'今日无更新':'');
    el('time','',head,'上次更新 '+x.updated.slice(0,10));
-   row.ontoggle=()=>{if(row.open&&!row.querySelector('ul')){
-    const list=el('ul','tl single',el('div','band',row));list.style.setProperty('--cols',1);card(list,x);sync()
-   }};
+   const list=el('ul','tl single',el('div','band',row));list.style.setProperty('--cols',1);card(list,x);
   }
  }
- if(!items.length&&quiet.length)continue;
+ if(!items.length&&(quiet.length||d===day&&otherUpdates.length))continue;
  if(!items.length){const empty=el('div','',s,rows.length?'今天暂无新稿':'等待首批关注动态');empty.id='empty';el('small','',empty,rows.length?'往下查看其他日期的安排和历史。':'有新进展时，图片、出处和点评会出现在这里。');continue}
  if(d!==day)el('h3','dateTitle',s,d==='pending'?'待定':(d>day?'未来 · ':'历史 · ')+d);
  for(const g of new Set(items.map(x=>x.category))){
@@ -548,10 +585,10 @@ async function refresh(){
  try{
  const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);
  const d=validate(await r.json());let sig=JSON.stringify(d);
- if(signature!==sig||day!==today()){rows=d.items;signature=sig;render();save('last',sig)}
+ if(signature!==sig||day!==today()){rows=d.items;signature=sig;render();save('public5',sig)}
  $('#err').textContent=''
  }catch(e){
- console.error(e);if(!signature){try{const d=validate(JSON.parse(load('last')));rows=d.items;signature=JSON.stringify(d);render()}catch{$('#line').textContent='数据暂时不可用'}}else if(day!==today())render();
+ console.error(e);if(!signature){try{const d=validate(JSON.parse(load('public5')));rows=d.items;signature=JSON.stringify(d);render()}catch{$('#line').textContent='数据暂时不可用'}}else if(day!==today())render();
  $('#err').textContent=signature?'刷新失败，显示上一次内容。':'请稍后刷新。'
  }finally{busy=false}
 }
@@ -559,4 +596,3 @@ window.addEventListener('scroll',follow,{passive:true});$('#reload').onclick=ref
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(()=>{if(!document.hidden&&day!==today())refresh()},30000);
 setInterval(()=>{if(!document.hidden)refresh()},300000);refresh()
 </script></body></html>
-
