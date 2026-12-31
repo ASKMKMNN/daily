@@ -1,1 +1,80 @@
-{"version":1,"items":[]}
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "phantom_blade_zero_ps5_physical",
+      "category": "游戏动态",
+      "title": "《影之刃零》PS5 实体光盘版定档 2027，具体日期未公布",
+      "summary": "数字版 2026-10-29 已发售（国区标准版 268 元）；官方确认 PS5 实体光盘版 2027 年推出、含真光盘而非兑换码；实体收藏版 1199 元限量 2 万套首批售罄。",
+      "comment": "数字版已可玩，实体版等 2027 定档再盯预购；收藏版二手溢价约 47%，不建议加价追。",
+      "detail": "数字版国区标准 268 元/豪华 328 元，Steam 冬促未参加，当前确定低价为杉果券后 258 元（冬促至 2027-01-05）。实体版三档：标准版预计 59.99 美元、豪华版预计 69.99 美元（含数字设定集/原声带/两套皮肤）、终极版含收藏级 SteelBook 钢书（价格未公布）。实体收藏版 1199 元（含 WeGame 数字豪华兑换码）全球限量 20000 套，首批售罄，第二批预计最晚 2026-12-31 前发出；第三方市场成交均价约 1765 元、较原价涨约 47%，属二手行情非官方进展。",
+      "source": "新浪科技（PChome 报道）",
+      "url": "https://tech.sina.cn/2026-10-26/detail-iniwqarp9245437.d.html",
+      "image": "images/phantom_blade_zero.jpg",
+      "credit": "S-GAME《影之刃零》官方截图（PlayStation Blog）",
+      "imageSource": "https://blog.playstation.com/2023/05/24/phantom-blade-zero-a-new-beginning-in-a-long-journey/",
+      "updated": "2026-12-31T14:15:44+08:00",
+      "event": null
+    },
+    {
+      "id": "pico_space_pro_price",
+      "category": "价格观察",
+      "title": "PICO Space Pro 256GB：15999 元原价无促销，距目标价仍远",
+      "summary": "256GB 官方价 15999 元（首销价 13499 已于 12-06 结束），各渠道仍原价预售、无促销；闲鱼二手挂牌 16000 元以上。",
+      "comment": "存储涨价周期下春节前难有实质促销，向 12000 元靠拢的窗口更可能在 2027 下半年，继续静默盯价。",
+      "detail": "12-02 发布，256GB 官方价 15999、512GB 17499（首销价已结束）、企业版 24999。12-22 核查各渠道仍 15999 起、无促销，部分渠道发货排期至 12-31。国补路径走不通：VR 头显不在常见补贴品类，即使适用单件上限 500 元也远达不到目标。存储超级周期下 2026 年 DRAM/NAND 合约价大幅上涨，机构预测 2027 上半年见顶、NAND 先回落。",
+      "source": "gltfs（PICO 官方资料）",
+      "url": "https://www.gltfs.com/articles/2128610437961400322/pico-space-pro-mr-vr-400322",
+      "image": "images/pico_space_pro.webp",
+      "credit": "PICO Space Pro 发布会官方图",
+      "imageSource": "https://www.gltfs.com/articles/2128610437961400322/pico-space-pro-mr-vr-400322",
+      "updated": "2026-12-31T14:15:44+08:00",
+      "event": null
+    },
+    {
+      "id": "mac_entry_price_watch",
+      "category": "价格观察",
+      "title": "Mac 入门款盯价：2027 国补退出，三条提醒线降为记录口径",
+      "summary": "发改委、财政部 12-29 发文明确电脑等数码产品 2027 年调出全国统一补贴目录，现行口径 12-31 到期；已核实最低价：mini M6 4816、M4 3484.15、Air 13 7181.65 元。",
+      "comment": "国补退出后破线只能靠平台自主让利，年货节（京东 1-12 预热、天猫 1-04 开售）重点看百亿补贴与厂商换新，旧提醒线不再触发。",
+      "detail": "盯三款：Mac mini M6 16G/256G、Mac mini M4 16G/256G（2026-05-02 全球停产的清仓配置，货源只减不增，「等更低」的主要风险是无货）、MacBook Air 13 M5 16G/512G。M4 12 月双源破线口径 3399-3407.65 元（天猫/拼多多，配置待核）；M6 京东 12-12 首次直降 500 至 6499（实付 5326.54）；Air 拼多多 6949/6699 口径待核。2027 年货节档期：京东预热 1-12、开门红 1-14、返场至 2-12；天猫 1-01 付定、1-04 开售。",
+      "source": "腾讯新闻",
+      "url": "https://news.qq.com/rain/a/20261230A0HJB000",
+      "image": "images/mac_mini.jpg",
+      "credit": "Apple Mac mini 官方产品图",
+      "imageSource": "https://www.apple.com.cn/mac-mini/",
+      "updated": "2026-12-31T14:15:44+08:00",
+      "event": null
+    },
+    {
+      "id": "lawrence_ku_live",
+      "category": "演出动态",
+      "title": "顾忠山：暂无上海/南京新场次，12-31 深圳跨年场在即",
+      "summary": "上海 JZ Club 跨年迎新系列（12-28 至 1-03）阵容无顾忠山；12-31 深圳 BASE 数字艺术中心 SendOff 跨年派对其三重奏新年限定阵容登台；新专辑《Pocket People》仍在宣传期。",
+      "comment": "南京 1701 LiveHouse 是其巡演固定落点（今年 5-27 南京站），上海场次高铁可达；眼下没有可补的现场，等下一轮官宣再动。",
+      "detail": "12-29 巡检无上海/南京新官宣或开票，无《Pocket People》巡演新官宣。11 月底曾与丹麦乐手 Martin Schack、Janus Templeton 在上海 JZ Club 合作，12-23 发「顾忠山丹麦三重奏」圣诞视频，合作或延续。另有 1-02 广州阿那亚九龙湖跨年派对《怡见如顾》顾忠山&黄健怡二重奏（免费观演需入园券）。",
+      "source": "LawrenceKu顾忠山 微博",
+      "url": "https://m.weibo.cn/u/2340098495",
+      "image": "images/lawrence_ku.jpg",
+      "credit": "顾忠山 Lawrence Ku（网易云音乐艺人页）",
+      "imageSource": "https://music.163.com/artist?id=34241",
+      "updated": "2026-12-31T14:15:44+08:00",
+      "event": "2026-12-31"
+    },
+    {
+      "id": "claude_unsubscribe_wave",
+      "category": "行业动态",
+      "title": "Claude 退订潮：集体诉讼正式提交，退订账本跳升至 402 条",
+      "summary": "律所 Hall Attorneys 与 Cutter Law 12-30 向加州北区联邦法院递交拟议集体诉讼（Boswell et al. v. Anthropic，案号 3:26-cv-17205）；社区自报退订 402 条、年化约 32.9 万美元（12-30 口径）。",
+      "comment": "热度持续升温：诉讼立案、指纹组件曝光面扩大、央视与金融时报先后定调；但 Anthropic 已上市、资本市场暂时免疫，重点盯官方政策回撤信号。",
+      "detail": "事件源于 Anthropic 2026-12-18 官宣限制外部预训练研究。12-30 披露 Claude Desktop 20.3155.2 稳定版（宣称已移除 Umber Finch）仍内置 Sift 与 Glistening Summit 两套设备指纹机制，数据是否上传未证实。MITNC 采用量升至 17908 仓库、4544 名开发者（12-29）。Anthropic 2026-11-19 纳斯达克上市，12 月市值一度突破 2 万亿美元。",
+      "source": "新浪财经（财闻）",
+      "url": "https://finance.sina.com.cn/stock/t/2026-12-31/doc-inkfytcq0380705.shtml",
+      "image": "images/anthropic_claude.jpg",
+      "credit": "Anthropic 官方 News 页头图",
+      "imageSource": "https://www.anthropic.com/news",
+      "updated": "2026-12-31T14:15:44+08:00",
+      "event": "2026-12-30"
+    }
+  ]
+}
