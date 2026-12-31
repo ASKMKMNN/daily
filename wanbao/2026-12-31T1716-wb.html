@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣晚报 · 2026.12.31</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣晚报</div><div class="meta"><b>入选 48 / 86</b><br><b>2026.12.31　周四</b><br>晚报 · 卡片 23 张 · 9 个主题 · 特别关注 有更新</div></div>
+<p class="note">兴趣晚报 · 2026.12.31。今天入选 48 条 / 9 个主题，本场够 84 分的有 9 条，无破百。最值得先看的三件：① 京广线新增火车票预约购票服务（80×1.1＝88）；② SpaceX 已有超 120 万块 Blackwell GPU 投入运行，Colossus 2 算力居全球第一（86）；③ 长光辰芯 5200 万像素 M43 传感器与 IATA 充电宝新规同为 84 分。特别关注出卡 1 条：模思智能 Mossdive「纸飞机」正式发布并开放 Mac 内测（82×1.15＝94），建议读其官方授权长文里的跨应用演示；另有 ArchDaily 2026 年 27 个历史性建筑项目回顾值得读长文。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>14</b></a>
+<a href="#t-数码消费">数码消费<b>15</b></a>
+<a href="#t-国际时尚">国际时尚<b>5</b></a>
+<a href="#t-建筑与设计">建筑与设计<b>1</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>3</b></a>
+<a href="#t-游戏">游戏<b>1</b></a>
+<a href="#t-旅行">旅行<b>2</b></a>
+<a href="#t-杂志">杂志<b>4</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+<article class="card" id="c-特别关注-001"><a class="thumb" href="https://news.qq.com/rain/a/20261230A0HZXJ00" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-01.png" alt=""><span class="score">94</span></a><div class="body"><div class="kick" style="color:#333">特别关注 · 001</div><h3><a href="https://news.qq.com/rain/a/20261230A0HZXJ00" target="_blank" rel="noopener">模思智能发布 Mossdive「纸飞机」：全双工语音实时操控 Mac，已上线 MosMos 内测</a></h3><div class="bline"><span class="bhead">四维 82</span><span class="bp mul"><i>Tier 0 · 国内个人助手</i><b>×1.15</b></span><span class="beq">= 94</span></div><p>模思智能正式发布基于 MOSS-Live 全双工实时交互能力的电脑操控 AI 助手 Mossdive（中文名「纸飞机」），并已上线 MosMos macOS 桌面端内测（需邀请码）。官方与量子位授权刊载的演示显示，它可边听语音、边看屏幕边跨应用操作：在微信发消息并挑收藏表情、在飞书日历查空档并建会议、在 Gmail 写英文邮件时中途改口即时改写正文、在 Google Flights 查不到直飞时自动改查相邻日期，以及在 Blender 里写 Python 生成 3D 键盘模型。律动 APP 快讯同时披露底层 MOSS-Live 1.1 开发者 API 单价：活跃音视频每分钟 0.40 元、待机 0.08 元、纯语音 0.25 元。</p><div class="cmt"><b>💡 点评</b>82×1.15＝94，本场 Tier 0 唯一出卡项，也是「下一个灵光是谁」这个扫描池里本周最实的一个产品节点：既有正式发布与内测开放，又有跨应用真实操作界面与发信前确认的可核验证据，且由官方公众号与两家独立一手媒体交叉印证。与近期偏办公流或模型层的更新不同，Mossdive 切的是「全双工语音＋看屏＋接管键鼠」，执行过程全程可见、可随时打断或接管，把个人助手从对话推到了实时协作。目前仍是 macOS 内测且需邀请码，大陆可用性与跨端覆盖还待后续放开。</div><div class="src">模思智能官方 / 量子位（腾讯新闻） · 原文 →</div></div></article>
+</div>
+<div class="t0none"><span>〔Apple〕· 本期无更新</span><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-旅行-701"><a class="thumb" href="https://www.ithome.com/1/050/289.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-02.png" alt="" loading="lazy" decoding="async"><span class="score">88</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 701</div><h3><a href="https://www.ithome.com/1/050/289.htm" target="_blank" rel="noopener">明日起，京广高铁、京广铁路新增火车票预约购票服务</a></h3><div class="bline"><span class="bhead">四维 80</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 88</span></div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>14 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/050/315.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-03.jpg" alt="" loading="lazy" decoding="async"><span class="score">86</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/050/315.htm" target="_blank" rel="noopener">算力碾压同行：SpaceX 成全球最大 AI 超算巨头，马斯克晒 120 万块英伟达 Blackwell 芯片家底</a></h3><p>马斯克 12 月 30 日在回应 Epoch AI 数据中心排名时表示，SpaceX 目前已有超过 120 万块英伟达 Blackwell GPU 投入运行，其中 100 万块为 GB300，较今年 9 月的 58 万块增长一倍以上。Epoch AI 对全球 102 个 AI 数据中心的排名显示，SpaceX 位于孟菲斯的 Colossus 2 位居第一，算力比 OpenAI 的 Stargate 高出近 45%，相当于 147.5 万块 H100；第三季度其超级智能板块营收 75.6 亿美元。</p><div class="cmt"><b>💡 点评</b>86 分，本场主题最高。这条把此前只停留在融资与建厂口径的「超算规模」变成了可对照的芯片家底：120 万块 Blackwell、其中 100 万块 GB300，以及相当于 147.5 万块 H100 的算力折算，都是能核对的硬数字。结合今天《金融时报》关于数据中心开发商向居民发现金换取建设许可的报道，算力扩张的真正瓶颈已经不是买不到卡，而是电力、土地与地方政治接纳度。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.ithome.com/1/050/394.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-04.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.ithome.com/1/050/394.htm" target="_blank" rel="noopener">Claude 偷偷采集“电脑指纹”，Anthropic 遭用户起诉</a></h3><p>两名 Claude 订阅用户 12 月 30 日向美国加州北区联邦地区法院提起拟议集体诉讼（案号 3:26-cv-17205），指控 Anthropic 在 12 月桌面端例行更新中暗中运行名为「Umber Finch」的隐藏设备检测程序，采集电脑指纹。诉状由 Hall Attorneys 等提交，直指这种未在更新说明中披露的检测行为侵犯用户知情权。</p><div class="cmt"><b>💡 点评</b>84 分。事件的看点不在指纹技术本身，而在「桌面端 Agent 越权采样」这条正在成形的法律战线：当 AI 客户端开始接管本机文件与应用，用户对设备指纹、权限边界与更新说明的容忍度会迅速下降。它与本周 Anthropic 自述挫败网络攻击、以及 CEO 阿莫迪宣布 2027 年安全优先（见 103）恰好构成同一组对照——安全能力对外讲得越强，客户端对内做得越不透明，反差就越容易被拿上法庭。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.ithome.com/1/050/401.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.ithome.com/1/050/401.htm" target="_blank" rel="noopener">Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度</a></h3><p>Anthropic 联合创始人兼 CEO 达里奥·阿莫迪于美东时间 12 月 30 日 18:32 在 X 平台宣布，2027 年将把安全列为公司首要任务，哪怕放慢模型研发速度；他透露过去几个月已把部分最优秀的模型能力研发人员调往安全部门，并计划明年 1 月继续加码。他还证实公司成功抵御了本周发生的网络攻击，但坦言「其中存在相当大的运气成分」。</p><div class="cmt"><b>💡 点评</b>84 分。把最强的研发人员从模型能力调到安全部门，是比发声明更可核对的组织动作；而「成功抵御但有运气成分」这句坦白，比惯常的胜负通报更有信息量。结合今天 P7 窃密软件与意大利网络攻击激增两条，2026 年末这条线索指向的是同一个现实：AI 能力扩张的同时，攻防两端都在借 AI 提速，安全已经从研发配套变成决定发布节奏的一等约束。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">104</span><a href="https://www.ithome.com/1/050/404.htm" target="_blank" rel="noopener">品牌 Logo 暗藏玄机：苹果 iPhone 窃密软件 P7 新变种曝光，可窃取密码与微信消息</a><span class="sc">82</span></li>
+<li class="row"><span class="no">105</span><a href="https://www.ithome.com/1/050/387.htm" target="_blank" rel="noopener">意大利政府警告：近三个月来遭遇的网络攻击次数超去年同期 10 倍</a><span class="sc">82</span></li>
+<li class="row"><span class="no">106</span><a href="https://www.ithome.com/1/050/312.htm" target="_blank" rel="noopener">美议员提案要求下载开源 AI 模型前“实名登记”，以防止黑客滥用</a><span class="sc">82</span></li>
+<li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/050/391.htm" target="_blank" rel="noopener">从发现金到雇居民当说客，美国数据中心开发商想方设法化解建设阻力</a><span class="sc">80</span></li>
+<li class="row"><span class="no">108</span><a href="https://www.ithome.com/1/050/384.htm" target="_blank" rel="noopener">工信部发布风险提示：防范攻击篡改银企直联支付指令实施资金盗转</a><span class="sc">80</span></li>
+<li class="row"><span class="no">109</span><a href="https://www.ithome.com/1/050/363.htm" target="_blank" rel="noopener">Meta 被指借 AI 开展裁员，25 名前员工申请暂时复职却遭法院驳回</a><span class="sc">80</span></li>
+<li class="row"><span class="no">110</span><a href="https://symbolic.software/blog/2026-12-30-whatsapp/" target="_blank" rel="noopener">WhatsApp's metadata collection undermines end-to-end encryption</a><span class="sc">78</span></li>
+<li class="row"><span class="no">111</span><a href="https://www.ithome.com/1/050/241.htm" target="_blank" rel="noopener">花旗 2027 网安七大预测：企业被迫交“AI 税”，小众软件迎商业化爆发</a><span class="sc">78</span></li>
+<li class="row"><span class="no">112</span><a href="https://www.ithome.com/1/050/467.htm" target="_blank" rel="noopener">国产 x86 CPU 厂商兆芯科创板 IPO 审核状态恢复为“已问询”，拟募资 41.69 亿元研发新一代处理器</a><span class="sc">78</span></li>
+<li class="row"><span class="no">113</span><a href="https://www.ithome.com/1/050/232.htm" target="_blank" rel="noopener">腾讯总办新年全员信：混元进入第一梯队，WorkBuddy 成为行业第一，所有核心业务站上 AI 革命最前线</a><span class="sc">76</span></li>
+<li class="row"><span class="no">114</span><a href="https://www.ithome.com/1/050/405.htm" target="_blank" rel="noopener">《金融时报》：2027 年将成 AI 硬件之年，苹果、OpenAI 等竞逐智能手机替代赛道</a><span class="sc">76</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>15 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/050/399.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/050/399.htm" target="_blank" rel="noopener">长光辰芯发布首款面向专业影像 5200 万像素 M43 画幅 CMOS，支持 8K 30fps、4K 120fps 视频输出</a></h3><p>长光辰芯 12 月 31 日宣布推出首款面向专业影像的低功耗高动态范围 5200 万像素 M43 画幅 CMOS 传感器 GCINE2252：光学尺寸 4/3 英寸、分辨率 8368×6276，支持 8K 30fps 与 4K 120fps 视频输出，片门全开可达 5200 万像素照片与 1200 万像素 80fps 视频。传感器采用 2.15um 双增益像素，通过一次曝光两帧片上合成实现高动态范围。</p><div class="cmt"><b>💡 点评</b>84 分。M43 画幅此前长期受限于传感器代际，这次把 52MP 静态、8K30 与 4K120 同时塞进 4/3 英寸且强调低功耗，等于给中画幅以下的专业视频与摄影机身补了一块新底。真正值得盯的是量产后的实际动态范围与散热表现——纸面规格里「一次曝光片上合成」能否压住运动伪影，要等样机实测才能下结论。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/050/447.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/050/447.htm" target="_blank" rel="noopener">一块充电宝挑战全球航空安全：国际航协新规明日落地，超过 100Wh 禁带、每人最多两个</a></h3><p>国际航空运输协会第 68 版（2027 年版）《危险品规则》将于 2027 年 1 月 1 日生效，进一步收紧充电宝登机：额定能量上限降至 100Wh、每人最多携带两个，且飞行期间禁止为充电宝充电；普通备用电池上限由 20 块降至 18 块，航空公司不得放宽两个充电宝的数量限制。按 3.7V 标称电压折算，100Wh 约合 27027mAh。</p><div class="cmt"><b>💡 点评</b>84 分，是元旦出行最直接的一条硬约束。100Wh 约等于 27000mAh，会挡掉一批大容量移动电源，而「每人最多两个」和「飞行中禁充」把过去靠多带、边飞边补的策略一并封住。明天就出发的人今晚值得翻一下自己充电宝上的 Wh 标注，并确认是否需改随身行李清单。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/050/426.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-08.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/050/426.htm" target="_blank" rel="noopener">905.6 公里！峰飞航空 2 吨级 eVTOL 单次飞行航程刷新世界纪录</a></h3><p>峰飞航空 12 月 30 日在山东济宁完成 2 吨级混合动力 eVTOL V2000 长航程飞行测试：以平均每小时 206 公里连续飞行 4 小时 27 分钟，单次航程达 905.6 公里，刷新该吨位级 eVTOL 世界航程纪录。该机搭载航空级大功率增程器与宁德时代专门适配的混动专用电池系统，动力、飞控及航电全程运行平稳。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/050/370.htm" target="_blank" rel="noopener">确保芯片基板供应：消息称英伟达将斥资 9 万亿韩元支持三星电机扩产</a><span class="sc">82</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/050/321.htm" target="_blank" rel="noopener">三星计划 2028 年率先将 High-NA EUV 光刻机用于 DRAM 量产，消息称明年攻坚良率验证</a><span class="sc">82</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/050/409.htm" target="_blank" rel="noopener">禾赛：激光雷达累计交付破 500 万台刷新行业纪录，每 8 秒下线一台</a><span class="sc">80</span></li>
+<li class="row"><span class="no">207</span><a href="https://www.ithome.com/1/050/383.htm" target="_blank" rel="noopener">宁德时代展示业内首个电池包热电等效平台：可模拟零下 50℃、10 级大风环境</a><span class="sc">78</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/050/240.htm" target="_blank" rel="noopener">华为 nova 17 超能版上架官网：三款配色亮相，今日开启预订</a><span class="sc">78</span></li>
+<li class="row"><span class="no">209</span><a href="https://www.ithome.com/1/050/367.htm" target="_blank" rel="noopener">LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案</a><span class="sc">78</span></li>
+<li class="row"><span class="no">210</span><a href="https://www.ithome.com/1/050/302.htm" target="_blank" rel="noopener">改用主动式静电技术：三星部分 2027 款 Galaxy Z 折叠屏智能手机或支持触控笔</a><span class="sc">76</span></li>
+<li class="row"><span class="no">211</span><a href="https://www.ithome.com/1/050/239.htm" target="_blank" rel="noopener">华硕 Arc Pro B65 Super / B70 专业显卡上市：32GB 显存，16999 / 17999 元</a><span class="sc">76</span></li>
+<li class="row"><span class="no">212</span><a href="https://www.ithome.com/1/050/396.htm" target="_blank" rel="noopener">“大号安卓手机”：三星 16 英寸 Googlebook 笔记本证件照首曝</a><span class="sc">76</span></li>
+<li class="row"><span class="no">213</span><a href="https://www.ithome.com/1/050/233.htm" target="_blank" rel="noopener">摩托罗拉 TWS 耳机 moto buds 2 ultra 上架：799 元，1 月 7 日国行开售</a><span class="sc">74</span></li>
+<li class="row"><span class="no">214</span><a href="https://www.ithome.com/1/050/397.htm" target="_blank" rel="noopener">特斯拉海外推出 Model 3 高性能版赛道套件：4950 美元，含倍耐力定制鸳鸯胎</a><span class="sc">74</span></li>
+<li class="row"><span class="no">215</span><a href="https://www.ithome.com/1/050/452.htm" target="_blank" rel="noopener">最高降 600 元，消息称 OPPO 明年 1 月 1 日对部分机型降价</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>5 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><a class="thumb" href="https://www.vogue.com.tw/article/wanmai-bergman-miu-miu-runway-show" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 301</div><h3><a href="https://www.vogue.com.tw/article/wanmai-bergman-miu-miu-runway-show" target="_blank" rel="noopener">專訪｜熟齡模特兒成趨勢？43歲泰國模特兒，以滿頭灰髮首登Miu Miu大秀</a></h3><p>Vogue Taiwan 专访 43 岁泰国模特 Wanmai Bergman：她 20 岁前因外貌遭同学嘲笑而离开泰国秀场，时隔二十余年以满头灰发登上 Miu Miu 时装秀重返 T 台。专访围绕熟龄模特趋势与她的自我赋权历程展开。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><a class="thumb" href="https://www.vogue.com.tw/article/amit-drops-new-album-at-the-end-of-the-year" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 302</div><h3><a href="https://www.vogue.com.tw/article/amit-drops-new-album-at-the-end-of-the-year" target="_blank" rel="noopener">阿密特全新專輯《3⁰》10首歌曲全釋出！專輯MV將等她「長出畫面」</a></h3><p>张惠妹分身阿密特（AMIT）12 月 30 日下午一点起在无预警情况下每小时释出一首新歌，10 首歌曲当日全部上线数字平台；搭配全新视觉的新专辑《3⁰》于 12 月 31 日上午 10 点在全数位平台同步上线，被 Vogue Taiwan 视作华语乐坛年终压轴。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><div class="body"><div class="kick" style="color:#b1456b"><span class="sc-inl">76</span>国际时尚 · 303</div><h3><a href="https://www.vogue.com.tw/article/中山-所-suo" target="_blank" rel="noopener">尊鴻新品牌「所 SUO」12/31 進駐中山，草仔粿 Gelato、刺蔥義大利麵必吃</a></h3><p>台中尊鸿餐饮集团旗下现代义大利面品牌「所 SUO」台北首店于 12 月 31 日在中山商圈开幕，空间延续艺廊留白美学并设计「社交红绿灯」与情绪垃圾袋体验，菜单把刺葱、青花椒、草仔粿、面茶与仙草冬瓜融入义式料理、Gelato 与调酒。</p><div class="src">Vogue Taiwan · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">304</span><a href="https://www.vogue.com.tw/article/lucky-wallet-皮夾-財運" target="_blank" rel="noopener">2027一粒萬倍日完整日期！換皮夾吉日、天赦日、3大最強開運日一次看</a><span class="sc">72</span></li>
+<li class="row"><span class="no">305</span><a href="https://www.vogue.com/fashion-shows/fall-1999-ready-to-wear/ralph-lauren" target="_blank" rel="noopener">Ralph Lauren Fall 1999 Ready-to-Wear</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-建筑与设计">建筑与设计<span>1 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-建筑与设计-401"><a class="thumb" href="https://www.archdaily.cn/zh/1191034/zhong-wen-2026-27-ge-li-shi-xing-xiang-mu-yu-ding-yi-jian-zhu-jie-de-guan-jian-gu-shi" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#0f766e">建筑与设计 · 401</div><h3><a href="https://www.archdaily.cn/zh/1191034/zhong-wen-2026-27-ge-li-shi-xing-xiang-mu-yu-ding-yi-jian-zhu-jie-de-guan-jian-gu-shi" target="_blank" rel="noopener">重温 2026：27 个历史性项目与定义建筑界的关键故事</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>建筑与设计</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>ArchDaily 年终专题重温 2026 年 27 个历史性项目与定义建筑界的关键故事，以建筑背后孕育它的社会为切口，梳理这些项目从诞生时的时代背景到历经岁月变迁所承载的政治张力与文化转型。</p><div class="cmt"><b>💡 点评</b>76×1.1＝84。年终盘点容易写成图片流水账，这篇的取舍标准是「一栋建筑的历史能让我们深入洞察孕育它的社会」，把 27 个项目按政治张力与文化转型而非造型风格串起来。适合在年末当作一份对照清单来回看：哪些建筑在 2026 年真正改变了公众对空间、记忆与公共性的判断。</div><div class="src">ArchDaily | ArchDaily · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.dazeddigital.com/art-photography/article/71593/1/the-art-of-war-how-artists-are-confronting-the-military-industrial-complex?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-art-of-war-how-artists-are-confronting-the-military-industrial-complex" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-12.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.dazeddigital.com/art-photography/article/71593/1/the-art-of-war-how-artists-are-confronting-the-military-industrial-complex?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-art-of-war-how-artists-are-confronting-the-military-industrial-complex" target="_blank" rel="noopener">The art of war: How artists are confronting the military industrial complex</a></h3><p>Dazed 年终专题「The art of war」梳理 2026 年当代艺术对军事工业复合体的回应，从机器狗格斗表演到备受争议的国防科技派对，追问艺术在面对战争时究竟能说出哪些新闻与史料之外的东西。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://www.dazeddigital.com/music/article/71577/1/nights-at-the-museum-how-galleries-became-the-new-nightclubs-tate-v-and-a?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=nights-at-the-museum-when-did-galleries-become-the-new-clubs" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-13.png" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://www.dazeddigital.com/music/article/71577/1/nights-at-the-museum-how-galleries-became-the-new-nightclubs-tate-v-and-a?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=nights-at-the-museum-when-did-galleries-become-the-new-clubs" target="_blank" rel="noopener">Nights at the museum: When did galleries become the new clubs?</a></h3><p>Dazed 报道美术馆夜间活动如何变成英国夜生活新场域：从泰特、V&amp;A 的深夜场次到巴比肯与伦敦博物馆的俱乐部之夜，分析 gallery lates 正在填补 UK 夜生活日益扩大的空缺。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-503"><a class="thumb" href="https://www.dazeddigital.com/film-tv/article/71550/1/coward-queer-soldiers-of-world-war-i-lukas-dhont-interview-film-2027?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=why-coward-should-be-your-first-watch-of-2027" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-14.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 503</div><h3><a href="https://www.dazeddigital.com/film-tv/article/71550/1/coward-queer-soldiers-of-world-war-i-lukas-dhont-interview-film-2027?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=why-coward-should-be-your-first-watch-of-2027" target="_blank" rel="noopener">Why Coward should be your first watch of 2027</a></h3><p>Dazed 推荐 Lukas Dhont 新片《Coward》作为 2027 年首部观看作品：故事设定于第一次世界大战期间，两名比利时士兵为安抚战友而女装演出，并在此进程中相爱。</p><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-游戏">游戏<span>1 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/050/423.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-15.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/050/423.htm" target="_blank" rel="noopener">不含本体：索尼 PS+ 1 月入库游戏《羊蹄山之魂：奇谭模式》引争议</a></h3><p>索尼 SIE 公布 2027 年 1 月 PlayStation Plus 会免阵容，含《羊蹄山之魂：奇谭模式》《柯娜：精神之桥》《猛兽派对》《铁尾传奇 2：凛冬之战》，1 月 5 日至 2 月 1 日开放领取。索尼特别强调《羊蹄山之魂：奇谭模式》为可独立游玩的多人内容、不含游戏本体，引发部分玩家争议。</p><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-旅行">旅行<span>2 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-702"><a class="thumb" href="https://www.ithome.com/1/050/380.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-16.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 702</div><h3><a href="https://www.ithome.com/1/050/380.htm" target="_blank" rel="noopener">最高降 60 元，2027 年 1 月 5 日起国内航线燃油附加费下调</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>据九元航空消息，自 2027 年 1 月 5 日零时起出票的国内客票，燃油附加费下调：800 公里（含）以下航线每位旅客 50 元、下调 30 元，800 公里以上 90 元、下调 60 元；婴儿免收，儿童及符合规定的革命伤残军人等减半收取。</p><div class="cmt"><b>💡 点评</b>76×1.1＝84。这是按航空煤油价格联动机制触发的实打实降价，元旦后出票的国内短途与长途机票每张分别省 30 元和 60 元，一家三口长途往返能省下数百元。若行程尚未出票，把出票日推到 1 月 5 日之后比赶年底更划算；已出票的则按原规则不追溯退差。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">701</span><a href="https://www.ithome.com/1/050/289.htm" target="_blank" rel="noopener">明日起，京广高铁、京广铁路新增火车票预约购票服务</a><span class="sc">88</span></li>
+</ul>
+<h3 class="theme" id="t-杂志">杂志<span>4 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://www.dazeddigital.com/fashion/article/71575/1/a-look-back-on-2026-in-dazed-fashion-editorials-olivia-rodrigo-fakemink?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=a-look-back-on-2026-in-dazed-fashion-editorials" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://www.dazeddigital.com/fashion/article/71575/1/a-look-back-on-2026-in-dazed-fashion-editorials-olivia-rodrigo-fakemink?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=a-look-back-on-2026-in-dazed-fashion-editorials" target="_blank" rel="noopener">A look back on 2026 in Dazed fashion editorials</a></h3><p>Dazed 回顾 2026 年全年时尚大片，从 fetish、fakemink 到冰上滑行者与另类流行三人组，按视觉主题串起这一年的杂志摄影实验。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://www.dazeddigital.com/beauty/article/71473/1/10-most-read-beauty-articles-2026-pubic-hair-pubes-nudism-death-tattoo?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=nudism-and-fascism-bangs-the-10-most-read-beauty-articles-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://www.dazeddigital.com/beauty/article/71473/1/10-most-read-beauty-articles-2026-pubic-hair-pubes-nudism-death-tattoo?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=nudism-and-fascism-bangs-the-10-most-read-beauty-articles-of-2026" target="_blank" rel="noopener">Nudism and fascism bangs: The 10 most read beauty articles of 2026</a></h3><p>Dazed 盘点 2026 年阅读量最高的十篇美容 articles，议题涵盖身体毛发与自我关系、女性 looksmaxxers 与知识型纹身等，折射过去一年美容讨论从技巧转向身份政治。</p><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://www.dazeddigital.com/fashion/article/71578/1/in-photos-best-dressed-club-nights-style-trends-2026?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=in-pictures-the-best-dressed-club-nights-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2026-12-31T1716-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://www.dazeddigital.com/fashion/article/71578/1/in-photos-best-dressed-club-nights-style-trends-2026?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=in-pictures-the-best-dressed-club-nights-of-2026" target="_blank" rel="noopener">In pictures: The best dressed club nights of 2026</a></h3><p>Dazed 跨年特辑回看 2026 年最佳俱乐部穿搭，从上海 club kids 到纽约酷儿 rave，记录舞池时尚的年度切面。</p><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">804</span><a href="https://www.dazeddigital.com/life-culture/article/71488/1/a-list-of-very-serious-pop-culture-predictions-for-2027?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=a-list-of-very-serious-pop-culture-predictions-for-2027" target="_blank" rel="noopener">A list of very serious pop culture predictions for 2027</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 总榜／TypeScript／Python 三榜共查池 38 仓，11 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量证据，库龄校正逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">85</span>开源热议 · 901</div><h3><a href="https://github.com/yushui2022/Moltskin-Browser" target="_blank" rel="noopener">〔创建 67 天〕yushui2022/Moltskin-Browser：今日 +520★，总榜第 14／Python 榜第 5 的 AI Agent 指纹浏览器</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>67</b>天</span><span class="gain"><i>今日</i><b>+520</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp adj"><i>库龄 67 天</i><b>+5</b></span><span class="beq">= 85</span></div><p>〔创建 67 天〕yushui2022/Moltskin-Browser 今日列 GitHub Trending 总榜第 14、Python 榜第 5，单日新增 520★、累计 3,010★，是基于打补丁 Chromium 构建的开源反检测指纹浏览器，提供隔离配置文件、代理与本地运行时，面向 Claude、GPT/Codex、Antigravity 与 MCP 等 AI Agent 使用场景。仓库创建于 2026-10-25，属 ≤90 天新项目，按库龄规则 +5。</p><div class="cmt"><b>💡 点评</b>80+5＝85，是本期开源里唯一 ≤90 天的新项目。它的需求侧很明确：当 Agent 开始频繁自动登录与操作网页，账号环境与指纹隔离从灰色工具变成了基础设施；项目把多配置、代理和本地运行时打包，并显式对接 MCP，说明它瞄准的正是 Agent 自动化而非传统爬虫。上次收录在 12-27 午报（已超 3 天池），本次凭今日两榜榜位与 +520★ 重新进入，使用上仍需注意反检测浏览器的合规边界。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">77</span>开源热议 · 902</div><h3><a href="https://github.com/flyhero/antumi" target="_blank" rel="noopener">〔创建 97 天〕flyhero/antumi：今日 TS 榜第 4，多 Agent 额度可视化与并行委派工作台</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>97</b>天</span></div><div class="bline"><span class="bhead">四维 80</span><span class="bp adj"><i>库龄 97 天</i><b>-3</b></span><span class="beq">= 77</span></div><p>〔创建 97 天〕flyhero/antumi 今日列 GitHub Trending TypeScript 榜第 4，单日新增 73★、累计 1,656★，是面向 Claude Code、Codex、Cursor 的多 Agent 工作台，主打额度可见、用完不断档、多任务并行与 Agent 相互委派。仓库创建于 2026-09-25（97 天），按库龄规则 −3。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">75</span>开源热议 · 903</div><h3><a href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noopener">〔创建 285 天〕NVIDIA/SkillSpector：今日 +125★，Python 榜第 14 的 Agent skills 安全扫描器</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>285</b>天</span><span class="gain"><i>今日</i><b>+125</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 78</span><span class="bp adj"><i>库龄 285 天</i><b>-3</b></span><span class="beq">= 75</span></div><p>〔创建 285 天〕NVIDIA/SkillSpector 今日列 GitHub Trending Python 榜第 14，单日新增 125★、累计 31,284★，是面向 AI Agent skills 的安全扫描器，用于在安装前检测漏洞、恶意模式、提示注入、数据外泄与供应链风险，覆盖 Claude Code、Codex 与 MCP skills。仓库创建于 2026-03-21（285 天），按库龄规则 −3。</p><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>1 个源失败：一个空标题的杂志源（HTTP 403，重试一次仍失败）；其余 26 源正常，共 966 条。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。第 10 章「视野之外」用另一套独立四维（认知增量 / 能核对 / 有意思 / 拓宽视野，各 25 分）独立计分，<b>不乘任何系数、不加徽章</b>，不显示该明细行，只显示独立总分。</p>
+<p>想看哪条，直接报全局编号（0–9 章三位如 101，第 10 章「视野之外」四位如 1001），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 86 条、入选 48 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
