@@ -231,7 +231,7 @@
       <div class="body">
         <h2>关注动态</h2>
         <p>关注的商品、演出、热点与游戏数码，有变化就在这里看。</p>
-        <span class="tag">Watch</span>
+        <span class="tag"></span>
       </div>
     </a>
     <a class="card" href="weekly/">
@@ -411,6 +411,52 @@
         if (n !== null && n !== undefined && n !== "" && isFinite(Number(n))) {
           tukuTag.textContent = Number(n) + " 张";
         }
+      })
+      .catch(function () {});
+  }
+
+  // 关注动态：封面取 watch/data.json 里 updated 最新且带配图的项目，右下角时间取全部项目最新 updated
+  // 封面与时间共用这一次 JSON 请求；点击仍去 ./watch/，不跳单个项目
+  var watchCard = document.querySelector('a.card[href="./watch/"]');
+  if (watchCard) {
+    var watchImg = watchCard.querySelector("img");
+    var watchTag = watchCard.querySelector(".tag");
+    var watchFallback = watchImg ? watchImg.getAttribute("src") : "";
+    fetch("./watch/data.json", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function (j) {
+        var items = j && Array.isArray(j.items) ? j.items : [];
+        var newest = null;
+        var covers = [];
+        for (var k = 0; k < items.length; k++) {
+          var it = items[k];
+          if (!it || typeof it !== "object") continue;
+          var ts = typeof it.updated === "string" ? Date.parse(it.updated) : NaN;
+          if (!isFinite(ts)) continue;
+          if (newest === null || ts > newest) newest = ts;
+          var img = typeof it.image === "string" ? it.image.trim() : "";
+          var src = /^https:\/\/\S+$/i.test(img) ? img
+            : /^images\/[A-Za-z0-9_-]+\.(webp|png|jpe?g)$/.test(img) ? "./watch/" + img : "";
+          if (src) covers.push({ ts: ts, src: src, title: typeof it.title === "string" ? it.title : "", order: k });
+        }
+        if (watchTag && newest !== null) {
+          watchTag.textContent = textFor(beijing(new Date(newest)), beijing(new Date()));
+        }
+        if (!watchImg || !covers.length) return;
+        // 最新优先；时间相同取靠前的；加载失败换下一个；全失败留默认封面
+        covers.sort(function (a, b) { return b.ts - a.ts || a.order - b.order; });
+        var idx = 0;
+        (function tryNext() {
+          if (idx >= covers.length) { if (watchFallback) watchImg.src = watchFallback; return; }
+          var item = covers[idx++];
+          var probe = new Image();
+          probe.onload = function () {
+            watchImg.src = item.src;
+            if (item.title) watchImg.alt = item.title;
+          };
+          probe.onerror = tryNext;
+          probe.src = item.src;
+        })();
       })
       .catch(function () {});
   }
