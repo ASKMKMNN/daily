@@ -291,7 +291,7 @@
     return "最新" + best.y + "年" + best.m + "月" + best.d + "日";
   }
 
-  // <col>/latest.json -> { y, m, d, key, file, image }；字段非法返回 null（保持原样/默认卡图）
+  // <col>/latest.json -> { y, m, d, key, file }；字段非法返回 null（保持原样；封面固定用静态卡图）
   function norm(j) {
     if (!j || typeof j !== "object") return null;
     var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof j.date === "string" ? j.date : "");
@@ -300,8 +300,7 @@
     if (!realDay(y, m, d)) return null;
     var t = /^(?:[01]\d|2[0-3])[0-5]\d$/.test(j.time || "") ? +j.time : 0;
     var f = typeof j.file === "string" && FILE.test(j.file) ? j.file : "";
-    var img = typeof j.image === "string" ? j.image.trim() : "";
-    return { y: y, m: m, d: d, key: y * 100000000 + m * 1000000 + d * 10000 + t, file: f, image: img };
+    return { y: y, m: m, d: d, key: y * 100000000 + m * 1000000 + d * 10000 + t, file: f };
   }
   function readLatest(col) {
     return fetch(col + "/latest.json", { credentials: "same-origin", cache: "no-store" })
@@ -309,25 +308,6 @@
       .then(norm)
       .catch(function () { return null; });
   }
-  // 站内相对站点根路径（防目录穿越、禁密文图）；https 外链原样用；其它忽略
-  function coverSrc(img) {
-    if (!img) return "";
-    if (/^https:\/\/\S+$/i.test(img)) return img;
-    if (img.charAt(0) === "/" || img.indexOf("..") >= 0 || /\s/.test(img)) return "";
-    if (!/^[A-Za-z0-9_\-./]+$/.test(img) || /\.enc$/i.test(img)) return "";
-    return "/daily/" + img;
-  }
-  // 先探测再换，加载失败保留默认卡图
-  function setCover(card, img) {
-    var el = card.querySelector("img");
-    var src = coverSrc(img);
-    if (!el || !src) return;
-    var probe = new Image();
-    probe.onload = function () { el.src = src; };
-    probe.onerror = function () {};
-    probe.src = src;
-  }
-
   function wire(card, spec) {
     var tag = card.querySelector(".tag");
     var original = card.getAttribute("href");
@@ -340,7 +320,6 @@
       }
       if (!best) return null;
       if (tag) tag.textContent = textFor(best.it, beijing(new Date()));
-      if (!spec.fixedCover) setCover(card, best.it.image);
       if (spec.public && best.it.file) {
         dest = (spec.mix ? "/daily/read.html?mix=1#" : "/daily/read.html#") + best.col + "/" + best.it.file;
         card.setAttribute("href", dest);
@@ -360,7 +339,7 @@
 
   var cards = document.querySelectorAll("main a.card");
   var SPECS = {
-    "read.html?mix=1": { cols: ["wubao", "wanbao"], fixedCover: true, mix: true, public: true },
+    "read.html?mix=1": { cols: ["wubao", "wanbao"], mix: true, public: true },
     "blog/": { cols: ["blog"], public: true },
     "weekly/": { cols: ["weekly"], public: true },
     "reading/": { cols: ["reading"] }
@@ -372,7 +351,7 @@
     if (spec) wire(cards[i], spec);
   }
 
-  // 图鉴（加密栏）：只在完整模式读 tujian/latest.json 拿公开封面与日期，分享模式不发请求
+  // 图鉴（加密栏）：只在完整模式读 tujian/latest.json 拿日期，分享模式不发请求
   var tujianCard = document.querySelector('main a.card[href="tujian/"]');
   function loadTujian() {
     if (!tujianCard) return;
