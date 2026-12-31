@@ -401,7 +401,7 @@
       .catch(function () {});
   }
 
-  // 关注动态：封面取 watch/data.json 里 updated 最新且带配图的项目，右下角时间取全部项目最新 updated
+  // 关注动态：封面只取资讯图，优先当天游戏数码、热点、演出，右下角时间取全部项目最新 updated
   // 封面与时间共用这一次 JSON 请求；点击仍去 ./watch/，不跳单个项目
   var watchCard = document.querySelector('a.card[href="./watch/"]');
   if (watchCard) {
@@ -423,14 +423,19 @@
           var img = typeof it.image === "string" ? it.image.trim() : "";
           var src = /^https:\/\/\S+$/i.test(img) ? img
             : /^images\/[A-Za-z0-9_-]+\.(webp|png|jpe?g)$/.test(img) ? "./watch/" + img : "";
-          if (src) covers.push({ ts: ts, src: src, title: typeof it.title === "string" ? it.title : "", order: k });
+          if (!src || typeof it.category !== "string" || it.category.trim() === "价格观察") continue;
+          var category = it.category.trim();
+          var game = /^游戏数码/.test(category) || (category === "演出与热点" &&
+            ["game_gadget_pulse","warhammer_dark_heresy_delay","endfield_20_launch","rain_city_version_approval"].indexOf(it.id) !== -1);
+          var live = category === "演出活动" || category === "演出动态" || it.id === "lawrence_ku_live";
+          covers.push({ day: Math.floor((ts + 28800000) / 86400000), rank: game ? 0 : live ? 2 : 1, ts: ts, src: src, title: typeof it.title === "string" ? it.title : "", order: k });
         }
         if (watchTag && newest !== null) {
           watchTag.textContent = textFor(beijing(new Date(newest)), beijing(new Date()));
         }
         if (!watchImg || !covers.length) return;
-        // 最新优先；时间相同取靠前的；加载失败换下一个；全失败留默认封面
-        covers.sort(function (a, b) { return b.ts - a.ts || a.order - b.order; });
+        // 按北京时间优先最新资讯日，同日按栏目、更新时间排序；加载失败换下一个；全失败留默认封面
+        covers.sort(function (a, b) { return b.day - a.day || a.rank - b.rank || b.ts - a.ts || a.order - b.order; });
         var idx = 0;
         (function tryNext() {
           if (idx >= covers.length) { if (watchFallback) watchImg.src = watchFallback; return; }
