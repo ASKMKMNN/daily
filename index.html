@@ -226,14 +226,6 @@
         <span class="tag"></span>
       </div>
     </a>
-    <a class="card" href="./watch/">
-      <img src="assets/card-blog2.jpg" alt="摊开的书页">
-      <div class="body">
-        <h2>关注动态</h2>
-        <p>关注的商品、演出、热点与游戏数码，有变化就在这里看。</p>
-        <span class="tag"></span>
-      </div>
-    </a>
     <a class="card" href="weekly/">
       <img src="assets/card-weekly.jpg" alt="周末的沙发与咖啡">
       <div class="body">
@@ -346,7 +338,7 @@
   };
   for (var i = 0; i < cards.length; i++) {
     var href = cards[i].getAttribute("href");
-    if (href === "./watch/" || href === "tujian/") continue;
+    if (href === "tujian/") continue;
     var spec = SPECS[href];
     if (spec) wire(cards[i], spec);
   }
@@ -380,28 +372,6 @@
       .catch(function () {});
   }
 
-  // 关注动态固定使用书页图，仅根据最新 updated 更新时间标签。
-  var watchCard = document.querySelector('a.card[href="./watch/"]');
-  if (watchCard) {
-    var watchTag = watchCard.querySelector(".tag");
-    fetch("./watch/data.json", { credentials: "same-origin", cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
-      .then(function (j) {
-        var items = j && Array.isArray(j.items) ? j.items : [];
-        var newest = null;
-        for (var k = 0; k < items.length; k++) {
-          var it = items[k];
-          if (!it || typeof it !== "object") continue;
-          var ts = typeof it.updated === "string" ? Date.parse(it.updated) : NaN;
-          if (!isFinite(ts)) continue;
-          if (newest === null || ts > newest) newest = ts;
-        }
-        if (watchTag && newest !== null) {
-          watchTag.textContent = textFor(beijing(new Date(newest)), beijing(new Date()));
-        }
-      })
-      .catch(function () {});
-  }
 })();
 
 </script>
