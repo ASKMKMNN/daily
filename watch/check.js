@@ -21,6 +21,16 @@ function validate(d,now=Date.now()){
  if('priceOnly' in x&&typeof x.priceOnly!=='boolean')bad(x,'priceOnly');
  if(x.pending!=null&&(typeof x.pending!=='string'||!x.pending.trim()))bad(x,'pending');
  if(priceOnly(x)&&(x.pending||x.milestones?.length||x.history?.length||(x.priceOnly===true&&x.event)))bad(x,'仅盯价请清空日程和历史');
+ if('watchDates' in x){
+  if(!Array.isArray(x.watchDates))bad(x,'watchDates');
+  const seenW=new Set();
+  for(const m of x.watchDates){
+   if(!validWatchDate(m?.date)||typeof m.title!=='string'||!m.title.trim())bad(x,'watchDates date/title');
+   const key=m.date+'|'+m.title.trim();
+   if(seenW.has(key))bad(x,'watchDates 重复节点');seenW.add(key);
+   if(m.url!=null&&!url(m.url))bad(x,'watchDates url');
+  }
+ }
  for(const k of ['milestones','history']){
   if(!(k in x))continue;
   if(!Array.isArray(x[k]))bad(x,k);
