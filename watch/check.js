@@ -12,7 +12,7 @@ function validate(d,now=Date.now()){
  if(!/^[a-z0-9_-]{1,70}$/.test(x.id)||ids.has(x.id))bad(x,'id');ids.add(x.id);
  const canonical=x.title.normalize('NFKC').toLowerCase().replace(/[\s·:：]/g,'');
  if(titles.has(canonical))bad(x,'标题重复，请合并事件');titles.add(canonical);
- if(/机票|航班|航线|出行日期|个人行程|去程|返程|flight[s_]|目标价|个人预算|提醒线|静默盯价|内部口径|破线|心理价|出手时点|你的预算|你在哪个|[?&](?:access_token|token|signature|auth|session|x-amz-signature)=/i.test(JSON.stringify(x)))bad(x,'请移除私人条件或敏感链接');
+ if(/机票|航班|航线|出行日期|(?:个人|私人|我的|你的|用户)(?:行程|偏好|行程单|预算|计划|地址|手机号|提醒|出行|目标|住址)|私人日历|订票人|出发日期|回程日期|我的|你的|内部提醒|内部阈值|个人目标|购入条件|提醒价|个人价格|静默盯|随时提醒|\b1[3-9]\d{9}\b|去程|返程|flight[s_]|目标价|个人预算|提醒线|静默盯价|内部口径|破线|心理价|出手时点|你的预算|你在哪个|[?&](?:access_token|token|signature|auth|session|x-amz-signature)=/i.test(JSON.stringify(x)))bad(x,'请移除私人条件或敏感链接');
  if(x.event&&Array.isArray(x.milestones)&&!x.milestones.some(m=>m?.date===x.event))bad(x,'旧档期冲突');
  if(x.watchDates?.length&&!priceOnly(x))bad(x,'普通项目请用 milestones');
  for(let k of ['url','imageSource'])if(!url(x[k]))bad(x,k);
