@@ -361,7 +361,12 @@ dialog textarea{width:100%;margin:15px 0;padding:12px;font:14px var(--body);colo
 #news h3{overflow-wrap:anywhere}
 #news .category{position:relative}
 @media(max-width:700px){.band .tl.single li{padding-right:0}#rail button{font-size:11px}.date-row{gap:8px}.date-row a{flex-basis:100%}.date-row button{margin-right:10px}.mast h1{font-size:24px}.band .tl.single li figure{display:block}.band .tl.single li figure img{aspect-ratio:1.75}}
-</style></head><body><main>
+</style>
+<link rel="icon" type="image/png" sizes="48x48" href="/daily/favicon-48.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/daily/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="/daily/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/daily/manifest.json">
+</head><body><main>
 <nav><a href="../">Daily.</a> / <b>关注动态</b><button id="feedback">反馈 <sup id="sum"></sup></button><button class="theme-btn" id="themeBtn">浅色</button></nav>
 <section class="mast"><div class="flex"><h1 id="heading">今天的关注</h1><button id="reload">刷新 ↻</button></div><p id="line" aria-live="polite">正在读取…</p><div id="err"></div></section>
 <div id="layout"><aside id="track"><div id="rail" aria-label="时间轴"></div></aside><div id="news"></div></div></main>
