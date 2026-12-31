@@ -92,36 +92,6 @@
       "event": "2027-02-02"
     },
     {
-      "id": "warhammer_dark_heresy_delay",
-      "category": "演出与热点",
-      "title": "战锤40K：黑暗异端",
-      "summary": "【已延期】Owlcat 官宣发售日从 2027-01-28 延期四周至 2027-02-25，登陆 PC（Steam/GOG/Epic）与 PS5、Xbox Series X|S；创始人礼包销售截止延至 02-04，Beta 测试延至 02-11 结束。",
-      "comment": "延期理由是打磨，Owlcat 的 CRPG 首发一贯偏毛糙，晚四周大概率更完整；02-25 也正好避开 1 月的密集节点。不急着预购，等 02-11 Beta 口碑出来再决定。",
-      "detail": "原定 2027-01-28 发售，Owlcat Games 12-30 官宣延期四周至 02-25，官方声明称需要更多时间打磨游戏机制、确保发售状态。同步调整：官网创始人礼包销售截止延至 02-04，面向创始人礼包买家的 Beta 测试结束时间从 01-07 推迟至 02-11。本作是 Owlcat 继《行商浪人》后的第二款战锤 40K 题材 CRPG，玩家扮演审判官调查卡利西斯星区的异端事件。IGN 报道指出官方声明中「让更多新玩家也能享受本作」的表述或暗示 Switch 2 版本，尚未官宣，待核实。",
-      "source": "IGN中国",
-      "url": "https://www.ign.com.cn/warhammer-40000-dark-heresy/65033/zhan-chui-40khei-an-yi-duan-que-ren-yan-qi-yi-ge-yue-2027nian-2yue-25ri-fa-shou",
-      "image": "images/warhammer_dark_heresy.jpg",
-      "credit": "《战锤40K：黑暗异端》官方主视觉（IGN中国报道配图）",
-      "imageSource": "https://www.ign.com.cn/warhammer-40000-dark-heresy/65033/zhan-chui-40khei-an-yi-duan-que-ren-yan-qi-yi-ge-yue-2027nian-2yue-25ri-fa-shou",
-      "updated": "2026-12-31T15:24:08+08:00",
-      "event": "2027-02-25"
-    },
-    {
-      "id": "endfield_20_launch",
-      "category": "演出与热点",
-      "title": "终末地 2.0 苍白的终结者",
-      "summary": "【已定档】官方研发通讯确认 2.0 版本 2027-01-07 开启：新区域白垩洲、定居点建设模拟经营玩法，新干员华法琳、南契，装扮系统同步上线。",
-      "comment": "定档由官网研发通讯与 Steam 商店公告双重确认，不是媒体口径。01-07 当天还有洛奇公测和密特罗德直面会，时间要错开；定居点经营是长线运营信号，值得更新当天就进白垩洲看看。",
-      "detail": "官网 12-30 10:30 发布「苍白的终结者」版本研发通讯：2.0 版本 2027-01-07 开启，恰逢公测一周年。主要新内容：白垩洲地区开放，集成工业系统迎来以定居点建设为核心的模拟经营玩法（居民入住产出金枝余尘、宜居度提升吸引更多居民、组建运输车队跨定居点运输）；新 6 星干员华法琳（灼热突击）、南契（电磁先锋）；装扮系统上线（干员服装/饰品/武器外观三部分独立搭配）；全新战斗玩法「破碎协议」（随机特质组队，未获取干员可以试用干员形式参战）。新版本导览专题页预约与奖励领取截止 2027-01-07 04:00。Steam 商店新闻同步确认该日期。",
-      "source": "《明日方舟：终末地》官方网站",
-      "url": "https://endfield.hypergryph.com/zh-cn/news/0415",
-      "image": "images/endfield_20.jpg",
-      "credit": "《明日方舟：终末地》2.0「苍白的终结者」官方研发通讯图",
-      "imageSource": "https://endfield.hypergryph.com/zh-cn/news/0415",
-      "updated": "2026-12-31T15:24:08+08:00",
-      "event": "2027-01-07"
-    },
-    {
       "id": "rain_city_version_approval",
       "category": "演出与热点",
       "title": "雨之城（Varsapura）",
