@@ -347,6 +347,8 @@ main{padding-bottom:25vh}
 .dateTitle{color:var(--ink-soft);font-weight:500;margin:0 0 10px}
 .fresh{color:var(--green)}
 .fresh:before{content:'● ';font-size:10px}
+.nochange{color:var(--green)}
+.nochange:before{content:'○ ';font-size:10px}
 .when{margin-top:14px;font-size:13px;color:var(--ink-soft)}
 #news .detail{padding:12px 0;border-top:1px solid var(--line);white-space:pre-line}
 #news .detail button,.detail a{color:var(--accent);margin-right:10px}
@@ -409,6 +411,7 @@ function card(p,x){
  link(el('figcaption','',fig),x.credit,x.imageSource);
  let fresh=x.updated.startsWith(day),dt=x.updated.slice(0,16).replace('T',' ');
  const when=el('div','when',li);el('span',fresh?'fresh':'',when,(fresh?'今天 '+dt.slice(-5):dt)+' 更新');
+ if(x.main&&!fresh&&x.checked&&x.checked.startsWith(day))el('span','nochange',when,'今日无更新');
  if(x.label)el('div','',when,x.label);
  if(x.event&&x.event.length>10)el('div','',when,x.event.slice(11,16)+' 北京时间');
  el('h3','',li,x.title);el('p','',li,x.summary);const c=el('div','comment',li);el('b','',c,'点评');c.append(x.comment);
@@ -438,6 +441,8 @@ function watchRank(name){
  return i<0?watchOrder.length-1:i;
 }
 // Only explicit dates can make calendar nodes. Never parse dates out of price quotes.
+// 卡片口径（2026-12-31 整改）：每个条目一张主卡（落在实质更新日期或待定区），
+// 另加有独立信息价值的节点卡；例行巡检不产生新卡，只更新 checked 状态。
 function agenda(ordered,day){
  const groups=new Map([[day,[]]]);
  function add(d,x){
@@ -445,33 +450,22 @@ function agenda(ordered,day){
   groups.get(d).push(x);
  }
  for(const x of ordered){
-  const fresh=x.updated.startsWith(day);
+  const fresh=x.updated.startsWith(day),mainDate=x.updated.slice(0,10);
+  if(x.pending)add('pending',{...x,event:null,main:true,label:x.pending});
+  else add(mainDate,{...x,event:null,main:true,label:fresh?'今日更新':priceOnly(x)?'持续盯价':'最新动态'});
   if(priceOnly(x)){
-   add(day,{...x,event:null,label:'持续盯价'});
    (x.watchDates||[]).forEach((m,i)=>{
     const d=m.date.slice(0,10);
     if(d<day)return;
-    add(d,{...x,title:x.title+' · '+m.title,summary:x.summary,comment:x.comment,detail:x.detail,
-     source:m.url?'节点出处':x.source,url:m.url||x.url,slot:i+1,event:d===day?m.date:null,
+    add(d,{...x,title:m.title?x.title+' · '+m.title:x.title,summary:m.summary||x.summary,comment:m.comment||x.comment,detail:m.detail||x.detail,
+     source:m.source||(m.url?'节点出处':x.source),url:m.url||x.url,slot:i+1,event:d<day?null:m.date,
      label:d===day?'今天发生':'关键日程'});
    });
    continue;
   }
-  let nodes=x.milestones??(x.event?[{date:x.event,title:''}]:[]);
-  let pending=x.pending;
-  // Transitional mapping for the initial single-event export. Explicit arrays always win.
-  if(!x.milestones){
-   if(x.id==='warhammer_dark_heresy_delay'&&x.event==='2027-02-25'&&x.summary.includes('02-04')&&x.summary.includes('02-11'))
-    nodes=[{date:'2027-02-04',title:'创始人礼包销售截止'},{date:'2027-02-11',title:'Beta 测试结束'},{date:x.event,title:'正式发售'}];
-   if(x.id==='rain_city_version_approval'&&x.event==='2026-12-30'&&x.summary.includes('发售日仍未定')){
-    nodes=[{date:x.event,title:'获得版号'}];pending=pending??'发售日待定';
-   }
-   if(x.id==='lawrence_ku_live'&&x.event==='2026-12-31'&&x.summary.includes('深圳跨年'))nodes=[{date:x.event,title:'深圳跨年演出'}];
-  }
+  const nodes=[...(x.milestones||[])];
+  if(x.event&&!nodes.some(m=>m.date.slice(0,10)===x.event.slice(0,10)))nodes.push({date:x.event,title:''});
   const all=nodes.concat(x.history||[]),seen=new Set();
-  if(fresh&&!all.some(m=>m.date.startsWith(day)))add(day,{...x,event:null,label:'今日更新'});
-  if(pending)add('pending',{...x,event:null,label:pending});
-  if(!fresh&&!pending&&!all.length)add(x.updated.slice(0,10),{...x,event:null,label:'上次更新'});
   all.forEach((m,i)=>{
    const d=m.date.slice(0,10),key=m.date+'|'+m.title;
    if(seen.has(key))return;seen.add(key);
@@ -491,7 +485,8 @@ function render(){
  const fresh=ordered.filter(x=>x.updated.startsWith(day));
  $('#heading').textContent=day.slice(5).replace('-',' / ')+'　今天的关注';
  const groups=agenda(ordered,day),now=groups.get(day);
- $('#line').textContent='今日更新 '+fresh.length+' 项　今日事件 '+now.filter(x=>x.event).length+' 个　持续盯价 '+ordered.filter(priceOnly).length+' 项';
+ const patrolled=ordered.filter(x=>x.checked&&x.checked.startsWith(day)).length;
+ $('#line').textContent='今日更新 '+fresh.length+' 项　今日事件 '+now.filter(x=>x.event).length+' 个　持续盯价 '+ordered.filter(priceOnly).length+' 项　今日已查 '+patrolled+' 项';
  const keys=[...groups.keys()].filter(d=>d!=='pending');
  const dates=[day,...keys.filter(d=>d>day).sort(),...(groups.has('pending')?['pending']:[]),...keys.filter(d=>d<day).sort().reverse()];
  for(const d of dates){
