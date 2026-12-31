@@ -273,10 +273,8 @@
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
 <script>
 (function () {
-  var PUBLIC = { "wubao/": 1, "wanbao/": 1, "blog/": 1, "weekly/": 1 };
-  var META = { "tujian/": 1 };
   var NONE = "";
-  var HREF = /^(?:\.\/)?(\d{4})-(\d{2})-(\d{2})T(\d{2})(\d{2})-([A-Za-z0-9]+)\.html$/;
+  var FILE = /^\d{4}-\d{2}-\d{2}T\d{4}-[A-Za-z0-9]+\.html$/;
 
   function beijing(now) {
     var t = new Date(now.getTime() + 8 * 60 * 60 * 1000);
@@ -286,24 +284,6 @@
     var dt = new Date(Date.UTC(y, m - 1, d));
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
   }
-  function latest(html) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
-    var best = null;
-    var links = doc.querySelectorAll("a[href]");
-    for (var i = 0; i < links.length; i++) {
-      var raw = (links[i].getAttribute("href") || "").split("#")[0].split("?")[0];
-      var m = HREF.exec(raw);
-      if (!m) continue;
-      var y = +m[1], mo = +m[2], d = +m[3], hh = +m[4], mm = +m[5];
-      if (!realDay(y, mo, d) || hh > 23 || mm > 59) continue;
-      var key = y * 100000000 + mo * 1000000 + d * 10000 + hh * 100 + mm;
-      if (best && key <= best.key) continue;
-      var author = m[6];
-      var file = m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + m[5] + "-" + author + ".html";
-      best = { y: y, m: mo, d: d, key: key, href: /^[a-z]{2}$/.test(author) ? file : "" };
-    }
-    return best;
-  }
   function textFor(best, today) {
     if (!best) return NONE;
     if (best.y === today.y && best.m === today.m && best.d === today.d) return "今日已更新";
@@ -311,93 +291,99 @@
     return "最新" + best.y + "年" + best.m + "月" + best.d + "日";
   }
 
-  // 公开栏目点进去直接打开最新一期（日期 + HHMM）。拉列表失败或没有期号则仍去栏目页。
+  // <col>/latest.json -> { y, m, d, key, file, image }；字段非法返回 null（保持原样/默认卡图）
+  function norm(j) {
+    if (!j || typeof j !== "object") return null;
+    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof j.date === "string" ? j.date : "");
+    if (!p) return null;
+    var y = +p[1], m = +p[2], d = +p[3];
+    if (!realDay(y, m, d)) return null;
+    var t = /^(?:[01]\d|2[0-3])[0-5]\d$/.test(j.time || "") ? +j.time : 0;
+    var f = typeof j.file === "string" && FILE.test(j.file) ? j.file : "";
+    var img = typeof j.image === "string" ? j.image.trim() : "";
+    return { y: y, m: m, d: d, key: y * 100000000 + m * 1000000 + d * 10000 + t, file: f, image: img };
+  }
+  function readLatest(col) {
+    return fetch(col + "/latest.json", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(norm)
+      .catch(function () { return null; });
+  }
+  // 站内相对站点根路径（防目录穿越、禁密文图）；https 外链原样用；其它忽略
+  function coverSrc(img) {
+    if (!img) return "";
+    if (/^https:\/\/\S+$/i.test(img)) return img;
+    if (img.charAt(0) === "/" || img.indexOf("..") >= 0 || /\s/.test(img)) return "";
+    if (!/^[A-Za-z0-9_\-./]+$/.test(img) || /\.enc$/i.test(img)) return "";
+    return "/daily/" + img;
+  }
+  // 先探测再换，加载失败保留默认卡图
+  function setCover(card, img) {
+    var el = card.querySelector("img");
+    var src = coverSrc(img);
+    if (!el || !src) return;
+    var probe = new Image();
+    probe.onload = function () { el.src = src; };
+    probe.onerror = function () {};
+    probe.src = src;
+  }
+
+  function wire(card, spec) {
+    var tag = card.querySelector(".tag");
+    var original = card.getAttribute("href");
+    var dest = null;
+    var ready = Promise.all(spec.cols.map(readLatest)).then(function (items) {
+      var best = null;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it && (!best || it.key > best.it.key)) best = { it: it, col: spec.cols[i] };
+      }
+      if (!best) return null;
+      if (tag) tag.textContent = textFor(best.it, beijing(new Date()));
+      setCover(card, best.it.image);
+      if (spec.public && best.it.file) {
+        dest = (spec.mix ? "/daily/read.html?mix=1#" : "/daily/read.html#") + best.col + "/" + best.it.file;
+        card.setAttribute("href", dest);
+        return dest;
+      }
+      return null;
+    }).catch(function () { return null; });
+    if (!spec.public) return;
+    card.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (dest && card.getAttribute("href") === dest) return;
+      e.preventDefault();
+      ready.then(function (d) { location.assign(d || original); });
+    });
+  }
+
   var cards = document.querySelectorAll("main a.card");
+  var SPECS = {
+    "read.html?mix=1": { cols: ["wubao", "wanbao"], mix: true, public: true },
+    "blog/": { cols: ["blog"], public: true },
+    "weekly/": { cols: ["weekly"], public: true },
+    "reading/": { cols: ["reading"] }
+  };
   for (var i = 0; i < cards.length; i++) {
-    (function (card) {
-      var href = card.getAttribute("href");
-      var tag = card.querySelector(".tag");
-      if (!tag) return;
-      // 加密两栏：正文与列表都是密文，只取明文 latest.json 里的日期当角标
-      if (META[href]) {
-        fetch(href + "latest.json", { credentials: "same-origin", cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
-          .then(function (j) {
-            var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec((j && j.date) || "");
-            if (!p) return;
-            tag.textContent = textFor({ y: +p[1], m: +p[2], d: +p[3] }, beijing(new Date()));
-          })
-          .catch(function () { tag.textContent = NONE; });
-        return;
-      }
-      // 兴趣日报：午报、晚报两栏合成一个入口，取两栏里最新的一期直接打开。
-      if (href === "read.html?mix=1") {
-        var pair = ["wubao", "wanbao"];
-        var task = Promise.all(pair.map(function (col) {
-          return fetch(col + "/", { credentials: "same-origin", cache: "no-store" })
-            .then(function (res) { if (!res.ok) throw new Error("bad"); return res.text(); })
-            .then(function (html) { return { col: col, best: latest(html) }; })
-            .catch(function () { return { col: col, best: null }; });
-        })).then(function (parts) {
-          var top = null;
-          for (var k = 0; k < parts.length; k++) {
-            var b = parts[k].best;
-            if (!b || !b.href) continue;
-            if (!top || b.key > top.best.key) top = { col: parts[k].col, best: b };
-          }
-          tag.textContent = top ? textFor(top.best, beijing(new Date())) : NONE;
-          if (top) {
-            var dest = "/daily/read.html?mix=1#" + top.col + "/" + top.best.href;
-            card.setAttribute("href", dest);
-            return dest;
-          }
-          return "/daily/read.html?mix=1";
-        }).catch(function () {
-          tag.textContent = NONE;
-          return "/daily/read.html?mix=1";
-        });
-        card.addEventListener("click", function (e) {
-          if (e.defaultPrevented) return;
-          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          var current = card.getAttribute("href") || "";
-          if (current.indexOf("/daily/read.html?mix=1#") === 0) return;
-          e.preventDefault();
-          task.then(function (dest) { location.assign(dest); });
-        });
-        return;
-      }
-      if (!PUBLIC[href]) return;
-      var col = href.replace(/\/$/, "");
-      var fallback = "/daily/" + col + "/";
-      var task = fetch(href, { credentials: "same-origin", cache: "no-store" })
-        .then(function (res) {
-          if (!res.ok) throw new Error("bad");
-          return res.text();
-        })
-        .then(function (html) {
-          if (!html || html.length > 500000) throw new Error("bad");
-          var best = latest(html);
-          tag.textContent = textFor(best, beijing(new Date()));
-          if (best && best.href) {
-            var dest = "/daily/read.html#" + col + "/" + best.href;
-            card.setAttribute("href", dest);
-            return dest;
-          }
-          return fallback;
-        })
-        .catch(function () {
-          tag.textContent = NONE;
-          return fallback;
-        });
-      card.addEventListener("click", function (e) {
-        if (e.defaultPrevented) return;
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        var current = card.getAttribute("href") || "";
-        if (current.indexOf("/daily/read.html#") === 0) return;
-        e.preventDefault();
-        task.then(function (dest) { location.assign(dest); });
-      });
-    })(cards[i]);
+    var href = cards[i].getAttribute("href");
+    if (href === "./watch/" || href === "tujian/") continue;
+    var spec = SPECS[href];
+    if (spec) wire(cards[i], spec);
+  }
+
+  // 图鉴（加密栏）：只在完整模式读 tujian/latest.json 拿公开封面与日期，分享模式不发请求
+  var tujianCard = document.querySelector('main a.card[href="tujian/"]');
+  function loadTujian() {
+    if (!tujianCard) return;
+    if (document.documentElement.getAttribute("data-mode") !== "full") return;
+    if (tujianCard.getAttribute("data-loaded")) return;
+    tujianCard.setAttribute("data-loaded", "1");
+    wire(tujianCard, { cols: ["tujian"] });
+  }
+  loadTujian();
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(loadTujian).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
   }
 
   // 个人图库：角标数量从图库站 count.json 取，失败保留原文字
@@ -415,7 +401,7 @@
       .catch(function () {});
   }
 
-  // 关注动态：封面只取资讯图，优先当天游戏数码、热点、演出，右下角时间取全部项目最新 updated
+  // 关注动态：封面取 watch/data.json 里 updated 最新且带配图的项目，右下角时间取全部项目最新 updated
   // 封面与时间共用这一次 JSON 请求；点击仍去 ./watch/，不跳单个项目
   var watchCard = document.querySelector('a.card[href="./watch/"]');
   if (watchCard) {
@@ -437,19 +423,14 @@
           var img = typeof it.image === "string" ? it.image.trim() : "";
           var src = /^https:\/\/\S+$/i.test(img) ? img
             : /^images\/[A-Za-z0-9_-]+\.(webp|png|jpe?g)$/.test(img) ? "./watch/" + img : "";
-          if (!src || typeof it.category !== "string" || it.category.trim() === "价格观察") continue;
-          var category = it.category.trim();
-          var game = /^游戏数码/.test(category) || (category === "演出与热点" &&
-            ["game_gadget_pulse","warhammer_dark_heresy_delay","endfield_20_launch","rain_city_version_approval"].indexOf(it.id) !== -1);
-          var live = category === "演出活动" || category === "演出动态" || it.id === "lawrence_ku_live";
-          covers.push({ day: Math.floor((ts + 28800000) / 86400000), rank: game ? 0 : live ? 2 : 1, ts: ts, src: src, title: typeof it.title === "string" ? it.title : "", order: k });
+          if (src) covers.push({ ts: ts, src: src, title: typeof it.title === "string" ? it.title : "", order: k });
         }
         if (watchTag && newest !== null) {
           watchTag.textContent = textFor(beijing(new Date(newest)), beijing(new Date()));
         }
         if (!watchImg || !covers.length) return;
-        // 按北京时间优先最新资讯日，同日按栏目、更新时间排序；加载失败换下一个；全失败留默认封面
-        covers.sort(function (a, b) { return b.day - a.day || a.rank - b.rank || b.ts - a.ts || a.order - b.order; });
+        // 最新优先；时间相同取靠前的；加载失败换下一个；全失败留默认封面
+        covers.sort(function (a, b) { return b.ts - a.ts || a.order - b.order; });
         var idx = 0;
         (function tryNext() {
           if (idx >= covers.length) { if (watchFallback) watchImg.src = watchFallback; return; }
@@ -466,6 +447,7 @@
       .catch(function () {});
   }
 })();
+
 </script>
 </body>
 </html>
