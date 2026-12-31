@@ -20,15 +20,18 @@ function validate(d,now=Date.now()){
  }
  if('priceOnly' in x&&typeof x.priceOnly!=='boolean')bad(x,'priceOnly');
  if(x.pending!=null&&(typeof x.pending!=='string'||!x.pending.trim()))bad(x,'pending');
+ if(x.checked!=null){if(!validWatchDate(x.checked))bad(x,'checked');if(Date.parse(x.checked)>now+60000)bad(x,'checked 晚于当前')}
  if(priceOnly(x)&&(x.pending||x.milestones?.length||x.history?.length||(x.priceOnly===true&&x.event)))bad(x,'仅盯价请清空日程和历史');
  if('watchDates' in x){
   if(!Array.isArray(x.watchDates))bad(x,'watchDates');
   const seenW=new Set();
   for(const m of x.watchDates){
    if(!validWatchDate(m?.date)||typeof m.title!=='string'||!m.title.trim())bad(x,'watchDates date/title');
+   if(typeof m.summary!=='string'||!m.summary.trim())bad(x,'watchDates 节点需独立摘要，纯背景日期不入时间轴');
    const key=m.date+'|'+m.title.trim();
    if(seenW.has(key))bad(x,'watchDates 重复节点');seenW.add(key);
    if(m.url!=null&&!url(m.url))bad(x,'watchDates url');
+   for(const a of ['source','comment','detail'])if(m[a]!=null&&(typeof m[a]!=='string'||!m[a].trim()))bad(x,'watchDates '+a);
   }
  }
  for(const k of ['milestones','history']){
