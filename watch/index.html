@@ -418,13 +418,33 @@ function card(p,x){
 }
 let sections=[];
 function follow(){let n=0;sections.forEach(([s],j)=>{if(s.getBoundingClientRect().top<60)n=j});sections.forEach(([,b],i)=>b.classList.toggle('hot',i===n))}
+// 新稿直接使用四个栏目名。兼容旧版混合栏目及本地缓存。
+const watchOrder=['游戏数码','热点追踪','演出活动','价格观察'];
+const legacyGames=new Set(['game_gadget_pulse','warhammer_dark_heresy_delay','endfield_20_launch','rain_city_version_approval']);
+const watchAliases=new Map([['游戏数码动态','游戏数码'],['演出动态','演出活动'],['社会热点','热点追踪'],['互联网热点','热点追踪']]);
+function watchCategory(x){
+ const name=x.category.trim();
+ if(name==='演出与热点'){
+  if(legacyGames.has(x.id))return '游戏数码';
+  if(x.id==='lawrence_ku_live')return '演出活动';
+  return '热点追踪';
+ }
+ return watchAliases.get(name)||name;
+}
+function watchRank(name){
+ const i=watchOrder.indexOf(name);
+ if(name==='价格观察')return watchOrder.length;
+ return i<0?watchOrder.length-1:i;
+}
 function render(){
  day=today();const rail=$('#rail'),news=$('#news');rail.replaceChildren();news.replaceChildren();sections=[];
- const fresh=rows.filter(x=>x.updated.startsWith(day));
+ const ordered=rows.map(x=>({...x,category:watchCategory(x)})).sort((a,b)=>
+  watchRank(a.category)-watchRank(b.category)||a.category.localeCompare(b.category,'zh-CN')||Date.parse(b.updated)-Date.parse(a.updated));
+ const fresh=ordered.filter(x=>x.updated.startsWith(day));
  $('#heading').textContent=day.slice(5).replace('-',' / ')+'　今天的关注';
  $('#line').textContent=rows.length?(fresh.length?'今天更新 '+fresh.length+' 项 · '+fresh.map(x=>x.title).join('、'):'今天还没有新发布的内容'):'今天还没有发布内容';
  const groups=new Map([[day,[]]]);
- for(const x of [...rows].sort((a,b)=>b.updated.localeCompare(a.updated))){
+ for(const x of ordered){
  const d=x.updated.startsWith(day)?day:x.event&&x.event.slice(0,10)>=day?x.event.slice(0,10):x.updated.slice(0,10);
  if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x)
  }
