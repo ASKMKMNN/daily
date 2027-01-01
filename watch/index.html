@@ -11,7 +11,7 @@ try{
   else document.documentElement.classList.add('dark');
 }catch(e){}
 </script>
-<title>关注动态 · Daily</title>
+<title>每日关注 · Daily</title>
 <!--
 设计判断：
 1. 视觉锚点：报纸副刊式编辑风——墨色底、暖白正文、朱红强调，配合等宽数字，像一份"科技档期号外"。
@@ -398,9 +398,20 @@ dialog textarea{width:100%;margin:15px 0;padding:12px;font:14px var(--body);colo
 #news .brief h3{font-size:18px;margin:4px 0}
 #news .brief p{font-size:14px;margin:4px 0}
 #news .brief .date-row{padding-top:8px}
+</style><style>
+#news .ongoing .band{margin:0 0 14px;padding:0}
+#news .ongoing .tl.single li{display:grid;grid-template-columns:minmax(100px,25%) minmax(0,1fr);gap:8px 18px;max-width:none;align-items:start}
+#news .ongoing .tl.single li>*{grid-column:2;margin:0}
+#news .ongoing .tl.single li figure{grid-column:1;grid-row:1/5;width:100%}
+#news .ongoing .tl.single li .detail[hidden]{display:none}
+#news .ongoing .tl.single li .date-row{padding-top:5px}
+#news .ongoing .tl.single li figure img{aspect-ratio:1.5}
+#news .ongoing .tl.single li figure figcaption{font-size:10px}
+#news .ongoing summary strong{font-size:17px}
+@media(max-width:700px){#news .ongoing .tl.single li{display:flex;gap:10px}#news .ongoing .tl.single li figure img{aspect-ratio:2.3}#news .ongoing .tl.single li>*{width:100%}}
 </style></head><body><main>
-<nav><a href="../">Daily.</a> / <b>关注动态</b><button id="feedback">反馈 <sup id="sum"></sup></button><button class="theme-btn" id="themeBtn">浅色</button></nav>
-<section class="mast"><div class="flex"><h1 id="heading">今天的关注</h1><button id="reload">刷新 ↻</button></div><p id="line" aria-live="polite">正在读取…</p><div id="err"></div></section>
+<nav><a href="../">Daily.</a> / <b>每日关注</b><button id="feedback">反馈 <sup id="sum"></sup></button><button class="theme-btn" id="themeBtn">浅色</button></nav>
+<section class="mast"><div class="flex"><h1 id="heading">每日关注</h1><button id="reload">刷新 ↻</button></div><p id="line" aria-live="polite">正在读取…</p><div id="err"></div></section>
 <div id="layout"><aside id="track"><div id="rail" aria-label="时间轴"></div></aside><div id="news"></div></div></main>
 <dialog id="feedbackBox"><div class="flex">反馈清单<button onclick="this.closest('dialog').close()">关闭</button></div>NG 表示不感兴趣。「详细」中可以选择继续深挖。选择仅存在本机，复制后发到 ChatGPT 的 Watch 对话。<textarea id="feed" readonly rows="7"></textarea><button id="copy">复制</button> <button id="clear">清空</button> <span id="message"></span></dialog>
 <dialog id="cal"><form><div class="flex"><b id="calTitle"></b><button type="button" onclick="this.closest('dialog').close()">关闭</button></div><p id="calInfo"></p><input required type="date" id="date" aria-label="日期"> <input type="time" id="time" aria-label="北京时间"><p>时间按北京时间，留空为全天。下载后请在日历中导入。</p><br><button>下载 .ics</button></form></dialog>
@@ -452,11 +463,11 @@ function card(p,x){
  img.alt=x.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>fig.remove();img.src=x.image;
  link(el('figcaption','',fig),x.credit,x.imageSource);
  let fresh=hasNews(x,day),dt=x.updated.slice(0,16).replace('T',' ');
- const when=el('div','when',li);el('span',fresh?'fresh':'',when,x.updated===x.baseline?'收录于 '+dt.slice(0,10):(fresh?'今天 '+dt.slice(-5):dt)+' 更新');
+ if(!x.quiet){const when=el('div','when',li);el('span',fresh?'fresh':'',when,x.updated===x.baseline?'收录于 '+dt.slice(0,10):(fresh?'今天 '+dt.slice(-5):dt)+' 更新');
  if(x.main&&!fresh&&x.checked?.startsWith(day)&&!x.event?.startsWith(day))el('span','nochange',when,'今日无更新');
  if(x.label&&x.label!=='今日更新')el('div','',when,x.label);
  if(x.event&&x.event.length>10)el('div','',when,x.event.slice(11,16)+' 北京时间');
- el('h3','',li,x.title);
+ el('h3','',li,x.title);}
  if(!x.brief){
   el('p','',li,x.summary);
   if(x.comment){const c=el('div','comment',li);el('b','',c,'点评');c.append(x.comment)}
@@ -465,7 +476,11 @@ function card(p,x){
  flag(x,'ng',el('button','',f,'NG'));const b=el('button','',f,'详细');el('button','',f,'加日历').onclick=()=>calendar(x);
  const more=el('div','detail',li);more.hidden=true;b.setAttribute('aria-expanded','false');b.onclick=()=>{more.hidden=!more.hidden;b.textContent=more.hidden?'详细':'收起';b.setAttribute('aria-expanded',!more.hidden)};
  if(x.nodeText&&x.summary!==x.nodeText)el('p','',more,x.nodeText);
- el('p','',more,x.detail||'详见原始报道。');link(more,'原文 ↗',x.url);flag(x,'more',el('button','',more,'继续深挖'))
+ el('p','',more,x.detail||'详见原始报道。');link(more,'原文 ↗',x.url);
+ for(const ref of (Array.isArray(x.references)?x.references:[])){
+  try{const u=new URL(ref.url);if(u.protocol==='https:'&&!u.username&&!u.password&&typeof ref.name==='string')link(more,ref.name+' ↗',u.href)}catch{}
+ }
+ flag(x,'more',el('button','',more,'继续深挖'))
 }
 let sections=[];
 function follow(){let n=0;sections.forEach(([s],j)=>{if(s.getBoundingClientRect().top<60)n=j});sections.forEach(([,b],i)=>b.classList.toggle('hot',i===n))}
@@ -531,8 +546,8 @@ function jump(id){
 }
 function quickLinks(s,items){
  if(!items.length)return;
- const box=el('details','changes',s);
- el('summary','',box,'今日更新中另有 '+items.length+' 项已列入档期或待定');
+ const box=el('details','changes',s);box.open=true;
+ el('summary','',box,'今日更新 · '+items.length+' 项，点按查看');
  for(const x of items){
   const b=el('button','',box);
   el('strong','',b,x.title);el('span','',b,x.change||'查看变化 →');
@@ -544,10 +559,10 @@ function render(){
  const ordered=rows.map(x=>({...x,category:watchCategory(x)})).sort((a,b)=>
   watchRank(a.category)-watchRank(b.category)||a.category.localeCompare(b.category,'zh-CN')||Date.parse(b.updated)-Date.parse(a.updated));
  const fresh=ordered.filter(x=>hasNews(x,day));
- $('#heading').textContent=day.slice(5).replace('-',' / ')+'　今天的关注';
+ $('#heading').textContent=day.slice(5).replace('-',' / ')+'　每日关注';
  const groups=agenda(ordered,day),now=groups.get(day);
  const otherUpdates=fresh.filter(x=>!now.some(y=>y.id===x.id));
- if(!fresh.length&&!now.some(x=>x.event)&&now.length)$('#heading').textContent=day.slice(5).replace('-',' / ')+'　持续关注';
+ if(!fresh.length&&!now.some(x=>x.event)&&now.length)$('#heading').textContent=day.slice(5).replace('-',' / ')+'　每日关注';
  const patrolled=ordered.filter(x=>x.checked&&x.checked.startsWith(day)).length;
  $('#line').textContent='今日更新 '+fresh.length+' 项　今日事件 '+now.filter(x=>x.event).length+' 个　持续盯价 '+ordered.filter(priceOnly).length+' 项　今日已查 '+patrolled+' 项';
  const future=[...groups].filter(([k])=>k!=='pending'&&k>day).flatMap(([,v])=>v);
@@ -562,7 +577,7 @@ function render(){
   const box=el('div','ongoing',s);
   el('h3','',box,'持续关注');
   for(const x of quiet){
-   const row=el('details','',box),head=el('summary','',row);
+   const row=el('details','',box),head=el('summary','',row);row.open=true;
    el('strong','',head,x.title);
    const checked=x.checked?.startsWith(day);
    el('span',checked?'nochange':'',head,checked?'今日无更新':'');
@@ -571,7 +586,7 @@ function render(){
   }
  }
  if(!items.length&&(quiet.length||d===day&&otherUpdates.length))continue;
- if(!items.length){const empty=el('div','',s,rows.length?'今天暂无新稿':'等待首批关注动态');empty.id='empty';el('small','',empty,rows.length?'往下查看其他日期的安排和历史。':'有新进展时，图片、出处和点评会出现在这里。');continue}
+ if(!items.length){const empty=el('div','',s,rows.length?'今天暂无新稿':'等待首批每日关注');empty.id='empty';el('small','',empty,rows.length?'往下查看其他日期的安排和历史。':'有新进展时，图片、出处和点评会出现在这里。');continue}
  if(d!==day)el('h3','dateTitle',s,d==='pending'?'待定':(d>day?'未来 · ':'历史 · ')+d);
  for(const g of new Set(items.map(x=>x.category))){
  const sub=items.filter(x=>x.category===g),band=el('div','band',s),title=el('div','category',band,g);el('small','',title,sub.length+' 项');

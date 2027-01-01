@@ -5,111 +5,146 @@
       "id": "phantom_blade_zero_ps5_physical",
       "category": "价格观察",
       "title": "影之刃零 · PS5 实体版",
-      "summary": "PS5 实体版尚未公布具体发售日期。",
-      "comment": "数字版与实体光盘版分开计价，收藏版二手报价不代表标准版定价。",
-      "detail": "数字版、实体光盘版和带兑换码的收藏版分别计价。",
-      "source": "新浪科技（PChome 报道）",
-      "url": "https://tech.sina.cn/2026-10-26/detail-iniwqarp9245437.d.html",
+      "summary": "《影之刃零》PS5 实体版计划于 2027 年发售，已公布标准、豪华和终极三种版本。",
+      "comment": "三档光盘版尚无可核实的官方售价，PS 商店的数字版价格不能当作光盘报价。",
+      "detail": "S-GAME 在 10 月发布的上市预告中确认实体版计划。首发数字版与后续实体版分开销售。",
+      "source": "Gematsu · S-GAME 公告",
+      "url": "https://www.gematsu.com/2026/10/phantom-blade-zero-launch-trailer-ps5-physical-editions-launch-in-2027",
       "image": "images/phantom_blade_zero.jpg",
       "credit": "S-GAME《影之刃零》官方截图（PlayStation Blog）",
       "imageSource": "https://blog.playstation.com/2023/05/24/phantom-blade-zero-a-new-beginning-in-a-long-journey/",
       "updated": "2026-12-31T14:15:44+08:00",
       "event": null,
       "priceOnly": true,
-      "baseline": "2026-12-31T14:15:44+08:00"
+      "baseline": "2026-12-31T14:15:44+08:00",
+      "checked": "2027-01-01T09:30:47+08:00"
     },
     {
       "id": "pico_space_pro_price",
       "category": "价格观察",
       "title": "PICO Space Pro · 256GB",
-      "summary": "12-22 核查各渠道仍 15999 元原价预售、无促销；首销价 13499 已于 12-06 结束，闲鱼二手挂牌 16000 元以上。",
-      "comment": "首销价与常规售价分开比较，二手挂牌价不代表成交价。",
-      "detail": "不同存储容量和企业版单独比较。",
-      "source": "gltfs（PICO 官方资料）",
-      "url": "https://www.gltfs.com/articles/2128610437961400322/pico-space-pro-mr-vr-400322",
+      "summary": "PICO Space Pro 16GB＋256GB 于 12 月 28 日转为全渠道现货，零售价 15,999 元。",
+      "comment": "相比 12 月 6 日预售，供货状态变了，零售价没变。比首销优惠价高 2,500 元。",
+      "detail": "首销优惠价为 13,499 元。512GB 版本的预售价格为 17,499 元，不计入 256GB 的价格变化。以上均为公开发布价格，未计平台券。",
+      "source": "IT之家 · PICO 公告",
+      "url": "https://www.ithome.com/1/048/505.htm",
       "image": "images/pico_space_pro.webp",
       "credit": "PICO Space Pro 发布会官方图",
       "imageSource": "https://www.gltfs.com/articles/2128610437961400322/pico-space-pro-mr-vr-400322",
-      "updated": "2026-12-31T14:15:44+08:00",
+      "updated": "2027-01-01T09:30:47+08:00",
       "event": null,
       "priceOnly": true,
-      "baseline": "2026-12-31T14:15:44+08:00"
+      "baseline": "2026-12-31T14:15:44+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "change": "256GB 版从预售转为现货，零售价仍为 15,999 元。",
+      "references": [
+        {
+          "name": "首销价格",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-12-02/doc-inkatrpa6937118.shtml"
+        }
+      ]
     },
     {
       "id": "mac_entry_price_watch",
       "category": "价格观察",
       "title": "Mac 入门款",
-      "summary": "Mac mini 和 MacBook Air 的价格按机型、内存和存储配置分别记录。",
-      "comment": "平台活动开始后，只有对应配置的实际到手价发生变化才更新。",
-      "detail": "比较机型包括 Mac mini M6 16G/256G、Mac mini M4 16G/256G（2026-05-02 全球停产的清仓配置，货源只减不增，「等更低」的主要风险是无货）、MacBook Air 13 M5 16G/512G。",
-      "source": "腾讯新闻",
-      "url": "https://news.qq.com/rain/a/20261230A0HJB000",
+      "summary": "Apple 中国官网的 Mac mini M6（16GB＋256GB）标价 6,999 元，13 英寸 MacBook Air M5 起价 9,999 元。",
+      "comment": "两款入门机型相差 3,000 元。Air 起步存储为 512GB，mini 的报价不含显示器、键盘和鼠标。",
+      "detail": "Mac mini 为 12 核 CPU、12 核 GPU。Air 为 10 核 CPU、8 核 GPU、16GB＋512GB。两者均按官网普通零售价比较，不含教育优惠及折抵。M4 清仓机未取得同配置可比现货价。",
+      "source": "Apple 中国 · Mac mini",
+      "url": "https://www.apple.com.cn/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-16gb-memory-256gb-storage",
       "image": "images/mac_mini.jpg",
       "credit": "Apple Mac mini 官方产品图",
       "imageSource": "https://www.apple.com.cn/mac-mini/",
       "updated": "2026-12-31T14:15:44+08:00",
       "event": null,
       "priceOnly": true,
-      "baseline": "2026-12-31T14:15:44+08:00"
+      "baseline": "2026-12-31T14:15:44+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "references": [
+        {
+          "name": "MacBook Air 官网",
+          "url": "https://www.apple.com.cn/shop/buy-mac/macbook-air"
+        },
+        {
+          "name": "Air 配置",
+          "url": "https://www.apple.com.cn/shop/buy-mac/macbook-air/13-inch-starlight-m5-chip-10-core-cpu-8-core-gpu-16gb-memory-512gb-storage"
+        }
+      ]
     },
     {
       "id": "lawrence_ku_live",
       "category": "演出活动",
       "title": "顾忠山 · 演出动态",
-      "summary": "暂未收录新的确认演出场次。",
-      "comment": "系列演出海报不代表本人出席，具体场次以演出方公布的阵容为准。",
-      "detail": "演出以主办方公布的场次、阵容和售票信息为准。",
-      "source": "LawrenceKu顾忠山 微博",
-      "url": "https://m.weibo.cn/u/2340098495",
+      "summary": "截至 1 月 1 日上午，秀动的顾忠山艺人页显示近期活动为 0 场。",
+      "comment": "上海 JZ Club 的厂牌成员里有顾忠山，但成员名单不能证明他参加某场演出。",
+      "detail": "核对范围包括艺人页和 JZ Club 已公布的元旦场次。暂未找到确认本人出演的购票页，其他渠道是否有场次尚不确定。",
+      "source": "秀动 · 顾忠山",
+      "url": "https://www.showstart.com/artist/87328",
       "image": "images/lawrence_ku.jpg",
       "credit": "顾忠山 Lawrence Ku（网易云音乐艺人页）",
       "imageSource": "https://music.163.com/artist?id=34241",
       "updated": "2026-12-31T14:15:44+08:00",
       "event": null,
-      "baseline": "2026-12-31T14:15:44+08:00"
+      "baseline": "2026-12-31T14:15:44+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "references": [
+        {
+          "name": "JZ Club 场次",
+          "url": "https://www.showstart.com/host/616557"
+        }
+      ]
     },
     {
       "id": "claude_unsubscribe_wave",
       "category": "热点追踪",
       "title": "Claude 退订潮",
-      "summary": "律所 Hall Attorneys 与 Cutter Law 12-30 向加州北区联邦法院递交拟议集体诉讼（Boswell et al. v. Anthropic，案号 3:26-cv-17205）；社区自报退订 402 条、年化约 32.9 万美元（12-30 口径）。",
-      "comment": "社区自报样本不能用来推算整体退订比例。",
-      "detail": "事件源于 Anthropic 2026-12-18 官宣限制外部预训练研究。12-30 披露 Claude Desktop 20.3155.2 稳定版（宣称已移除 Umber Finch）仍内置 Sift 与 Glistening Summit 两套设备指纹机制，数据是否上传未证实。MITNC 采用量升至 17908 仓库、4544 名开发者（12-29）。Anthropic 2026-11-19 纳斯达克上市，12 月市值一度突破 2 万亿美元。",
-      "source": "新浪财经（财闻）",
-      "url": "https://finance.sina.com.cn/stock/t/2026-12-31/doc-inkfytcq0380705.shtml",
+      "summary": "Anthropic 表示已关闭 Claude 设备检测测试，正在删除收集的数据，依法须保留的部分除外。",
+      "comment": "官方披露的“少于 10%”是测试覆盖比例，不能解读为退订率。目前未查到官方退订总数。",
+      "detail": "官方称桌面端测试未覆盖 Team 和 Enterprise。两名付费用户于 12 月 30 日在美国加州北区联邦法院提起拟议集体诉讼，案号 3:26-cv-17205。起诉方的指控尚无判决。",
+      "source": "Anthropic · 测试说明",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "image": "images/anthropic_claude.jpg",
       "credit": "Anthropic 官方 News 页头图",
       "imageSource": "https://www.anthropic.com/news",
       "updated": "2026-12-31T14:15:44+08:00",
       "event": null,
-      "baseline": "2026-12-31T14:15:44+08:00"
+      "baseline": "2026-12-31T14:15:44+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "references": [
+        {
+          "name": "起诉方公告",
+          "url": "https://www.hallattorneys.com/news/anthropic-class-action"
+        }
+      ]
     },
     {
       "id": "rain_city_version_approval",
       "category": "游戏数码",
       "title": "雨之城（Varsapura）",
-      "summary": "《雨之城》取得移动端与客户端版号。",
-      "comment": "版号未说明主机平台和开服时间。",
-      "detail": "12-30 国家新闻出版署公布 2026 年 12 月网络游戏审批信息，共 226 款国产游戏获批，米哈游《雨之城》（Varsapura）获移动+客户端双端版号。该作是米哈游与 HoYoverse 联合研发的 UE5 都市开放世界游戏，蔡浩宇担任制作人，2025-11-21 首曝 31 分钟实机演示，2026-12-22 前后官方账号更名《雨之城》，12-23 发布首支角色 Vlog「（临时标题）纱雪的一天」。发售日未公布；平台口径为 PC 与主流主机，PS5 未单独官宣，待核实。",
-      "source": "搜狐（上证报中国证券网）",
-      "url": "https://www.sohu.com/a/1121978118_120988576",
+      "summary": "《雨之城》于 12 月 29 日获批，运营单位为上海米哈游影铁科技有限公司。",
+      "comment": "审批公示没有给出开服日期，也没有列出具体主机型号。",
+      "detail": "12 月 30 日公布的国产网络游戏审批表中，批复文号为国新出审〔2026〕3356号，出版物号为 ISBN 978-7-498-18391-0。",
+      "source": "国家新闻出版署 · 第 205 项",
+      "url": "https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/202612/t20261230_1022065.html",
       "image": "images/rain_city_official.png",
       "credit": "《雨之城》官方 Vlog《（临时标题）纱雪的一天》画面（游民星空转载）",
       "imageSource": "https://www.gamersky.com/Item/2278271.aspx",
       "updated": "2026-12-31T15:24:08+08:00",
       "event": null,
       "pending": "发售日待定",
-      "baseline": "2026-12-31T15:24:08+08:00"
+      "baseline": "2026-12-31T15:24:08+08:00",
+      "checked": "2027-01-01T09:30:47+08:00"
     },
     {
       "id": "vindictus_defying_fate_obt",
       "category": "游戏数码",
       "title": "洛奇英雄传：反抗命运",
-      "summary": "PC 与 PS5 双平台公测，支持跨平台联机。",
-      "comment": "公测和后续服务器技术测试的开放时段不同。",
-      "detail": "1 月 5 日开放预下载。公测至 1 月 12 日上午，后续技术测试安排在 1 月 12 日下午至 14 日。",
-      "source": "Nexon 官方（游侠网/IT之家）",
-      "url": "https://vindictusdefyingfate.nexon.com/",
+      "summary": "1 月 7 日 10:00 开启跨平台公测，PC 和 PS5 玩家可组队。",
+      "comment": "1 月 12 日 10:00 至 16:00 停机维护，之后转为服务器技术测试。",
+      "detail": "PC 支持 Steam 和 Nexon 客户端。技术测试于 1 月 14 日 15:59 结束。以上均为北京时间。",
+      "source": "Nexon · 公测公告",
+      "url": "https://vdf.nexon.com/en/news/3601173",
       "image": "images/vindictus_kv.jpg",
       "credit": "Nexon《洛奇英雄传：反抗命运》官方公测宣传图",
       "imageSource": "https://vindictusdefyingfate.nexon.com/",
@@ -117,21 +152,25 @@
       "event": null,
       "milestones": [
         {
-          "date": "2027-01-07",
-          "title": "PC / PS5 公测开启"
+          "date": "2027-01-07T10:00:00+08:00",
+          "title": "PC / PS5 公测开启",
+          "source": "Nexon · 公测公告",
+          "url": "https://vdf.nexon.com/en/news/3601173",
+          "summary": "1 月 7 日 10:00 开启跨平台公测，PC 和 PS5 玩家可组队。"
         }
       ],
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "checked": "2027-01-01T09:30:47+08:00"
     },
     {
       "id": "ananta_global_launch",
       "category": "游戏数码",
       "title": "无限大（ANANTA）",
-      "summary": "网易雷火二次元都市开放世界 RPG，2027-01-15 10:00 全球全平台同步上线（PC/PS5/移动端），本体免费、放弃抽卡模式。",
-      "comment": "全球预约约 2700 万+，Steam 页 12-26 已上线可加愿望单，PC 版确认支持光追 + DLSS 4。",
-      "detail": "2027-01-15 10:00 全球全平台同步上线。12-08 发布 8 分钟终极实机并开启 PS5 全球预购（国服预购包 68 元）。12-27 官方公开「新启手册」：30+ 种休闲玩法（保龄球、载具定制等）与犬魔社、蓝猫物流等势力设定，角色立绘陆续公开，获 App Store Today 推荐。都市探索 + 功夫战斗 + 社媒粉丝系统，重霄地图以杭州、上海为灵感。",
-      "source": "网易《无限大》官方",
-      "url": "https://ananta.163.com/index.html",
+      "summary": "《无限大》1 月 15 日上线，PS5 版本可免费游玩。",
+      "comment": "商店里已经上架的是补给包。即使不购买，也可以在开服后体验游戏。",
+      "detail": "PlayStation 中国公布的上线时间为北京时间 10:00。网易的 App Store 页面也列出了 1 月 15 日。",
+      "source": "PlayStation Store",
+      "url": "https://store.playstation.com/zh-hans-hk/concept/10009022",
       "image": "images/ananta_kv.jpg",
       "credit": "网易《无限大》官方主视觉",
       "imageSource": "https://ananta.163.com/index.html",
@@ -140,40 +179,56 @@
       "milestones": [
         {
           "date": "2027-01-15T10:00:00+08:00",
-          "title": "全球公测"
+          "title": "全球公测",
+          "source": "PlayStation Store",
+          "url": "https://store.playstation.com/zh-hans-hk/concept/10009022",
+          "summary": "《无限大》1 月 15 日上线，PS5 版本可免费游玩。"
         }
       ],
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "references": [
+        {
+          "name": "PS5 上线时间",
+          "url": "https://news.mydrivers.com/1/1171/1171649.htm"
+        }
+      ]
     },
     {
       "id": "qingcheng_ea_test",
       "category": "游戏数码",
       "title": "下一站青城",
-      "summary": "开放世界国风神话单机，虚幻 5 引擎，「下一站」系列第三代，2027-01-21 开启 EA 测试。",
-      "comment": "官网称其为唯一类《上古卷轴 5》的国风单机；EA 测试资格与配置要求后续盯官方渠道。",
-      "source": "新浪游戏",
-      "url": "https://store.steampowered.com/app/3638680/",
+      "summary": "《下一站青城》1 月 1 日启动“问道封测”，开发组公布了参与活动领取测试码的入口。",
+      "comment": "今天的封测需要激活码，1 月 21 日才是抢先体验版发售日。",
+      "source": "开发组 · Steam 公告",
+      "url": "https://steamcommunity.com/gid/103582791475115710/announcements/detail/476982216526663167",
       "image": "images/qingcheng_steam.jpg",
       "credit": "Steam《下一站青城》商店页头图",
       "imageSource": "https://store.steampowered.com/app/3638680/",
-      "updated": "2026-12-31T20:16:00+08:00",
+      "updated": "2027-01-01T09:30:47+08:00",
       "event": null,
       "milestones": [
         {
           "date": "2027-01-21",
-          "title": "EA 测试"
+          "title": "抢先体验版发售",
+          "source": "开发组 · Steam 公告",
+          "url": "https://steamcommunity.com/gid/103582791475115710/announcements/detail/476982216526663167",
+          "summary": "《下一站青城》1 月 1 日启动“问道封测”，开发组公布了参与活动领取测试码的入口。"
         }
       ],
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "detail": "开发组称已申请 3,000 个测试码。未取得资格的玩家还可在 1 月 3 日 20:00 查看开发组的哔哩哔哩直播。公告未承诺剩余名额。",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "change": "元旦封测开启，Steam 公告已附测试码领取入口。"
     },
     {
       "id": "kirby_world_beyond",
       "category": "游戏数码",
       "title": "星之卡比 跃然世界",
-      "summary": "HAL 研究所开发的卡比系列新作，2027-03-04 发售（Switch 2，数字版 69.99 美元 / 8980 日元），卡比主题 Joy-Con 2 同日发售。",
-      "comment": "3D 立体场景中自由探索，复制能力砍倒巨树、切开钢铁障碍；同捆与实体版渠道价格临近发售再比。",
-      "source": "任天堂官网",
-      "url": "https://www.nintendo.com/hk/topics/article/4x9TBHKwUtlAJta7isZPFx",
+      "summary": "《星之卡比 跃然世界》3 月 4 日登陆 Nintendo Switch 2。",
+      "comment": "卡比主题 Joy-Con 2 同日发售，与游戏共用一个档期。",
+      "source": "任天堂 · 官方公告",
+      "url": "https://www.nintendo.com/tw/topics/article/4x9TBHKwUtlAJta7isZPFx",
       "image": "images/kirby_kv.jpg",
       "credit": "任天堂《星之卡比 跃然世界》官方图",
       "imageSource": "https://www.nintendo.com/hk/topics/article/4x9TBHKwUtlAJta7isZPFx",
@@ -182,20 +237,25 @@
       "milestones": [
         {
           "date": "2027-03-04",
-          "title": "Switch 2 发售"
+          "title": "Switch 2 发售",
+          "source": "任天堂 · 官方公告",
+          "url": "https://www.nintendo.com/tw/topics/article/4x9TBHKwUtlAJta7isZPFx",
+          "summary": "《星之卡比 跃然世界》3 月 4 日登陆 Nintendo Switch 2。"
         }
       ],
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "detail": "任天堂在 12 月 2 日的公告中介绍了新角色赛蕾锡安，以及围墙外的世界。",
+      "checked": "2027-01-01T09:30:47+08:00"
     },
     {
       "id": "megaman_dual_override",
       "category": "游戏数码",
       "title": "洛克人：双重超载",
-      "summary": "卡普空《洛克人》系列新作，2027-04-23 发售（PS4/PS5/Xbox Series/Xbox One/Switch 系/PC），支持简体中文。",
-      "comment": "经典 2D 横版动作回归，双主角为洛克人与布鲁斯（TGS 访谈确认 ZERO 不同台）；新增「超载」与自定义芯片系统，12-17 起全平台预约开启。",
-      "detail": "12-18 发布第 3 弹宣传片，恰逢系列 39 周年。预约奖为「无头盔」外观 + 「原型辅助芯片」，官微 12-30 开奖。全平台预约已开启，发售前盯预购价格与限定版口径。",
-      "source": "卡普空官方（超能网）",
-      "url": "https://www.capcom-games.com/megaman/do/zh-hans/",
+      "summary": "《洛克人：双重超载》任天堂商店列出的发售日为 4 月 23 日。",
+      "comment": "Steam 商店在部分地区显示 4 月 22 日，发行商中文公告采用 4 月 23 日。",
+      "detail": "不同平台的解锁时间可能不同，此处采用任天堂新加坡地区商店的发售日期。",
+      "source": "任天堂 · 商店",
+      "url": "https://www.nintendo.com/sg/games/detail.html?id=70010000116865",
       "image": "images/megaman_kv.jpg",
       "credit": "卡普空《洛克人：双重超载》官方图",
       "imageSource": "https://www.capcom-games.com/megaman/do/zh-hans/",
@@ -204,82 +264,171 @@
       "milestones": [
         {
           "date": "2027-04-23",
-          "title": "正式发售"
+          "title": "正式发售",
+          "source": "任天堂 · 商店",
+          "url": "https://www.nintendo.com/sg/games/detail.html?id=70010000116865",
+          "summary": "《洛克人：双重超载》任天堂商店列出的发售日为 4 月 23 日。"
         }
       ],
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "references": [
+        {
+          "name": "Steam 商店",
+          "url": "https://store.steampowered.com/app/4223290/Mega_Man_Dual_Override/?curator_clanid=44688561&l=schinese"
+        }
+      ]
     },
     {
       "id": "zelda_live_action_movie",
       "category": "游戏数码",
       "title": "塞尔达传说",
-      "summary": "任天堂×索尼影业联手打造，韦斯·鲍尔执导，2027-04-30 中国内地/美国上映（法国/韩国 04-28、日本/中国香港 04-29）。",
-      "comment": "12-22 专场直面会公开首支正式预告，YouTube 24 小时播放近 4700 万；IMAX 特制拍摄，映前宣发节奏持续盯。",
-      "detail": "首支正式预告：海拉鲁草原/城堡/村落、卓拉领地、血月等场景亮相，林克绿色兜帽造型全程未开口；剧情为原创故事，围绕三角神力展开。演员：乌利·拉图基孚饰加侬多夫、迪辰·拉克曼饰英帕、山姆·尼尔饰海拉鲁国王罗姆、西蒙·赫尔伯格饰旅行商人特里；博·布拉加森饰塞尔达、本杰明·埃文·安斯沃思饰林克。任天堂承担过半制作费，索尼全球发行。",
-      "source": "腾讯新闻（3DM/新浪多源）",
-      "url": "https://news.qq.com/rain/a/20261227A0FC1A00",
+      "summary": "《塞尔达传说》真人电影的全球上映日为 4 月 30 日，日本提前一天上映。",
+      "comment": "尚未核实中国内地的发行日期，全球档期不代表内地开票。",
+      "detail": "索尼影业负责全球院线发行。12 月 22 日发布的首支预告展示了林克和塞尔达的真人造型。",
+      "source": "任天堂 · 电影公告",
+      "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260908.html",
       "image": "images/zelda_movie.jpg",
       "credit": "《塞尔达传说》真人电影官方海报（腾讯新闻转载）",
       "imageSource": "https://news.qq.com/rain/a/20261227A0FC1A00",
-      "updated": "2026-12-31T20:16:00+08:00",
+      "updated": "2027-01-01T09:30:47+08:00",
       "event": null,
       "milestones": [
         {
           "date": "2027-04-30",
-          "title": "真人电影内地上映"
+          "title": "真人电影全球上映",
+          "source": "任天堂 · 电影公告",
+          "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260908.html",
+          "summary": "《塞尔达传说》真人电影的全球上映日为 4 月 30 日，日本提前一天上映。"
         }
       ],
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "change": "4 月 30 日为全球档期，已撤下未获证实的内地定档标注。",
+      "references": [
+        {
+          "name": "预告及各地档期",
+          "url": "https://www.ithome.com/1/045/956.htm"
+        }
+      ]
     },
     {
       "id": "meta_vr_glasses_2027",
       "category": "游戏数码",
       "title": "Meta VR Glasses",
-      "summary": "Meta 2026 年 9 月 Connect 大会发布，官方定价 $1299.99（约 8739 元），计划 2027 年春季上市，具体日期未定档。",
-      "comment": "分体式设计：眼镜本体约 100g + 外置计算盒，5K Micro-OLED，骁龙 Reality Elite 平台；定档信号一出即更新。",
-      "source": "Meta 官方",
-      "url": "https://www.meta.com/",
+      "summary": "Meta VR Glasses 官网标价 1,299 美元，预计 2027 年春季上市。",
+      "comment": "眼镜与计算单元分离，支持眼动、手势和语音操作。",
+      "source": "Meta · 产品页",
+      "url": "https://www.meta.com/vr-glasses/",
       "image": "images/meta_vr_kv.jpg",
       "credit": "Meta VR Glasses 官方渲染图",
       "imageSource": "https://www.meta.com/",
       "updated": "2026-12-31T20:16:00+08:00",
       "event": null,
       "pending": "等上市日期",
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "detail": "春季是官方给出的上市窗口，尚未明确具体日期和中国市场价格。",
+      "checked": "2027-01-01T09:30:47+08:00",
+      "references": [
+        {
+          "name": "开发者说明",
+          "url": "https://developers.meta.com/vr/discover/meta-vr-glasses/"
+        }
+      ]
     },
     {
       "id": "armored_core_prisoners_vigil",
       "category": "游戏数码",
       "title": "装甲核心：囚徒守夜",
-      "summary": "TGA 2026 压轴官宣的 FromSoftware 新作，万代南梦宫发行，2027 年内发售（PS5 / Xbox Series / PC Steam），具体日期未定。",
-      "comment": "系列 30 周年纪念作、体量为系列最大：以 AC6 机甲动作为基础，内战国度与人造太阳全新世界观；新「远程僚机系统」支持双人合作与跨平台联机，FS 社首款跨平台作品。",
-      "detail": "新武器「枪械砍刀」亮相。12-16 游民晨报补充：任务数超 AC6、可中途更换机体、高难度 Boss 保留。定档信号一出即更新。",
-      "source": "游民星空",
-      "url": "https://www.gamersky.com/news/202612/2265684.shtml",
+      "summary": "《装甲核心：囚徒守夜》确认于 2027 年登陆 PS5、Xbox Series X|S 和 PC。",
+      "comment": "新作支持单人及跨平台合作，PC 版通过 Steam 发行。",
+      "detail": "FromSoftware 于 12 月 11 日公布新作。日本由 FromSoftware 发行，海外由万代南梦宫发行。",
+      "source": "万代南梦宫 · 游戏公告",
+      "url": "https://www.bandainamcoent.com/news/armored-core-prisoners-vigil-a-new-entry-in-the-franchise-coming-2027",
       "image": "images/armored_core_kv.jpg",
       "credit": "FromSoftware《装甲核心：囚徒守夜》官宣图（游民星空转载）",
       "imageSource": "https://www.gamersky.com/news/202612/2265684.shtml",
       "updated": "2026-12-31T20:16:00+08:00",
       "event": null,
       "pending": "等发售日期",
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "checked": "2027-01-01T09:30:47+08:00"
     },
     {
       "id": "burn_nor_blaze_test",
       "category": "游戏数码",
       "title": "不完全燃烧（Burn Nor Blaze）",
-      "summary": "已开启 PC 技术测试，仅限 Windows 平台，测试结束后删档。",
-      "comment": "12-28 媒体试玩报道确认不做角色扭蛋（角色免费获取，商业化在外观），共享世界+小队副本+任务三层框架；测试结束时间待官方通知。",
-      "detail": "12-03 全球首曝 PV 并开启 PC 技术性测试招募（12-20 23:59 截止、12-23 前通知资格），最低配置 RTX 2070 / 16GB。12-27 技术测实机流出：四人共斗、预约破百万，官方称「很快更大规模公测」。主创承认镜头/特效/手感仍有毛刺。",
-      "source": "库洛游戏官方",
-      "url": "https://bnb.kurogames.com/",
+      "summary": "《不完全燃烧》12 月 25 日开启 Windows 技术测试，采用小规模、不计费、删档保密的形式。",
+      "comment": "本轮报名已于 12 月 20 日结束，未公布正式发售日。",
+      "detail": "官方招募公告将结束时间留待另行通知，本轮信息不代表后续公测条件。",
+      "source": "不完全燃烧 · 官方动态",
+      "url": "https://www.bilibili.com/opus/1277431079717830664",
       "image": "images/burn_nor_blaze_kv.webp",
       "credit": "库洛《不完全燃烧》官网主视觉",
       "imageSource": "https://bnb.kurogames.com/",
       "updated": "2026-12-31T20:16:00+08:00",
       "event": null,
       "pending": "等发售日期",
-      "baseline": "2026-12-31T20:16:00+08:00"
+      "baseline": "2026-12-31T20:16:00+08:00",
+      "checked": "2027-01-01T09:30:47+08:00"
+    },
+    {
+      "id": "xiaomi_18_pro_india",
+      "category": "游戏数码",
+      "title": "Xiaomi 18 Pro",
+      "summary": "小米印度官网确认 1 月 7 日在印度发布 Xiaomi 18 Pro。",
+      "comment": "印度版公布了 6,000mAh 电池和 6.4 英寸屏幕。与其他市场对比时要区分地区版本。",
+      "detail": "官方预告还列出了背屏、徕卡双 2 亿像素主摄与长焦组合。该日期只适用于印度市场。",
+      "source": "小米印度官网",
+      "url": "https://www.mi.com/in/event/xiaomi-18-pro/",
+      "image": "images/xiaomi18pro_in.webp",
+      "credit": "Xiaomi India · Xiaomi 18 Pro 发布预告",
+      "imageSource": "https://www.mi.com/in/event/xiaomi-18-pro/",
+      "updated": "2027-01-01T09:31:30+08:00",
+      "checked": "2027-01-01T09:31:30+08:00",
+      "change": "印度发布 · 01月07日",
+      "event": null,
+      "milestones": [
+        {
+          "date": "2027-01-07",
+          "title": "印度发布",
+          "summary": "小米印度官网确认 1 月 7 日在印度发布 Xiaomi 18 Pro。",
+          "source": "小米印度官网",
+          "url": "https://www.mi.com/in/event/xiaomi-18-pro/"
+        }
+      ]
+    },
+    {
+      "id": "until_dawn_2_ps5",
+      "category": "游戏数码",
+      "title": "直到黎明 2",
+      "summary": "《直到黎明 2》定于 1 月 28 日登陆 PS5，由 Firesprite 开发。",
+      "comment": "新角色、新地点和独立故事，没玩过前作也能直接进入剧情。",
+      "detail": "本作围绕灵异视频团队 Dead True 的离岛探险展开。玩家的选择会影响队员能否生还。",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/09/03/until-dawn-2-launches-january-28/",
+      "image": "images/until_dawn_2.png",
+      "credit": "PlayStation Blog · Until Dawn 2 公告封面",
+      "imageSource": "https://blog.playstation.com/2026/09/03/until-dawn-2-launches-january-28/",
+      "updated": "2027-01-01T09:31:30+08:00",
+      "checked": "2027-01-01T09:31:30+08:00",
+      "change": "PS5 发售 · 01月28日",
+      "event": null,
+      "milestones": [
+        {
+          "date": "2027-01-28",
+          "title": "PS5 发售",
+          "summary": "《直到黎明 2》定于 1 月 28 日登陆 PS5，由 Firesprite 开发。",
+          "source": "PlayStation Blog",
+          "url": "https://blog.playstation.com/2026/09/03/until-dawn-2-launches-january-28/"
+        }
+      ],
+      "references": [
+        {
+          "name": "PS5 游戏页",
+          "url": "https://www.playstation.com/en-sg/games/until-dawn-2/"
+        }
+      ]
     }
   ]
 }
