@@ -118,24 +118,29 @@
    "id": "claude_unsubscribe_wave",
    "category": "热点追踪",
    "title": "Claude 退订潮",
-   "summary": "Anthropic 官宣已关闭设备检测测试、正在删除所收集数据（依法须保留的除外）；聊天标题外传爆料经复测部分反转；集体诉讼起诉书细节充实（56 页、11 项诉因、索赔超 500 万美元）。",
-   "comment": "官方披露的“少于 10%”是测试覆盖比例，不能解读为退订率；Bellamy 爆料系单方披露，复测已现部分反转，未经 Anthropic 证实。目前未查到官方退订总数。",
-   "detail": "官方称桌面端测试未覆盖 Team 和 Enterprise，已关闭测试并删除收集数据（依法须保留的除外）。事件源于 Anthropic 2026-12-18 官宣限制外部预训练研究。12-31 研究员 David Bellamy 披露 Claude 桌面应用曾向 Sift Science 发送账户 ID、设备指纹、聊天链接及私密对话明文标题（9-11 缓存记录含健康类聊天标题+约 75 项指纹参数）；另一博主复测发现账户信息与指纹被发送、但未发现标题和链接外传，且代码中存在疑似阻止标题外发的保护机制（加入时间不明）——爆料部分反转，Anthropic 未就爆料本身回应。两名付费用户 12-30 在加州北区联邦法院提起拟议集体诉讼（案号 3:26-cv-17205）：56 页起诉书、11 项诉因，原告为得州 Claude Pro 用户 Boswell 与密歇根 Claude Max 用户 Downey（已退订卸载），索赔超 500 万美元，要求禁止用涉案数据关联账号、未来类似检测须单独取得同意。MITNC 采用量 17902 仓库、4544 名开发者、239,013 星（截至 12-29）；十余家公益组织就「囤积-销毁」向 FTC 致信（12-31）。社区自报退订账本无新更新，仍 402 条、年化约 32.9 万美元（12-30 口径）。Anthropic 2026-11-19 纳斯达克上市，12 月市值一度突破 2 万亿美元。",
-   "source": "Anthropic · 测试说明",
-   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "summary": "Claude 桌面端的两次独立检查都发现了发往 Sift 的账户 ID 和设备指纹，但对聊天标题是否一并发送，结果不同。",
+   "comment": "两次检查涉及不同时间的记录。近期样本没发现标题，无法排除早期曾发送。Anthropic 尚未公布退订总数。",
+   "detail": "David Bellamy 称，旧缓存中有请求包含聊天标题和链接。开发者 Priyesh 检查了 12 月 25 日至 31 日的 6 条近期请求，未发现这两项。两人的发现涉及第三方反欺诈服务 Sift。\n\n另一起争议涉及 Anthropic 自行开展的桌面端反欺诈测试。官方称测试已停止，正在删除所收集的数据，依法须保留的部分除外。测试覆盖不到 10% 的个人版账户，该比例不代表退订率。两名用户于 12 月 30 日提起拟议集体诉讼，起诉书列出 11 项诉因，相关指控尚未经法院认定。",
+   "source": "Stock Analysis · 两次检查对照",
+   "url": "https://stockanalysis.com/news/anthropic-claude-desktop-sift-chat-titles/",
    "image": "images/anthropic_claude.jpg",
    "credit": "Anthropic 官方 News 页头图",
    "imageSource": "https://www.anthropic.com/news",
    "updated": "2027-01-01T12:04:23+08:00",
    "event": null,
-   "baseline": "2027-01-01T12:04:23+08:00",
-   "checked": "2027-01-01T12:04:23+08:00",
+   "baseline": "2026-12-31T14:15:44+08:00",
+   "checked": "2027-01-01T12:12:10+08:00",
    "references": [
+    {
+     "name": "Anthropic · 测试说明",
+     "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
     {
      "name": "起诉方公告",
      "url": "https://www.hallattorneys.com/news/anthropic-class-action"
     }
-   ]
+   ],
+   "change": "桌面端两次检查对聊天标题是否外传得出不同结果。"
   },
   {
    "id": "rain_city_version_approval",
