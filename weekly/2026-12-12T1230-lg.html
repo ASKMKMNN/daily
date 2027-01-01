@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>
+try{
+  var t=localStorage.getItem('lg-theme');
+  if(t==='light')document.documentElement.classList.add('light');
+  else document.documentElement.classList.add('dark');
+}catch(e){}
+</script>
+<title>游戏数码动态</title>
+<!--
+设计判断：
+1. 视觉锚点：报纸副刊式编辑风——墨色底、暖白正文、朱红强调，配合等宽数字，像一份"科技档期号外"。
+2. 封面概念：390px 上前两秒看到一行超尺度衬线大标题"只看旗舰正主"，标题本身就是主视觉；标题下直接接纵向时间轨（结构开场）。
+3. 编辑标记：每条档期前的朱红等宽日期编号，全篇沿用。
+本版（v17）按用户 2026-12-06 要求：游戏盯梢范围放宽——前瞻直播、新版本开服日也纳入；新增库洛《不完全燃烧》条目（12-25 PC 技术性测试，12-03 首曝、12-20 招募截止）。
+-->
+<style>
+:root{
+  --paper:#181817;
+  --ink:#e9e5da;
+  --ink-soft:#a39c8f;
+  --accent:#ff6b3d;
+  --accent-soft:rgba(255,107,61,.12);
+  --line:#34322d;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  --display:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+  --body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark light}
+html.light{
+  --paper:#f7f3ea;
+  --ink:#1c1a17;
+  --ink-soft:#57534b;
+  --accent:#d43d1a;
+  --accent-soft:rgba(212,61,26,.09);
+  --line:#d8d0c0;
+}
+html.light body{
+  background-image:repeating-linear-gradient(0deg,transparent 0 2px,rgba(28,26,23,.012) 2px 3px);
+}
+.theme-btn{
+  position:fixed;top:12px;right:14px;z-index:20;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);color:var(--ink-soft);
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  cursor:pointer;min-height:30px;
+}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.75;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.018) 2px 3px);
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+
+/* ---------- 封面 ---------- */
+.cover{padding:34px 0 8px}
+.kicker{
+  font-family:var(--mono);
+  font-size:12px;letter-spacing:.18em;
+  color:var(--accent);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(44px,13vw,72px);
+  line-height:1.06;
+  letter-spacing:.01em;
+  margin:14px 0 6px -4px;
+}
+h1 .accent{color:var(--accent)}
+.cover .lede{
+  font-size:17px;color:var(--ink-soft);
+  margin-top:14px;max-width:30em;
+}
+.cover .lede strong{color:var(--ink)}
+.updated{
+  font-family:var(--mono);font-size:12px;color:var(--ink-soft);
+  margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
+}
+
+/* ---------- 时间轨 ---------- */
+.timeline{padding:30px 0 10px}
+.section-head{
+  display:flex;align-items:baseline;gap:12px;
+  margin-bottom:6px;
+}
+.section-head h2{
+  font-family:var(--display);font-size:24px;font-weight:900;
+}
+.section-head .count{
+  font-family:var(--mono);font-size:12px;color:var(--accent);
+}
+.section-head .hint{
+  font-size:13px;color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.tl{list-style:none;border-left:2px solid var(--ink);margin-left:6px}
+.tl li{position:relative;padding:16px 0 16px 20px;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:none}
+.tl li::before{
+  content:"";position:absolute;left:-7px;top:26px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--paper);border:2.5px solid var(--accent);
+}
+.empty-track{
+  padding:14px 0 4px 20px;
+  font-size:14.5px;color:var(--ink-soft);
+}
+.date-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.date{
+  font-family:var(--mono);font-size:20px;font-weight:700;color:var(--accent);
+  letter-spacing:.02em;
+}
+.date small{font-size:12px;color:var(--ink-soft);font-weight:400}
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  padding:2px 8px;border:1px solid var(--ink);border-radius:2px;
+  color:var(--ink);
+}
+.tag.rumor{border-color:var(--ink-soft);color:var(--ink-soft);border-style:dashed}
+.tl h3{font-size:17px;font-weight:700;margin-top:4px;line-height:1.5}
+.tl h3 a{
+  color:inherit;text-decoration:none;
+  border-bottom:1px dashed rgba(163,156,143,.55);
+  padding-bottom:1px;
+}
+.tl h3 a:hover,.tl h3 a:focus-visible{
+  color:var(--accent);border-bottom-color:var(--accent);
+}
+.tl h3 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tl p{font-size:14.5px;color:var(--ink-soft);margin-top:4px}
+.tl p b{color:var(--ink);font-weight:600}
+.tl figure{margin-top:12px}
+.tl figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.cal-btn{
+  margin-left:auto;
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  padding:4px 12px;min-height:30px;
+  border:1px solid var(--accent);border-radius:999px;
+  background:transparent;color:var(--accent);
+  cursor:pointer;flex-shrink:0;
+}
+.cal-btn:hover,.cal-btn:focus-visible{background:var(--accent-soft)}
+.cal-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.note{
+  margin:36px 0 8px;padding:18px 18px 16px;
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+}
+.note h2{font-family:var(--display);font-size:19px;font-weight:900;margin-bottom:6px}
+.note p{font-size:14.5px;color:var(--ink);margin:0}
+
+.sources{padding:26px 0 40px;border-top:1px solid var(--line)}
+.sources h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:10px}
+.sources li{font-size:12.5px;color:var(--ink-soft);line-height:1.9;list-style:none}
+.sources li a{color:var(--ink-soft)}
+
+footer{padding:0 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+
+/* 日期标签：绝对日期兜底 */
+[data-date-absolute]{display:none}
+@media print{
+  [data-date-label]{display:none}
+  [data-date-absolute]{display:inline}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+/* 首屏显现 */
+.cover h1,.cover .lede,.kicker{animation:rise .6s ease-out both}
+.cover .lede{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+<button class="theme-btn" type="button" id="themeBtn" aria-label="切换深色或浅色模式">深浅</button>
+<div class="wrap">
+
+  <!-- 封面 -->
+  <header class="cover">
+    <p class="kicker">数码新品发布日历 · 旗舰与重要新品 · 持续更新</p>
+    <h1>只看旗舰<span class="accent">正主</span>。</h1>
+    <p class="lede">只放<strong>还没发生的</strong>：已发布、已开售的一律移出。一条时间轴按日期往下排，发布会、开售、游戏节点混排——游戏放宽为值得看的都报：官宣、发售、测试、前瞻、开服日，以及有话题性的新作动态；常规补丁仍不报。手机只收主品牌旗舰（标准版按旗舰）；耳机、音箱、VR 等其他电子产品适当放宽，有话题性的中高端新品也收。日期待定的排在最后。</p>
+    <p class="updated">信息整理于 2026年12月12日 · 每天中午前更新盯梢</p>
+  </header>
+
+  <!-- 单一时间轴 -->
+  <section class="timeline">
+    <ul class="tl">
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2026-12-14" aria-label="2026年12月14日">
+            <span data-date-label>12月14日</span>
+            <span data-date-absolute aria-hidden="true">12月14日</span>
+          </time>
+          <small class="date" style="font-size:13px;color:var(--ink-soft)">11:00</small>
+          <span class="tag">公测</span>
+          <button type="button" class="cal-btn" data-cal-title="《白银之城》公测" data-cal-start="20261214T110000" data-cal-end="20261214T120000" data-cal-desc="12-14 11:00 全球同步公测，预下载已开启。开服兑换码 SILVERPALACE1214（12-21前）；预约奖励四星角色考狄莱·坏学生、演绎弹×20，公测后游戏内邮件发放。">加日历</button>
+        </div>
+        <h3><a href="https://m.weibo.cn/detail/5375256170859836" target="_blank" rel="noopener">《白银之城》公测</a></h3>
+        <p>乐元素转型之作：<b>虚幻引擎 5 打造的维多利亚风侦探开放世界</b>，登陆 PC、PS5 和移动端，预约量已破 1500 万。<b>12-14 11:00 全球同步公测，预下载现已开启</b>。开服兑换码 <b>SILVERPALACE1214</b>（12-21 前有效）；预约里程碑奖励全部解锁，公测后经游戏内邮件发放四星角色「考狄莱·坏学生」与演绎弹×20。PC 版需预留 115GB 存储、推荐 RTX 3060 级显卡，要玩的提前腾空间。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/vXHwSYpJijsAAAAAAAAAAAAAcxjvAQBr/original" alt="《白银之城》实机画面：维多利亚风街景" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2026-12-17" aria-label="2026年12月17日">
+            <span data-date-label>12月17日</span>
+            <span data-date-absolute aria-hidden="true">12月17日</span>
+          </time>
+          <span class="tag">版本更新</span>
+          <button type="button" class="cal-btn" data-cal-title="《异环》1.6 版本「绯愿的终幕曲」上线" data-cal-start="20261217" data-cal-desc="版本更新后开启，卡池上半妮夏、下半绘莉；海外版12-24。">加日历</button>
+        </div>
+        <h3><a href="https://m.weibo.cn/detail/5372085276247702" target="_blank" rel="noopener">《异环》1.6 版本「绯愿的终幕曲」上线</a></h3>
+        <p>12-09 前瞻直播官宣：<b>12-17 版本更新后开启</b>（海外版 12-24）。卡池上半<b>妮夏</b>（S 级魂属性，「荡头发」钩索跑图出圈）、下半<b>绘莉</b>（S 级咒属性，噗卡集团掌门人，召唤 + 治疗 + 增益副 C），另有两名复刻；新活动「昔日旧影」Boss 车轮战（角色有上场次数限制）、轨外之境第 17 期改三关卡。作为 1.0 大版本收官篇，福利和 2.0 铺垫值得看。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/zej4ToNr_YMAAAAAAAAAAAAAcxjvAQBr/original" alt="《异环》1.6「绯愿的终幕曲」前瞻主视觉" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2026-12-25" aria-label="2026年12月25日">
+            <span data-date-label>12月25日</span>
+            <span data-date-absolute aria-hidden="true">12月25日</span>
+          </time>
+          <span class="tag">技术性测试</span>
+          <button type="button" class="cal-btn" data-cal-title="《不完全燃烧》PC 技术性测试开启" data-cal-start="20261225" data-cal-desc="库洛多人动作共斗新作，小规模不计费删档，仅Windows端，最低RTX 2070。报名12-20 23:59截止。">加日历</button>
+        </div>
+        <h3><a href="https://www.gamersky.com/news/202612/2258944.shtml" target="_blank" rel="noopener">《不完全燃烧》PC 技术性测试开启</a></h3>
+        <p>库洛（鸣潮原班团队）首款多人动作共斗新作，机械与魔法幻想世界，四人组队 1 坦 2 输出 1 奶围猎巨型 Boss。12-03 首曝即开测试招募——<b>官网填问卷报名，12-20 23:59 截止，12-23 前出资格通知</b>。测试为小规模、不计费、删档，仅 Windows 端，最低配置 RTX 2070。正式发售时间未公布，继续盯。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/ROb0Qolf1xEAAAAAAAAAAAAAcxjvAQBr/original" alt="《不完全燃烧》首曝PV画面：燃烧的角色" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <span class="date" style="font-size:20px">待定</span>
+          <span class="tag rumor">2027 年春</span>
+        </div>
+        <h3>Meta VR Glasses</h3>
+        <p>Meta 在 2026 年 9 月 Connect 大会发布，官方定价 <b>$1299.99（约 8739 元）</b>，计划 <b>2027 年春季上市</b>，具体日期未定档。分体式设计：眼镜本体约 100g + 外置计算盒，5K Micro-OLED，骁龙 Reality Elite 平台。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/df8cT43CReUAAAAAAAAAAAAAcxjvAQBr/original" alt="Meta VR Glasses 官方渲染图" loading="lazy" decoding="async"></figure>
+      </li>
+      <li data-image-unit data-image-state="available">
+        <div class="date-row">
+          <time data-event-date datetime="2027-01-15" aria-label="2027年1月15日">
+            <span data-date-label>2027年1月15日</span>
+            <span data-date-absolute aria-hidden="true">2027年1月15日</span>
+          </time>
+          <small class="date" style="font-size:13px;color:var(--ink-soft)">10:00</small>
+          <span class="tag">公测上线</span>
+          <button type="button" class="cal-btn" data-cal-title="《无限大》全球公测" data-cal-start="20270115T100000" data-cal-end="20270115T110000" data-cal-desc="网易雷火都市开放世界RPG，2027-01-15 10:00 全球全平台同步上线，本体免费。">加日历</button>
+        </div>
+        <h3><a href="https://ananta.163.com/index.html" target="_blank" rel="noopener">《无限大》（ANANTA）全球公测</a></h3>
+        <p>网易雷火 Naked Rain 的二次元都市开放世界 RPG，<b>2027-01-15 10:00 全球全平台同步上线</b>（PC/PS5/移动端，本体免费、放弃抽卡模式）。12-08 发布 8 分钟终极实机并开启 PS5 全球预购（国服预购包 68 元），全球预约约 2700 万+。都市探索 + 功夫战斗 + 社媒粉丝系统，重霄地图以杭州、上海为灵感。</p>
+        <figure data-image-region><img src="https://mdn.alipayobjects.com/emerald/afts/img/Ayw2Q5LuieAAAAAAAAAAAAAAcxjvAQBr/original" alt="《无限大》（ANANTA）主视觉" loading="lazy" decoding="async"></figure>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 提醒方式 -->
+  <div class="note">
+    <h2>这份日历我替你盯着</h2>
+    <p>每天中午前我会查一遍最新官宣和排期变化：新节点按日期插进这条轴，发生完的自动移出，日期待定的（比如 Meta VR Glasses）等官方定档了再排进去。12-10 三节点日已收官：小米18 定价 5499 起（国补后 4999，发布即开售）、音箱 2 Pro 定价 599（超出 399 预期线）、Pura X Max 全球版发布但海外定价未公布。今晨 TGA 2026 落幕：<b>《影之刃零》获最佳动作游戏</b>，继《黑神话》后再为国产游戏摘奖；年度游戏归属截至发稿未见权威确认，完整名单见下方来源。下一个重点：12-14《白银之城》公测——<b>11:00 开服，预下载已开启</b>，兑换码和配置要求见条目。想调整盯的范围随时说。</p>
+    <p style="margin-top:8px">每条日期旁的「加日历」会生成一个日历文件（.ics），下载后点开即可导入手机系统日历；日期待定的条目暂不提供。想让我直接帮你写进日历的节点，跟我说一声就行。</p>
+  </div>
+
+  <!-- 来源 -->
+  <section class="sources">
+    <h2>信息来源与说明</h2>
+    <ul>
+      <li>12月6日改版（v17）：游戏盯梢范围放宽——前瞻直播、新版本开服日也纳入；新增库洛《不完全燃烧》条目。</li>
+      <li>《不完全燃烧》（Burn Nor Blaze）：库洛自研首款多人动作游戏，12-03 全球首曝 PV 并开启 PC 技术性测试招募（招募 12-20 23:59 截止、12-23 前通知资格），测试 12-25 开启，小规模不计费删档、仅 Windows 端、最低配置 RTX 2070；正式发售时间未公布（触乐、游民星空、每日经济新闻、TapTap）。</li>
+      <li>Meta VR Glasses：2026 年 9 月 Connect 大会发布，官方定价 $1299.99（约 8739 元），计划 2027 年春季上市，具体日期官方未定档；分体式设计（眼镜约 100g + 计算盒）、5K Micro-OLED、骁龙 Reality Elite。</li>
+      <li>游戏节点：《白银之城》12-14 公测、预约破 1500 万（中国经营网、红手指）。</li>
+      <li>小米智能音箱 2 Pro：12-03 上架小米商城开启预约，12-10 19:00 发布会揭晓价格（与小米18 同场）、20:00 开售（快科技/凤凰网、微信公众平台多源）；<b>12-10 发布会公布定价 599 元</b>，超出 399 预期线，国补后约 509 元。</li>
+      <li>华为 Pura X Max 全球版 12-10 伊斯坦布尔发布会定档（IT之家、凤凰科技）；11-30 官宣同场八大全场景新品：WATCH Air、FreeBuds 7、MatePad Air Z、FreeClip 2 Color Play/2S、WiFi Mesh X2 Pro 等（搜狐科技转官方）。</li>
+      <li>12月6日口径更新（v20）：经用户确认，主品牌数字旗舰的标准版（数字版）也按旗舰收录，小米18 标准版纳入关注；子品牌与中端机仍不收录。</li>
+      <li>小米18 标准版：12-07 官方定档 12-10 19:00 发布会（界面新闻、网易科技/凤凰科技），12-08 官方公布核心配置——第六代骁龙8至尊版 2nm、徕卡双 2 亿双大底三摄、6.4 英寸 M11 直屏（峰值 4000nits）、7250mAh 金沙江电池 + 100W/50W 双快充、12+256 起步（小米官方微博、IT之家、新浪科技）；12-09 卢伟冰定价表态：2nm 旗舰补贴前最低 5699、4999「确实做不到」（IT之家）；12-10 预热补国补 6000 元线（实付 15% 封顶 500 元，超线无补贴）与同场新品阵容：小米手表6（钛中框/蓝宝石玻璃/1.46mm 窄边框）、小米 AI 眼镜 Pro、米家全效空气净化器 2 Ultra 等（快科技、大众网）。</li>
+      <li>12月7日更新（v22）：新增《异环》1.6 前瞻（12-09 19:30，官方定档）与版本上线（媒体口径 12-17，待前瞻确认）两条；燕云十六声「江南」新版本经用户确认不收录；深色主题经用户确认保留。</li>
+      <li>《异环》1.6「绯愿的终幕曲」：前瞻特别节目 12-09 19:30 播出（官方微博、TapTap、233乐园多源）；媒体称 1.6 版本 12-17 更新、新角色妮夏/绘莉、残虹与伊洛伊复刻，均为爆料口径，以官方为准。</li>
+      <li>12月8日更新（v27）：新增 TGA 2026 颁奖典礼条目——洛杉矶孔雀剧院，北京时间 12-11 08:30 直播（TGA 官方、新浪游戏、Polygon 多源）；年度游戏六强：GTA6（8 项提名领跑）、影之刃零（5 项，唯一国产 GOTY 候选）、生化危机：安魂曲、控制：共振、007 初露锋芒、塞尔达：时之笛重制版；玩家之声终投 12-10 10:00 截止，五强含鸣潮。</li>
+      <li>12月8日更新（v24）：新增《无限大》2027-01-15 全球公测条目（官方定档，PS 国服商店 10:00 上线）；《雷顿教授与蒸汽新世界》经用户确认不收录。</li>
+      <li>《无限大》（ANANTA）：网易雷火 Naked Rain 都市开放世界 RPG，2026-08 科隆展定档 2027-01-15 全球全平台上线，本体免费、放弃抽卡；12-08 发布 8 分钟终极实机并开启 PS5 全球预购（国服预购包 68 元，支持 PS5 Pro 增强），全球预约约 2726 万（快科技、网易、17173、游民星空多源）。</li>
+      <li>12月8日口径更新（v25）：经用户确认，游戏盯梢放宽为「值得看的都报」——官宣、发售、测试、前瞻、开服日及有话题性的新作动态均收，常规补丁仍不报；手机口径不变（主品牌旗舰 + 标准版，子品牌不看）。</li>
+      <li>12月8日口径更新（v26）：经用户确认，耳机、音箱、VR 等手机以外电子产品适当放宽——除重磅产品外，有话题性的中高端新品也收；手机口径不变。</li>
+      <li>12月9日更新（v29）：日历条目标题已加链接，点击标题可跳转该条信息的主来源（官方微博/官网或首发报道）；Meta VR Glasses 暂无可靠官方公告页，待定档后补挂。</li>
+      <li>12月9日晚更新（v30）：《异环》1.6 前瞻结果落定——12-17 版本更新后开启（海外版 12-24），卡池上半妮夏、下半绘莉，新活动「昔日旧影」车轮战（官方公众号）；12-09 前瞻条目已按「发生完移出」规则移除。小米18 补充「发布会结束立即开售」（卢伟冰表态）与媒体预计定价区间 5099–5899（网易科技）。Pura X Max 同场清单补 WATCH Ultimate 2 雪域白，国行出货改用官方口径「上市四个月破 120 万台」。</li>
+      <li>12月10日晚更新（v32）：三节点日收官，三个 12-10 条目按「发生完移出」规则移除，结果如下——①小米18 定价 5499 元起（12+256），国补到手 4999；12+512 首销 5799（国补 5299）、16+512 首销 6299、16+1TB 7499，发布即开售（界面新闻、北京日报、快科技多源）；同场小米 AI 眼镜 Pro 2799 元（首发国补 2379.15）。②音箱 2 Pro 定价 599 元，超 399 预期线。③Pura X Max 全球版伊斯坦布尔发布：海外定价与开售时间未公布，运行 EMUI 16（非鸿蒙），配色零度白/波尔多红/幻夜黑/橄榄金，规格 12+256 / 12+512；国内阔折叠家族累计销量超 500 万台、Pura X Max 一款占 165 万台（截至 11-29，快科技/微信公众平台）。</li>
+      <li>12月11日更新（v33）：标题改为一行；时间轴每条配官方或首发报道配图；新增「加日历」按钮——点击生成 .ics 日历文件，下载后导入手机系统日历，日期待定条目不提供。</li>
+      <li>12月11日午间更新（v34）：TGA 2026 颁奖典礼今晨举行，条目按「发生完移出」规则移除，结果——<b>《影之刃零》获最佳动作游戏</b>，继 2024《黑神话：悟空》后第二款获 TGA 奖项类别的国产游戏（新京报）；其他已确认奖项：最佳叙事与最佳游戏音乐《GTA6》、最佳持续运营《巫师3》、最佳独立《挖掘者米娜》、最佳手游《燕云十六声》、最佳表演曼尼·L·佩雷斯（GTA6）、最佳VR《小小梦魇VR》、最佳艺术指导《时之笛》重制版、最佳电竞《英雄联盟》（腾讯新闻、游民星空、微博知未科技多源）；<b>年度游戏归属截至发稿未见权威确认</b>。压轴新作官宣（网易汇总，低权威）：《巫师4》确认 2028（Lady Gaga 参演）、《双人成行2》官宣 2028、《王国之心4》2027 年末、《喋血复仇2》2027-05-27、《堕落之主2》2027-04-29。小米18 首销战报：开售 4 小时销量超上代同期 28 小时（卢伟冰，IT之家/凤凰网）。</li>
+      <li>12月12日更新（v35）：①TGA 2026 完整结果权威确认——<b>年度游戏《GTA6》</b>，8 项评审提名拿下 7 项（年度游戏、最佳游戏指导、最佳叙事、最佳配乐、最佳音效、最佳动作/冒险、最佳表演），另获玩家之声，合计 8 项为全场最多；唯一失手的评审奖是最佳艺术指导（归《时之笛》重制版）（新京报、游民星空完整名单）。②《白银之城》条目细化：12-14 <b>11:00</b> 全球同步公测、预下载已开启，兑换码 SILVERPALACE1214（12-21 前），预约奖励四星角色考狄莱·坏学生 + 演绎弹×20，PC 需 115GB 存储、推荐 RTX 3060（官方微博、TapTap）。③华为 Pura X Max 全球版海外定价公布：12+256 <b>1849 欧</b>、12+512 <b>1999 欧</b>，英国已开售（YugaTech 等海外媒体，中权威）。④行业动态一句：三星被曝为 Galaxy S27 系列定差异化定价策略——标准版不涨价、Ultra 涨幅控制在 10% 以内（IT之家转 sammyguru，爆料口径）；Counterpoint 预计 2026 全球手机 SoC 出货量降 20%、旗舰 SoC 均价涨约 20%（快科技）。</li>
+      <li>页面为快照，整理时间 2026年12月12日，不代表之后的最新变化。默认深色主题（按用户深色偏好），右上角可切换。</li>
+    </ul>
+  </section>
+
+  <footer>数码新品发布日历 · 由灵光持续盯梢整理</footer>
+</div>
+
+<script>
+(() => {
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem('lg-theme'); } catch(e) {}
+  const isDark = () => saved !== 'light';
+  function apply() {
+    const dark = isDark();
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    btn.textContent = dark ? '浅色' : '深色';
+  }
+  btn.addEventListener('click', () => {
+    saved = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('lg-theme', saved); } catch(e) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+<script>
+(() => {
+  const timeZone = 'Asia/Shanghai';
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const nodes = [...document.querySelectorAll('time[data-event-date]')];
+  let lastDay = '';
+  function refresh(force = false) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date())
+      .map(part => [part.type, part.value]));
+    const today = `${parts.year}-${parts.month}-${parts.day}`;
+    if (!force && today === lastDay) return;
+    lastDay = today;
+    const next = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + 1));
+    const tomorrow = next.toISOString().slice(0, 10);
+    for (const node of nodes) {
+      const date = node.getAttribute('datetime');
+      const [year, month, day] = date.split('-').map(Number);
+      const absolute = `${year}年${month}月${day}日`;
+      node.setAttribute('aria-label', absolute);
+      node.querySelector('[data-date-absolute]').textContent = absolute;
+      let label;
+      if (date === today) label = '今天';
+      else if (date === tomorrow) label = '明天';
+      else label = `${month}月${day}日`;
+      node.querySelector('[data-date-label]').textContent = label;
+    }
+  }
+  refresh(true);
+  setInterval(() => refresh(), 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh(true);
+  });
+  window.addEventListener('pageshow', () => refresh(true));
+})();
+</script>
+<script>
+(() => {
+  const pad = n => String(n).padStart(2,'0');
+  const esc = s => s.replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;').replace(/\r?\n/g,'\\n');
+  function icsFor(btn){
+    const title = btn.dataset.calTitle || '日程';
+    const start = btn.dataset.calStart || '';
+    const end = btn.dataset.calEnd || '';
+    const desc = btn.dataset.calDesc || '';
+    const allDay = !start.includes('T');
+    const now = new Date();
+    const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//lingguang//game-digital-calendar//CN','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${Date.now()}-${Math.random().toString(36).slice(2)}@lingguang`,`DTSTAMP:${stamp}`,`SUMMARY:${esc(title)}`];
+    if (allDay) {
+      lines.push(`DTSTART;VALUE=DATE:${start}`);
+      const y = +start.slice(0,4), m = +start.slice(4,6), d = +start.slice(6,8);
+      const next = new Date(Date.UTC(y, m-1, d+1));
+      lines.push(`DTEND;VALUE=DATE:${next.getUTCFullYear()}${pad(next.getUTCMonth()+1)}${pad(next.getUTCDate())}`);
+    } else {
+      lines.push(`DTSTART:${start}`);
+      if (end) lines.push(`DTEND:${end}`);
+    }
+    if (desc) lines.push(`DESCRIPTION:${esc(desc)}`);
+    lines.push('END:VEVENT','END:VCALENDAR');
+    return lines.join('\r\n');
+  }
+  document.querySelectorAll('.cal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      try {
+        const blob = new Blob([icsFor(btn)], {type:'text/calendar;charset=utf-8'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${btn.dataset.calTitle}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      } catch(e) {}
+    });
+  });
+  document.querySelectorAll('.tl li[data-image-unit] img').forEach(img => {
+    img.addEventListener('error', () => {
+      const unit = img.closest('[data-image-unit]');
+      if (!unit) return;
+      unit.setAttribute('data-image-state','unavailable');
+      const region = img.closest('[data-image-region]');
+      if (region) region.remove();
+    });
+  });
+})();
+</script>
+</body>
+</html>
