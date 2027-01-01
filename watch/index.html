@@ -409,6 +409,71 @@ dialog textarea{width:100%;margin:15px 0;padding:12px;font:14px var(--body);colo
 #news .ongoing .tl.single li figure figcaption{font-size:10px}
 #news .ongoing summary strong{font-size:17px}
 @media(max-width:700px){#news .ongoing .tl.single li{display:flex;gap:10px}#news .ongoing .tl.single li figure img{aspect-ratio:2.3}#news .ongoing .tl.single li>*{width:100%}}
+</style><style>
+#line{display:grid;grid-template-columns:repeat(6,max-content);gap:6px 24px;margin:15px 0 2px;line-height:1.4}
+#line span{white-space:nowrap;font-size:13px;color:var(--ink-soft)}
+#line b{margin-left:6px;color:var(--ink);font-variant-numeric:tabular-nums}
+#line span:first-child b{color:var(--accent)}
+.changes{padding:0 18px;background:var(--stripe);margin-top:16px}
+.changes summary{padding:12px 0;font-weight:600}
+.changes button{grid-template-columns:minmax(125px,25%) 1fr auto;align-items:center;margin:0;padding:12px 0;gap:6px 16px}
+.changes button i{color:var(--accent);font-style:normal}
+.changes button:hover strong{color:var(--accent)}
+.changes button span{font-size:14px;line-height:1.5}
+#news .ongoing{border:0;margin:26px 0 0;padding:0}
+#news .ongoing>h3{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:0}
+#news .ongoing summary{padding:15px 0 10px;gap:6px 10px}
+#news .ongoing summary strong{font-size:17px;line-height:1.45}
+#news .ongoing summary .fresh{color:var(--green)}
+#news .ongoing summary time{font-variant-numeric:tabular-nums}
+#news .ongoing .tl.single li{display:block;max-width:none;padding:0}
+#news .ongoing .tl.single li figure{float:right;width:clamp(128px,20%,200px);margin:0 0 8px 22px}
+#news .ongoing .tl.single li figure img{aspect-ratio:1.75}
+#news .ongoing .tl.single li p{line-height:1.65;color:var(--ink);font-size:15px}
+#news .ongoing .tl.single li .comment{margin:6px 0 0;color:var(--ink-soft)}
+#news .ongoing .tl.single li .date-row{clear:both;margin-top:5px}
+#news .dateTitle{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-size:18px;color:var(--ink)}
+.dateTitle span,.dateTitle small{font:400 13px var(--body);color:var(--ink-soft)}
+.dateTitle small{color:var(--accent)}
+#news .oneDate{position:relative;border-top:1px solid var(--line);padding:18px 0 0;margin-bottom:22px}
+#news .oneDate .category{position:absolute;right:0;top:19px;border:0;font-size:12px;color:var(--ink-soft);font-weight:400;padding:2px 0}
+#news .oneDate .category small{display:none}
+#news .oneDate .band{position:static;padding:0;margin:0}
+#news .when{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:12px}
+#news .when div{color:var(--accent)}
+#news .date-row{gap:6px 15px;min-height:36px;line-height:1.35}
+#news .date-row button{min-height:34px;margin:0}
+#news .date-row a{flex-basis:auto}
+#news .tl li .detail a{display:inline-block;margin-top:10px}
+@media(min-width:801px){
+ #news .day:not(:first-child) .tl.single li:not(.brief){display:grid;grid-template-columns:minmax(220px,33%) minmax(0,1fr);column-gap:24px;row-gap:7px;max-width:none;align-content:start;padding:0}
+ #news .day:not(:first-child) .tl.single li:not(.brief)>*{grid-column:2;margin:0}
+ #news .day:not(:first-child) .tl.single li:not(.brief)>figure{grid-row:1/6;grid-column:1;max-width:none}
+ #news .day:not(:first-child) .tl.single li:not(.brief)>figure img{aspect-ratio:1.77}
+ #news .day:not(:first-child) .tl.single li .detail[hidden]{display:none}
+ #news .oneDate .tl.single li h3{font-size:21px}
+}
+@media(max-width:850px){
+ #line{grid-template-columns:repeat(3,1fr);gap:8px 4px;margin-top:10px}
+ #line span{font-size:12px}
+ .changes{padding:0 12px;margin:10px 0 18px}
+ .changes button{grid-template-columns:1fr 16px;padding:9px 0;gap:2px 8px}
+ .changes button span{grid-column:1;font-size:13px}
+ .changes button i{grid-column:2;grid-row:1/3}
+ #news .ongoing .tl.single li figure{width:30%;max-width:122px;margin:3px 0 5px 12px;border-radius:8px}
+ #news .ongoing .tl.single li figure img{aspect-ratio:1.2}
+ #news .ongoing summary{grid-template-columns:16px auto 1fr;align-items:baseline;gap:4px 6px}
+ #news .ongoing summary strong{grid-column:2/-1;font-size:16px}
+ #news .ongoing summary span{grid-column:2}
+ #news .ongoing summary time{grid-column:auto;font-size:11px}
+ #news .date-row{font-size:12px;gap:3px 12px}
+ #news .date-row a{overflow-wrap:anywhere}
+ #news .dateTitle{gap:8px;flex-wrap:wrap;font-size:16px}
+ #news .oneDate .category{display:none}
+ #news .band .tl li h3{line-height:1.4;font-size:18px}
+ #news .tl.single li:not(.brief) p{font-size:15px}
+}
+@media(max-width:360px){#news .ongoing summary time{grid-column:2/-1}}
 </style></head><body><main>
 <nav><a href="../">Daily.</a> / <b>每日关注</b><button id="feedback">反馈 <sup id="sum"></sup></button><button class="theme-btn" id="themeBtn">浅色</button></nav>
 <section class="mast"><div class="flex"><h1 id="heading">每日关注</h1><button id="reload">刷新 ↻</button></div><p id="line" aria-live="polite">正在读取…</p><div id="err"></div></section>
@@ -461,11 +526,11 @@ function card(p,x){
  li.id='subject-'+x.id;li.tabIndex=-1;
  const fig=el('figure','',li),img=el('img','',fig);
  img.alt=x.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>fig.remove();img.src=x.image;
- link(el('figcaption','',fig),x.credit,x.imageSource);
+ if(!x.quiet)link(el('figcaption','',fig),x.credit,x.imageSource);
  let fresh=hasNews(x,day),dt=x.updated.slice(0,16).replace('T',' ');
  if(!x.quiet){const when=el('div','when',li);el('span',fresh?'fresh':'',when,x.updated===x.baseline?'收录于 '+dt.slice(0,10):(fresh?'今天 '+dt.slice(-5):dt)+' 更新');
  if(x.main&&!fresh&&x.checked?.startsWith(day)&&!x.event?.startsWith(day))el('span','nochange',when,'今日无更新');
- if(x.label&&x.label!=='今日更新')el('div','',when,x.label);
+ if(x.label&&!['今日更新','已定档'].includes(x.label))el('div','',when,x.label);
  if(x.event&&x.event.length>10)el('div','',when,x.event.slice(11,16)+' 北京时间');
  el('h3','',li,x.title);}
  if(!x.brief){
@@ -476,14 +541,14 @@ function card(p,x){
  flag(x,'ng',el('button','',f,'NG'));const b=el('button','',f,'详细');el('button','',f,'加日历').onclick=()=>calendar(x);
  const more=el('div','detail',li);more.hidden=true;b.setAttribute('aria-expanded','false');b.onclick=()=>{more.hidden=!more.hidden;b.textContent=more.hidden?'详细':'收起';b.setAttribute('aria-expanded',!more.hidden)};
  if(x.nodeText&&x.summary!==x.nodeText)el('p','',more,x.nodeText);
- el('p','',more,x.detail||'详见原始报道。');link(more,'原文 ↗',x.url);
+ el('p','',more,x.detail||'详见原始报道。');link(more,'原文 ↗',x.url);if(x.quiet)link(more,'图片 · '+x.credit+' ↗',x.imageSource);
  for(const ref of (Array.isArray(x.references)?x.references:[])){
   try{const u=new URL(ref.url);if(u.protocol==='https:'&&!u.username&&!u.password&&typeof ref.name==='string')link(more,ref.name+' ↗',u.href)}catch{}
  }
  flag(x,'more',el('button','',more,'继续深挖'))
 }
 let sections=[];
-function follow(){let n=0;sections.forEach(([s],j)=>{if(s.getBoundingClientRect().top<60)n=j});sections.forEach(([,b],i)=>b.classList.toggle('hot',i===n))}
+function follow(){let n=0;sections.forEach(([s],j)=>{if(s.getBoundingClientRect().top<60)n=j});if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3)n=sections.length-1;sections.forEach(([,b],i)=>{b.classList.toggle('hot',i===n);if(i===n)b.setAttribute('aria-current','date');else b.removeAttribute('aria-current')})}
 // 新稿直接使用四个栏目名。兼容旧版混合栏目及本地缓存。
 const watchOrder=['游戏数码','热点追踪','演出活动','价格观察'];
 const legacyGames=new Set(['game_gadget_pulse','warhammer_dark_heresy_delay','endfield_20_launch','rain_city_version_approval']);
@@ -518,7 +583,7 @@ function agenda(ordered,day){
   const ongoing=price||(!pending&&!nodes.length&&!history.length);
   const anchor=due||(!ongoing&&(next||(!pending&&!fresh&&(nodes.at(-1)||history.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1)))));
   const base={...x,event:null,main:true};
-  if(!anchor&&!pending)add(day,{...base,quiet:!fresh,label:price?'持续盯价':fresh?'今日更新':'持续关注'});
+  if(!anchor&&!pending)add(day,{...base,quiet:ongoing||!fresh,label:price?'持续盯价':fresh?'今日更新':'持续关注'});
   if(pending)add('pending',{...base,main:!anchor,brief:!!anchor,label:pending});
   const seen=new Set();
   nodes.concat(history).forEach((m,i)=>{
@@ -547,10 +612,10 @@ function jump(id){
 function quickLinks(s,items){
  if(!items.length)return;
  const box=el('details','changes',s);box.open=true;
- el('summary','',box,'今日更新 · '+items.length+' 项，点按查看');
+ el('summary','',box,'今日变化 · '+items.length+' 项');
  for(const x of items){
   const b=el('button','',box);
-  el('strong','',b,x.title);el('span','',b,x.change||'查看变化 →');
+  el('strong','',b,x.title);el('span','',b,x.change||x.summary.split(/[。；]/)[0]);el('i','',b,'↘');
   b.onclick=()=>jump(x.id);
  }
 }
@@ -561,12 +626,14 @@ function render(){
  const fresh=ordered.filter(x=>hasNews(x,day));
  $('#heading').textContent=day.slice(5).replace('-',' / ')+'　每日关注';
  const groups=agenda(ordered,day),now=groups.get(day);
- const otherUpdates=fresh.filter(x=>!now.some(y=>y.id===x.id));
- if(!fresh.length&&!now.some(x=>x.event)&&now.length)$('#heading').textContent=day.slice(5).replace('-',' / ')+'　每日关注';
+ const otherUpdates=fresh;
+ 
  const patrolled=ordered.filter(x=>x.checked&&x.checked.startsWith(day)).length;
- $('#line').textContent='今日更新 '+fresh.length+' 项　今日事件 '+now.filter(x=>x.event).length+' 个　持续盯价 '+ordered.filter(priceOnly).length+' 项　今日已查 '+patrolled+' 项';
  const future=[...groups].filter(([k])=>k!=='pending'&&k>day).flatMap(([,v])=>v);
- $('#line').textContent+='　未来 '+future.length+' 个　待定 '+(groups.get('pending')?.length||0)+' 项';
+ const line=$('#line');line.replaceChildren();
+ for(const [label,value] of [['今日更新',fresh.length],['今日事件',now.filter(x=>x.event).length],['已查',patrolled+'/'+ordered.length],['持续盯价',ordered.filter(priceOnly).length],['未来档期',future.length],['待定',groups.get('pending')?.length||0]]){
+  const stat=el('span','',line,label);el('b','',stat,String(value));
+ }
  const keys=[...groups.keys()].filter(d=>d!=='pending');
  const dates=[day,...keys.filter(d=>d>day).sort(),...(groups.has('pending')?['pending']:[]),...keys.filter(d=>d<day).sort().reverse()];
  for(const d of dates){
@@ -575,19 +642,29 @@ function render(){
  if(d===day)quickLinks(s,otherUpdates);
  if(d===day&&quiet.length){
   const box=el('div','ongoing',s);
-  el('h3','',box,'持续关注');
+  el('h3','',box,'持续关注');quiet.sort((a,b)=>Number(priceOnly(b))-Number(priceOnly(a))||b.updated.localeCompare(a.updated));
   for(const x of quiet){
    const row=el('details','',box),head=el('summary','',row);row.open=true;
    el('strong','',head,x.title);
-   const checked=x.checked?.startsWith(day);
-   el('span',checked?'nochange':'',head,checked?'今日无更新':'');
-   el('time','',head,(x.updated===x.baseline?'收录于 ':'上次更新 ')+x.updated.slice(0,10));
+   const checked=x.checked?.startsWith(day),fresh=hasNews(x,day);
+   el('span',fresh?'fresh':checked?'nochange':'',head,fresh?'今天 '+x.updated.slice(11,16)+' 更新':checked?'今日无更新':'');
+   if(!fresh)el('time','',head,(x.updated===x.baseline?'收录于 ':'上次更新 ')+x.updated.slice(0,10));
    const list=el('ul','tl single',el('div','band',row));list.style.setProperty('--cols',1);card(list,x);
   }
  }
  if(!items.length&&(quiet.length||d===day&&otherUpdates.length))continue;
  if(!items.length){const empty=el('div','',s,rows.length?'今天暂无新稿':'等待首批每日关注');empty.id='empty';el('small','',empty,rows.length?'往下查看其他日期的安排和历史。':'有新进展时，图片、出处和点评会出现在这里。');continue}
- if(d!==day)el('h3','dateTitle',s,d==='pending'?'待定':(d>day?'未来 · ':'历史 · ')+d);
+ if(d!==day){
+ const caption=el('h3','dateTitle',s);
+ if(d==='pending')caption.textContent='待定';
+ else{
+ const then=new Date(d+'T00:00:00Z'),delta=Math.round((then-Date.parse(day))/86400000);
+ const dateLabel=(d.slice(0,4)!==day.slice(0,4)?d.slice(0,4)+' 年 ':'')+(then.getUTCMonth()+1)+' 月 '+then.getUTCDate()+' 日';
+ el('strong','',caption,dateLabel);el('span','',caption,'周'+'日一二三四五六'[then.getUTCDay()]);
+ el('small','',caption,delta===1?'明天':delta>0?delta+' 天后':'历史');
+ }
+}
+ if(d!==day&&d!=='pending'&&items.length===1)s.classList.add('oneDate');
  for(const g of new Set(items.map(x=>x.category))){
  const sub=items.filter(x=>x.category===g),band=el('div','band',s),title=el('div','category',band,g);el('small','',title,sub.length+' 项');
  const list=el('ul','tl'+(sub.length===1?' single':''),band);list.style.setProperty('--cols',Math.min(3,sub.length));sub.forEach(x=>card(list,x))
