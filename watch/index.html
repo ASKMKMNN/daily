@@ -394,7 +394,10 @@ dialog textarea{width:100%;margin:15px 0;padding:12px;font:14px var(--body);colo
 .changes button{display:grid;text-align:left;width:100%;gap:4px;padding:11px 0;border-top:1px solid var(--line);margin-top:8px;white-space:normal}
 .changes button span{font-size:13px;color:var(--ink-soft)}
 #news .band li.brief{align-self:start;min-height:0;border-left:2px solid var(--accent);padding:8px 16px;margin-block:8px}
-#news li:focus{outline:2px solid var(--accent);outline-offset:-2px}
+#news li[tabindex="-1"]:focus{outline:none}
+#news li:focus-visible>h3,#news .ongoing details:has(li:focus-visible)>summary strong{
+ text-decoration:underline 2px var(--accent);text-underline-offset:.17em
+}
 #news .brief h3{font-size:18px;margin:4px 0}
 #news .brief p{font-size:14px;margin:4px 0}
 #news .brief .date-row{padding-top:8px}
