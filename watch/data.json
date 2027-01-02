@@ -17,7 +17,7 @@
    "event": null,
    "priceOnly": true,
    "baseline": "2026-12-31T14:15:44+08:00",
-   "checked": "2027-01-01T09:45:40+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "数字版上线时间",
@@ -45,7 +45,7 @@
    "event": null,
    "priceOnly": true,
    "baseline": "2026-12-31T14:15:44+08:00",
-   "checked": "2027-01-01T09:45:40+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "change": "256GB 版从预售转为现货，零售价仍为 15,999 元。",
    "references": [
     {
@@ -70,7 +70,7 @@
    "event": null,
    "priceOnly": true,
    "baseline": "2026-12-31T14:15:44+08:00",
-   "checked": "2027-01-01T09:45:40+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "MacBook Air 官网",
@@ -106,7 +106,7 @@
    "updated": "2026-12-31T14:15:44+08:00",
    "event": null,
    "baseline": "2026-12-31T14:15:44+08:00",
-   "checked": "2027-01-01T09:30:47+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "JZ Club 场次",
@@ -118,18 +118,18 @@
    "id": "claude_unsubscribe_wave",
    "category": "热点追踪",
    "title": "Claude 退订潮",
-   "summary": "Claude 桌面端的两次独立检查都发现了发往 Sift 的账户 ID 和设备指纹，但对聊天标题是否一并发送，结果不同。",
-   "comment": "两次检查涉及不同时间的记录。近期样本没发现标题，无法排除早期曾发送。Anthropic 尚未公布退订总数。",
-   "detail": "David Bellamy 称，旧缓存中有请求包含聊天标题和链接。开发者 Priyesh 检查了 12 月 25 日至 31 日的 6 条近期请求，未发现这两项。两人的发现涉及第三方反欺诈服务 Sift。\n\n另一起争议涉及 Anthropic 自行开展的桌面端反欺诈测试。官方称测试已停止，正在删除所收集的数据，依法须保留的部分除外。测试覆盖不到 10% 的个人版账户，该比例不代表退订率。两名用户于 12 月 30 日提起拟议集体诉讼，起诉书列出 11 项诉因，相关指控尚未经法院认定。",
-   "source": "Stock Analysis · 两次检查对照",
-   "url": "https://stockanalysis.com/news/anthropic-claude-desktop-sift-chat-titles/",
+   "summary": "Anthropic 确认曾将聊天、项目和 Artifact 的标题误传给反欺诈服务商 Sift，部分移动设备的位置信息也可能被收集。",
+   "comment": "官方称未共享完整对话，但标题可能逐字引用用户输入。受影响范围不能据此换算成退订人数。",
+   "detail": "官方列出的影响期因客户端而异。Claude 网页版和桌面版涉及 2024 年 6 月至 2026 年 12 月。移动定位问题限于已授予定位权限、使用 2025 年 9 月至 2026 年 7 月间发布版本的部分用户。Anthropic 表示正与 Sift 删除相关数据，并审查其他供应商的数据共享情况。\n\n另一起争议涉及 Anthropic 自行开展的桌面端反欺诈测试。官方称已停止测试，正在删除所收集的数据，依法须保留的部分除外。两名用户于 12 月 30 日提起拟议集体诉讼，相关指控尚未经法院认定。",
+   "source": "Anthropic · Sift 数据共享说明",
+   "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
    "image": "images/anthropic_claude.jpg",
    "credit": "Anthropic 官方 News 页头图",
    "imageSource": "https://www.anthropic.com/news",
-   "updated": "2027-01-01T12:04:23+08:00",
+   "updated": "2027-01-02T09:31:35+08:00",
    "event": null,
    "baseline": "2026-12-31T14:15:44+08:00",
-   "checked": "2027-01-01T12:12:10+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "Anthropic · 测试说明",
@@ -140,7 +140,7 @@
      "url": "https://www.hallattorneys.com/news/anthropic-class-action"
     }
    ],
-   "change": "桌面端两次检查对聊天标题是否外传得出不同结果。"
+   "change": "官方确认误传标题，正在与 Sift 删除相关数据。"
   },
   {
    "id": "rain_city_version_approval",
@@ -158,7 +158,7 @@
    "event": null,
    "pending": "发售日待定",
    "baseline": "2026-12-31T15:24:08+08:00",
-   "checked": "2027-01-01T09:30:47+08:00"
+   "checked": "2027-01-02T09:31:35+08:00"
   },
   {
    "id": "vindictus_defying_fate_obt",
@@ -184,7 +184,7 @@
     }
    ],
    "baseline": "2026-12-31T20:16:00+08:00",
-   "checked": "2027-01-01T09:45:40+08:00"
+   "checked": "2027-01-02T09:31:35+08:00"
   },
   {
    "id": "ananta_global_launch",
@@ -210,7 +210,7 @@
     }
    ],
    "baseline": "2026-12-31T20:16:00+08:00",
-   "checked": "2027-01-01T09:30:47+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "PS5 上线时间",
@@ -242,7 +242,7 @@
    ],
    "baseline": "2026-12-31T20:16:00+08:00",
    "detail": "开发组称已申请 3,000 个测试码。未取得资格的玩家还可在 1 月 3 日 20:00 查看开发组的哔哩哔哩直播。公告未承诺剩余名额。",
-   "checked": "2027-01-01T09:30:47+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "change": "元旦封测开启，Steam 公告已附测试码领取入口。"
   },
   {
@@ -269,7 +269,7 @@
    ],
    "baseline": "2026-12-31T20:16:00+08:00",
    "detail": "任天堂在 12 月 2 日的公告中介绍了新角色赛蕾锡安，以及围墙外的世界。",
-   "checked": "2027-01-01T09:30:47+08:00"
+   "checked": "2027-01-02T09:31:35+08:00"
   },
   {
    "id": "megaman_dual_override",
@@ -295,7 +295,7 @@
     }
    ],
    "baseline": "2026-12-31T20:16:00+08:00",
-   "checked": "2027-01-01T09:30:47+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "Steam 商店",
@@ -327,7 +327,7 @@
     }
    ],
    "baseline": "2026-12-31T20:16:00+08:00",
-   "checked": "2027-01-01T09:45:40+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "change": "4 月 30 日为全球档期，已撤下未获证实的内地定档标注。",
    "references": [
     {
@@ -356,7 +356,7 @@
    "pending": "等上市日期",
    "baseline": "2026-12-31T20:16:00+08:00",
    "detail": "春季是官方给出的上市窗口，尚未明确具体日期和中国市场价格。",
-   "checked": "2027-01-01T09:30:47+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "references": [
     {
      "name": "开发者说明",
@@ -380,7 +380,7 @@
    "event": null,
    "pending": "等发售日期",
    "baseline": "2026-12-31T20:16:00+08:00",
-   "checked": "2027-01-01T09:30:47+08:00"
+   "checked": "2027-01-02T09:31:35+08:00"
   },
   {
    "id": "burn_nor_blaze_test",
@@ -398,7 +398,7 @@
    "event": null,
    "pending": "等发售日期",
    "baseline": "2026-12-31T20:16:00+08:00",
-   "checked": "2027-01-01T09:30:47+08:00"
+   "checked": "2027-01-02T09:31:35+08:00"
   },
   {
    "id": "xiaomi_18_pro_india",
@@ -413,7 +413,7 @@
    "credit": "Xiaomi India · Xiaomi 18 Pro 发布预告",
    "imageSource": "https://www.mi.com/in/event/xiaomi-18-pro/",
    "updated": "2027-01-01T09:31:30+08:00",
-   "checked": "2027-01-01T09:31:30+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "change": "印度发布 · 01月07日",
    "event": null,
    "milestones": [
@@ -439,7 +439,7 @@
    "credit": "PlayStation Blog · Until Dawn 2 公告封面",
    "imageSource": "https://blog.playstation.com/2026/09/03/until-dawn-2-launches-january-28/",
    "updated": "2027-01-01T09:31:30+08:00",
-   "checked": "2027-01-01T09:31:30+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
    "change": "PS5 发售 · 01月28日",
    "event": null,
    "milestones": [
@@ -455,6 +455,38 @@
     {
      "name": "PS5 游戏页",
      "url": "https://www.playstation.com/en-sg/games/until-dawn-2/"
+    }
+   ]
+  },
+  {
+   "id": "metroid_ravenous",
+   "category": "游戏数码",
+   "title": "密特罗德 绝境嗜生",
+   "summary": "《密特罗德 绝境嗜生》将于 1 月 28 日在 Nintendo Switch 2 独占发售。",
+   "comment": "本作回归 2D 横向探索。萨姆斯身受重伤，需要靠吸食敌人维持生存。",
+   "detail": "任天堂已开放下载版预购，特别版和两款 amiibo 也将在发售当天推出。",
+   "source": "任天堂 · 中文公告",
+   "url": "https://www.nintendo.com/tw/topics/article/1TrKPUnUJKUIw4N8NN8iXy",
+   "references": [
+    {
+     "name": "任天堂 · 平台与玩法",
+     "url": "https://www.nintendo.com/sg/news/article/r4YhVFgDRDvAH4AcD9j9r"
+    }
+   ],
+   "image": "images/metroid_ravenous.webp",
+   "credit": "任天堂《密特罗德 绝境嗜生》官方宣传图",
+   "imageSource": "https://www.nintendo.com/tw/topics/article/1TrKPUnUJKUIw4N8NN8iXy",
+   "updated": "2027-01-02T09:31:35+08:00",
+   "checked": "2027-01-02T09:31:35+08:00",
+   "change": "1 月 28 日登陆 Switch 2，下载版已开放预购。",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-01-28",
+     "title": "Switch 2 发售",
+     "summary": "普通版与特别版同日发售。",
+     "source": "任天堂 · 中文公告",
+     "url": "https://www.nintendo.com/tw/topics/article/1TrKPUnUJKUIw4N8NN8iXy"
     }
    ]
   }
