@@ -117,16 +117,21 @@ async function refresh(){
   if(!files.has(file))files.set(file,get(href).then(text=>({file,href,text})).catch(()=>null))
  }
  names.forEach(fetchFile);
- const data=get('data.json',true).then(d=>validate(d).items).catch(()=>null);
+ const data=get('data.json',true).then(d=>validate(d)).catch(()=>null);
+ const index=get(catalog,true).then(result=>result.filter(x=>x.type==='file'&&safeName(x.name)).map(x=>x.name)).catch(()=>null);
+ const snapshot=await data, items=snapshot?.items;
+ const fallback=Array.isArray(snapshot?.projectFiles)?snapshot.projectFiles.filter(safeName):names;
+ fallback.forEach(fetchFile);
  let missed=false;
- let list=await Promise.race([get(catalog,true),new Promise(resolve=>setTimeout(()=>resolve(null),3200))]).then(result=>result.filter(x=>x.type==='file'&&safeName(x.name)).map(x=>x.name)).catch(()=>null);
- if(list&&list.length){save('files2',JSON.stringify(list))}else{missed=true;list=[...new Set([...names,...known])]}
+ let list=await Promise.race([index,new Promise(resolve=>setTimeout(()=>resolve(null),1600))]);
+ if(list)save('files2',JSON.stringify(list));
+ else{missed=true;list=[...new Set([...fallback,...known])]}
+ async function display(list,missed){
  list.forEach(fetchFile);
- const items=await data;
  let errors=0,partial=0;
  const result=await Promise.all(list.map(async f=>{
   let src=await files.get(f);
-  if(!src){errors++;return null}
+  if(!src){if(!missed||fallback.includes(f))errors++;return null}
   const {file,href,text}=src;
   const feed=text.match(/<meta name="watch-feed" content="([a-z0-9_]+)">/)?.[1];
   let obj=feed?(items&&builtin(feed,items)):external(file,text,href);
@@ -135,8 +140,17 @@ async function refresh(){
   return {...obj,title:file.replace(/\.html$/i,''),href,fresh:obj.updated.startsWith(day)&&(!feed||obj.lines.length>0)}
  }));
  cards=result.filter(Boolean).sort((a,b)=>Number(b.fresh)-Number(a.fresh)||b.updated.localeCompare(a.updated)||a.title.localeCompare(b.title,'zh-CN'));
- $('#notice').textContent=[missed?'暂时无法发现新文件，已检查已知项目。':'',errors?errors+' 个项目读取失败，请刷新重试。':'',partial?partial+' 个文件缺少卡片信息。':''].filter(Boolean).join(' ');
+ $('#notice').textContent=[missed?'使用备用清单，新项目可能稍后显示。':'',errors?errors+' 个项目读取失败，请刷新重试。':'',partial?partial+' 个文件缺少卡片信息。':''].filter(Boolean).join(' ');
  render()
+ }
+ await display(list,missed);
+ if(missed){
+  const late=await index;
+  if(late&&late.length===list.length&&late.every(f=>list.includes(f))){
+   $('#notice').textContent=$('#notice').textContent.replace('使用备用清单，新项目可能稍后显示。','');
+   save('files2',JSON.stringify(late));
+  }else if(late){save("files2",JSON.stringify(late));await display(late,false)}
+ }
  }catch(e){$('#notice').textContent='读取失败，请稍后刷新。';console.error(e)}finally{busy=false}
 }
 $('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{mode=i;document.querySelectorAll('nav button').forEach((t,j)=>t.setAttribute('aria-pressed',i===j));render()});
