@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta name="watch-feed" content="mac_entry_price_watch">
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>
+try{
+  var t=localStorage.getItem('lg-theme');
+  if(t==='light')document.documentElement.classList.add('light');
+  else document.documentElement.classList.add('dark');
+}catch(e){}
+</script>
+<title>Mac 入门款 · 每日关注</title>
+
+
+
+
+<link rel="icon" type="image/png" sizes="48x48" href="/daily/favicon-48.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/daily/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="/daily/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/daily/manifest.json">
+<link href="reader.css?v=2" rel="stylesheet"></head><body><main>
+<nav><a href="./">‹ 每日关注</a><button id="feedback">反馈 <sup id="sum"></sup></button><button class="theme-btn" id="themeBtn">浅色</button></nav>
+<section class="mast"><div class="flex"><h1 id="heading">每日关注</h1><button id="reload">刷新 ↻</button></div><p id="line" aria-live="polite">正在读取…</p><div id="err"></div></section>
+<div id="layout"><aside id="track"><div id="rail" aria-label="时间轴"></div></aside><div id="news"></div></div></main>
+<dialog id="feedbackBox"><div class="flex">反馈清单<button onclick="this.closest('dialog').close()">关闭</button></div>NG 表示不感兴趣。「详细」中可以选择继续深挖。选择仅存在本机，复制后发到 ChatGPT 的 Watch 对话。<textarea id="feed" readonly rows="7"></textarea><button id="copy">复制</button> <button id="clear">清空</button> <span id="message"></span></dialog>
+<dialog id="cal"><form><div class="flex"><b id="calTitle"></b><button type="button" onclick="this.closest('dialog').close()">关闭</button></div><p id="calInfo"></p><input required type="date" id="date" aria-label="日期"> <input type="time" id="time" aria-label="北京时间"><p>时间按北京时间，留空为全天。下载后请在日历中导入。</p><br><button>下载 .ics</button></form></dialog>
+<script src="check.js?v=public5"></script><script src="reader.js?v=2"></script></body></html>

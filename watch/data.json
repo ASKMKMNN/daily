@@ -140,7 +140,17 @@
      "url": "https://www.hallattorneys.com/news/anthropic-class-action"
     }
    ],
-   "change": "官方确认误传标题，正在与 Sift 删除相关数据。"
+   "change": "官方确认误传标题，正在与 Sift 删除相关数据。",
+   "cardLines": [
+    "Anthropic 确认误传聊天标题，正与 Sift 删除相关数据。",
+    "完整对话未共享，退订人数仍未公布。"
+   ],
+   "cardHistory": [
+    {
+     "date": "2027-01-01T12:04:23+08:00",
+     "text": "两次检查对聊天标题是否外传结论不同。"
+    }
+   ]
   },
   {
    "id": "rain_city_version_approval",
@@ -223,7 +233,7 @@
    "category": "游戏数码",
    "title": "下一站青城",
    "summary": "《下一站青城》1 月 1 日启动“问道封测”，开发组公布了参与活动领取测试码的入口。",
-   "comment": "今天的封测需要激活码，1 月 21 日才是抢先体验版发售日。",
+   "comment": "本轮封测需要激活码，1 月 21 日才是抢先体验版发售日。",
    "source": "开发组 · Steam 公告",
    "url": "https://steamcommunity.com/gid/103582791475115710/announcements/detail/476982216526663167",
    "image": "images/qingcheng_steam.jpg",
@@ -478,7 +488,7 @@
    "imageSource": "https://www.nintendo.com/tw/topics/article/1TrKPUnUJKUIw4N8NN8iXy",
    "updated": "2027-01-02T09:31:35+08:00",
    "checked": "2027-01-02T09:31:35+08:00",
-   "change": "1 月 28 日登陆 Switch 2，下载版已开放预购。",
+   "change": "密特罗德 绝境嗜生 · 登陆 Switch 2",
    "event": null,
    "milestones": [
     {
@@ -489,6 +499,186 @@
      "url": "https://www.nintendo.com/tw/topics/article/1TrKPUnUJKUIw4N8NN8iXy"
     }
    ]
+  },
+  {
+   "id": "qijie_mengtan",
+   "category": "游戏数码",
+   "title": "七界梦谭",
+   "summary": "《七界梦谭》将于 1 月 8 日开启公测。",
+   "comment": "这款国风幻想游戏以双法切换和中式志怪为主题。",
+   "detail": "iOS 商店也列出了同一天的上线计划。",
+   "source": "哔哩哔哩游戏中心",
+   "url": "https://www.biligame.com/detail/?id=111466",
+   "image": "images/qijie_mengtan.webp",
+   "credit": "七界梦谭 · App Store 官方图",
+   "imageSource": "https://apps.apple.com/cn/app/id6798480010",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "七界梦谭 · 新增公测档期",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-01-08",
+     "title": "全平台公测",
+     "source": "哔哩哔哩游戏中心",
+     "url": "https://www.biligame.com/detail/?id=111466",
+     "summary": "七界梦谭 · 1 月 8 日公测"
+    }
+   ],
+   "references": [
+    {
+     "name": "苹果 App Store · 上线日期",
+     "url": "https://apps.apple.com/cn/app/id6798480010"
+    }
+   ]
+  },
+  {
+   "id": "danganronpa_2x2",
+   "category": "游戏数码",
+   "title": "弹丸论破 2×2",
+   "summary": "发行商确认《弹丸论破 2×2》于 1 月 14 日发售。",
+   "comment": "新剧本沿用了原作的舞台与角色，但案件发展有所不同。",
+   "detail": "本作包含原作重制内容和新剧本。",
+   "source": "Spike Chunsoft",
+   "url": "https://www.spike-chunsoft.co.jp/news/46449/",
+   "image": "images/danganronpa_2x2.webp",
+   "credit": "弹丸论破 2×2 · Steam 官方图",
+   "imageSource": "https://store.steampowered.com/app/3751230/Danganronpa_2x2/",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "弹丸论破 2×2 · 确认发售日",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-01-14",
+     "title": "正式发售",
+     "source": "Spike Chunsoft",
+     "url": "https://www.spike-chunsoft.co.jp/news/46449/",
+     "summary": "弹丸论破 2×2 · 发售日确认"
+    }
+   ]
+  },
+  {
+   "id": "stranger_than_heaven",
+   "category": "游戏数码",
+   "title": "异于天堂",
+   "summary": "世嘉公布《异于天堂》亚洲发售日为 1 月 15 日。",
+   "comment": "这款动作冒险新作以跨越 50 年的故事为主线。",
+   "detail": "不同地区商店的日期可能不同，日历采用世嘉亚洲地区档期。",
+   "source": "世嘉",
+   "url": "https://www.sega.jp/game/detail/stranger-than-heaven/",
+   "image": "images/stranger_than_heaven.webp",
+   "credit": "异于天堂 · Steam 官方图",
+   "imageSource": "https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "异于天堂 · 新作发售",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-01-15",
+     "title": "亚洲发售",
+     "source": "世嘉",
+     "url": "https://www.sega.jp/game/detail/stranger-than-heaven/",
+     "summary": "异于天堂 · 新作发售"
+    }
+   ]
+  },
+  {
+   "id": "titan_quest_ii",
+   "category": "游戏数码",
+   "title": "泰坦之旅 2",
+   "summary": "《泰坦之旅 2》将于 1 月 19 日结束抢先体验，推出正式版。",
+   "comment": "PC 与主机玩家可在同一天进入正式版。",
+   "detail": "发行商公布的平台包括 PC、PS5 和 Xbox Series X|S。",
+   "source": "THQ Nordic",
+   "url": "https://thqnordic.com/news/a-special-delivery-from-hermes-titan-quest-ii-launches-january-2027-on-pc-and-consoles",
+   "image": "images/titan_quest_ii.webp",
+   "credit": "泰坦之旅 2 · Steam 官方图",
+   "imageSource": "https://store.steampowered.com/app/1154030/",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "泰坦之旅 2 · 结束抢先体验",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-01-19",
+     "title": "正式版上线",
+     "source": "THQ Nordic",
+     "url": "https://thqnordic.com/news/a-special-delivery-from-hermes-titan-quest-ii-launches-january-2027-on-pc-and-consoles",
+     "summary": "泰坦之旅 2 · 结束抢先体验"
+    }
+   ]
+  },
+  {
+   "id": "forza_horizon_6",
+   "category": "游戏数码",
+   "title": "极限竞速：地平线 6",
+   "summary": "《极限竞速：地平线 6》将于 1 月 26 日登陆 PS5。",
+   "comment": "此次新增的是 PS5 版本，已有平台的发售时间不变。",
+   "detail": "官方说明高级版可于 1 月 21 日提前游玩。",
+   "source": "Forza 官方支持",
+   "url": "https://support.forza.net/hc/en-us/articles/56161269430675-Forza-Horizon-6-on-PlayStation-5-FAQ",
+   "image": "images/forza_horizon_6.webp",
+   "credit": "极限竞速：地平线 6 · Steam 官方图",
+   "imageSource": "https://store.steampowered.com/app/2483190/Forza_Horizon_6",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "极限竞速：地平线 6 · 登陆 PS5",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-01-26",
+     "title": "PS5 版发售",
+     "source": "Forza 官方支持",
+     "url": "https://support.forza.net/hc/en-us/articles/56161269430675-Forza-Horizon-6-on-PlayStation-5-FAQ",
+     "summary": "极限竞速：地平线 6 · 登陆 PS5"
+    }
+   ]
+  },
+  {
+   "id": "spyro_realm_beyond",
+   "category": "游戏数码",
+   "title": "小龙斯派罗：天外国度",
+   "summary": "PlayStation 美服商店列出《Spyro: A Realm Beyond》4 月 2 日发售。",
+   "comment": "商店列出的标准版解锁时间换算为北京时间是当天中午。",
+   "detail": "美服页面显示的解锁时间为 2027 年 4 月 2 日 04:00 UTC。",
+   "source": "PlayStation Store",
+   "url": "https://store.playstation.com/en-us/product/UP0002-PPSA26526_00-SARBGAME00000001/",
+   "image": "images/spyro_realm_beyond.webp",
+   "credit": "小龙斯派罗：天外国度 · PlayStation Store 官方图",
+   "imageSource": "https://store.playstation.com/en-us/product/UP0002-PPSA26526_00-SARBGAME00000001/",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "小龙斯派罗 · PS5 版发售",
+   "event": null,
+   "milestones": [
+    {
+     "date": "2027-04-02",
+     "title": "PS5 版发售",
+     "source": "PlayStation Store",
+     "url": "https://store.playstation.com/en-us/product/UP0002-PPSA26526_00-SARBGAME00000001/",
+     "summary": "小龙斯派罗 · PS5 版发售"
+    }
+   ]
+  },
+  {
+   "id": "od_kojima",
+   "category": "游戏数码",
+   "title": "OD",
+   "summary": "小岛制作与 Xbox Game Studios 合作开发恐怖游戏《OD》。",
+   "comment": "游戏围绕人的恐惧阈值展开，具体推出日期尚待确认。",
+   "detail": "导演乔丹·皮尔参与创作。",
+   "source": "小岛制作",
+   "url": "https://www.kojimaproductions.jp/index.php/en/OD-announcement",
+   "image": "images/od_kojima.webp",
+   "credit": "OD · 小岛制作 官方图",
+   "imageSource": "https://www.kojimaproductions.jp/index.php/en/OD-announcement",
+   "updated": "2027-01-02T14:40:05+08:00",
+   "checked": "2027-01-02T14:40:05+08:00",
+   "change": "OD · 恐怖新作，日期待定",
+   "event": null,
+   "pending": "发售日待定"
   }
  ]
 }
