@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴趣晚报 · 2027.01.02</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fdfcf7;--tx:#191817;--dim:#6f6a62;--line:#e6e1d6;
+--hot:#b4510c;--cmt:#f7f3e8;--cmtline:#e2d8c0;}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--paper:#171718;--tx:#eceae6;
+--dim:#9c968c;--line:#2a2a2b;--hot:#ef9205;--cmt:#1d1c1a;--cmtline:#33302a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+/* A7 横向溢出 */
+html,body{overflow-x:clip}
+/* A2 焦点态：键盘用户必须看得见光标在哪 */
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+/* C1 竖排数字对齐 */
+.score,.row .sc,footer{font-variant-numeric:tabular-nums}
+/* selfcheck:waive B2 · 报头 6px 字距与「主题 · N」的 1.2px 是用户指定的日报编号/报头格式，不是 tracked-caps 小标签 */
+/* selfcheck:waive B3 · 页脚署名与「主题 · N」里的中点是用户指定的格式（B3 管的是拿中点当万能分隔符） */
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+/* 报头 */
+.mast{border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:26px;
+display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:44px;line-height:1;
+letter-spacing:6px;font-weight:700}
+.mast .meta{color:var(--dim);font-size:13px;text-align:right;line-height:1.9}
+.mast .meta b{color:var(--tx);font-weight:600}
+/* 编者按 */
+.note{border-left:3px solid var(--hot);padding:6px 0 6px 16px;color:var(--dim);
+font-size:14.5px;margin:0 0 26px}
+/* 主题导览 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.nav a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:var(--paper)}
+.nav a b{color:var(--tx);margin-left:4px;font-weight:600}
+/* 区块标题 */
+.sec{font-family:"Songti SC",Georgia,"Noto Serif SC",serif;font-size:24px;letter-spacing:2px;
+margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;
+align-items:baseline;gap:10px}
+.sec span{font-size:13px;color:var(--dim);letter-spacing:0;font-family:inherit}
+/* 卡片 */
+.lead{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.thumb{position:relative;display:block;background:#ddd}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.score{position:absolute;left:14px;top:14px;min-width:46px;text-align:center;
+font-weight:700;font-size:17px;color:#fdfaf3;padding:3px 10px;border-radius:999px;
+background:#b4510c;box-shadow:0 2px 10px rgba(24,22,18,.25)}
+/* 无横版题图的卡片：不出图版，分数挪进 kicker 行做行内徽章 */
+.sc-inl{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0;
+color:#fdfaf3;background:#b4510c;border-radius:999px;padding:1px 9px;
+margin-right:8px;vertical-align:1px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.kick{font-size:12px;letter-spacing:1.2px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.5;font-family:"Songti SC",Georgia,"Noto Serif SC",serif}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--hot)}
+/* 数据条：创建天数 / 今日星增（元信息从标题拆出，2026-10-29） */
+.rmeta{display:flex;align-items:baseline;flex-wrap:wrap;margin:-2px 0 11px}
+.rmeta span{display:flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--dim)}
+.rmeta span+span{border-left:1px solid var(--cmtline);margin-left:13px;padding-left:13px}
+.rmeta i{font-style:normal;font-size:12px;letter-spacing:.4px}
+.rmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:16.5px;font-weight:700;color:var(--tx);letter-spacing:-.2px;line-height:1.2}
+.rmeta .gain b{color:var(--hot)}
+.rmeta .gain em{font-style:normal;color:var(--hot);font-size:12px;margin-left:2px;opacity:.9}
+.lead .rmeta b{font-size:19px}
+/* 评分构成：四维 N ＋3 建筑与设计 = 总分（2026-11-03 用户定：加分必须可见，便于核对遗漏） */
+.bline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 12px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bhead{font-size:12px;color:var(--dim);letter-spacing:.3px}
+.bline .bp{margin:0}
+.beq{margin-left:1px;color:var(--tx);font-weight:600}
+.bp{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--cmtline);
+border-radius:999px;padding:1px 9px;font-size:12px;line-height:1.65;white-space:nowrap}
+.bp i{font-style:normal;letter-spacing:.2px}
+.bp b{font-weight:700;font-size:12px}
+.bp.up,.bp.mul{border-color:#e0c6a4;color:var(--hot)}
+.bp.up b,.bp.mul b{color:var(--hot)}
+.bp.adj{color:var(--dim)}
+.bp.waive{color:var(--dim);border-style:dashed}
+.bp.sm{padding:1px 7px;font-size:12px;margin-left:2px}
+.row .bp.sm{flex:none}
+@media (prefers-color-scheme:dark){.bp.up,.bp.mul{border-color:#4a3a24}}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.cmt{background:var(--cmt);border:1px solid var(--cmtline);border-radius:10px;
+padding:10px 12px;font-size:13.5px;color:var(--dim);margin-top:auto}
+.cmt b{color:var(--hot);font-weight:600;margin-right:6px}
+.src{margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.5px}
+.lead img{aspect-ratio:21/9}
+.lead h3{font-size:30px;line-height:1.35}
+.lead p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+/* 完整清单 */
+.theme{font-size:16px;margin:30px 0 10px;letter-spacing:1px;display:flex;
+align-items:center;gap:8px}
+.theme:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--hot)}
+.theme span{color:var(--dim);font-size:12px;font-weight:400}
+.tnote{margin:-2px 0 12px;font-size:12.5px;color:var(--dim)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line);
+font-size:14.5px;color:var(--dim)}
+.row a{color:inherit;text-decoration:none;flex:1}
+.row a:hover{color:var(--hot)}
+.row.hot{color:var(--tx)}
+.row.hot a{font-weight:500}
+.row .no{width:18px;flex:none;color:var(--dim);font-size:12px;text-align:right}
+.row .sc{flex:none;font-size:12px;padding:1px 7px;border-radius:999px;
+border:1px solid var(--line);color:var(--dim)}
+.row.hot .sc{color:#fdfaf3;border:0;background:#b4510c}
+/* Tier 0 固定节目：无更新状态条 */
+.t0none{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.t0none span{font-size:13px;color:var(--dim);border:1px dashed var(--line);
+border-radius:999px;padding:6px 14px;line-height:1.4}
+.t0none span b{color:var(--tx);font-weight:700}
+/* 页脚 */
+footer{margin-top:52px;border-top:2px solid var(--tx);padding-top:20px;color:var(--dim);font-size:13px}
+footer details{margin-bottom:14px}
+footer summary{cursor:pointer;color:var(--dim)}
+footer .kbd{background:var(--cmt);border:1px solid var(--cmtline);border-radius:6px;
+padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+@media print{body{background:#fdfcf7}.nav,footer details{display:none}}
+@media (max-width:520px){
+  .wrap{padding:22px 16px 56px}
+  .brand{font-size:32px;letter-spacing:4px}
+  .mast .meta{text-align:left}
+  .lead h3{font-size:22px}
+  .lead img{aspect-ratio:2/1}
+  .card h3{font-size:17px}
+  .sec{font-size:20px}
+}
+.card h3,.row a,footer p{overflow-wrap:break-word}
+</style></head><body><div class="wrap">
+<div class="mast"><div class="brand">兴趣晚报</div><div class="meta"><b>入选 36 / 66</b><br><b>2027.01.02　周六</b><br>晚报 · 卡片 23 张 · 8 个主题 · 特别关注 有更新</div></div>
+<p class="note">兴趣晚报 · 2027.01.02。今天入选 36 条 / 8 个主题，本场够 84 分的有 3 条，items 最高 84 分；破百 0 条。最值得先看：① Grok 5 以 2347 分登顶 Three.js Eval 3D 编程盲测并扩 10 倍内测（84）；② 龙芯 3B6600 首次公开，十几纳米工艺对标 7—3 纳米性能且设备多数国产（84）；③ 中国航信国产离港平台整体替换首都机场 40 家航司系统（84）。建议读长文的是 Dazed 关于 AI 音乐与「数字 Blackface」的评论，以及 Game UI Database 被 AI 重绘抓取的争议。特别关注仅 Apple 出卡：iOS 27 把 GymKit 扩至 iPhone／AirPods Pro 3（80×1.15＝92）；Sony／DSH／国内个人助手本期无更新——国内个人 Agent 两轮主动检索命中均为旧节点、行业清单稿或海外开源项目，无当日产品节点。1 个源失败（空标题杂志源 HTTP 403），共抓 965 条。</p>
+<nav class="nav">
+<a href="#t-科技/AI">科技/AI<b>8</b></a>
+<a href="#t-数码消费">数码消费<b>10</b></a>
+<a href="#t-国际时尚">国际时尚<b>4</b></a>
+<a href="#t-艺术与绘画">艺术与绘画<b>3</b></a>
+<a href="#t-游戏">游戏<b>4</b></a>
+<a href="#t-旅行">旅行<b>1</b></a>
+<a href="#t-杂志">杂志<b>3</b></a>
+<a href="#t-开源热议">开源热议<b>3</b></a>
+<a href="#t-特别关注">特别关注</a></nav>
+<h2 class="sec" style="margin-top:48px" id="t-特别关注">特别关注<span>Tier 0 · 四家固定跟踪 · 命中 ×1.15</span></h2>
+<div class="grid">
+<article class="card" id="c-特别关注-001"><a class="thumb" href="https://9to5mac.com/2027/01/01/ios-27-basically-turns-your-iphone-and-airpods-into-an-apple-watch-at-the-gym/" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-01.jpg" alt=""><span class="score">92</span></a><div class="body"><div class="kick" style="color:#333">特别关注 · 001</div><h3><a href="https://9to5mac.com/2027/01/01/ios-27-basically-turns-your-iphone-and-airpods-into-an-apple-watch-at-the-gym/" target="_blank" rel="noopener">iOS 27 把 GymKit 扩展到 iPhone 与 AirPods Pro 3：不戴 Apple Watch 也能联动跑步机记录心率与配速</a></h3><div class="bline"><span class="bhead">四维 80</span><span class="bp mul"><i>Tier 0 · Apple</i><b>×1.15</b></span><span class="beq">= 92</span></div><p>9to5Mac 于 1 月 1 日发布对 iOS 27 beta 1 的实测：苹果把原本只属于 Apple Watch 的 GymKit 扩展到了 iPhone 与 AirPods Pro 3，用户用 iPhone 碰一下兼容跑步机即可开始室内走／跑，AirPods Pro 3 提供心率，跑步机回传距离、配速、坡度与卡路里，数据存储在 iPhone 本地并从器械端清除。记者实测 16 分钟 treadmill 步行记录 0.66 英里、65 活动卡路里、平均心率 115 BPM，与佩戴 Apple Watch 的数据一致；但 beta 1 下不戴表时活动圆环不会实时更新，补戴手表后才回填。若没有心率源（未戴 AirPods），iPhone 在开练时会断开连接；戴着 Apple Watch 时系统会优先把用户导回手表上的体能训练 App。</p><div class="cmt"><b>💡 点评</b>80×1.15＝92，本场唯一 Tier 0 出卡。这是 iOS 27 大版本里货真价实的系统级新能力：GymKit 是系统框架而非某个 App 的改版，把 iPhone 变成运动计算中枢、AirPods Pro 3 变成心率源，解决的是「手表没电／忘带」这个真实痛点，因此按规则吃 Tier 0 系数。三点仍要留意：目前是 beta 1，活动圆环同步有已知问题；精度仍以 watchOS 27 下的 Apple Watch 为准；它反而给 AirPods Pro 3 增加了一个换机理由，等于把健身入口从手表往耳机＋手机组合再推一步。</div><div class="src">9to5Mac · 原文 →</div></div></article>
+</div>
+<div class="t0none"><span>〔Sony〕· 本期无更新</span><span>〔DSH〕· 本期无更新</span><span>〔国内个人助手〕· 本期无更新</span></div>
+<h2 class="sec" style="margin-top:48px">今日精选<span>本场最高分 · 点标题看原文</span></h2>
+<article class="card lead" id="c-科技/AI-101"><a class="thumb" href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-02.png" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 101</div><h3><a href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noopener">Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</a></h3><p>马斯克 1 月 1 日宣布 Grok 5 Beta 内测规模从 1000 人扩大至 1 万人，团队每天多次修复 Bug，本周晚些时候将改进游戏画面与音效。Epic Games CEO 蒂姆·斯威尼在 X 上称，Grok 5 比 Gemini 4 Neon 速度略快、可靠性高出不少，智能水平与 Opus 5.6、Astra 6.3 相当但速度约为其 3 倍。Three.js Eval 1 月 1 日更新的 3D 编程盲测榜（67 款模型、86957 次盲投）中，Grok 5 Max 以 2347 分登顶，超过 Opus 5.6 High 的 2274 分与 GPT-6.3 Astra High 的 2251 分，单场景平均成本 0.69 美元。</p><div class="cmt"><b>💡 点评</b>84 分，本场 items 最高分之一。这批成绩来自匿名对战投票与 frontier 基准，能核对的量化口径比单条「实测感受」扎实，但盲测样本集中在 16 道 3D 场景题，不等于通用编程能力登顶。真正值得盯的是成本差：0.69 美元对 Opus 5.6 High 的 1.90 美元，配合 10 倍内测扩容，说明 xAI 正把「同档智能、更低单价」当作主攻方向；下午这批反馈仍属 Beta 期，稳定性要看扩容后的公开表现。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<h2 class="sec" style="margin-top:48px">完整清单<span>每主题前三已做成卡片 · 其余一行式</span></h2>
+<h3 class="theme" id="t-科技/AI">科技/AI<span>8 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-科技/AI-102"><a class="thumb" href="https://www.ithome.com/1/050/931.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-03.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 102</div><h3><a href="https://www.ithome.com/1/050/931.htm" target="_blank" rel="noopener">龙芯 3B6600 首次公开：十几纳米工艺做到英特尔、AMD 七到三纳米芯片性能，生产设备绝大多数是国产</a></h3><p>央视新闻 1 月 2 日首次公开龙芯 3B6600，董事长胡伟武介绍该芯片用十几纳米工艺达到英特尔、AMD 7 纳米到 3 纳米芯片的性能，性能至少达到第 15 代酷睿水平，且生产设备绝大多数为国产化设备，称其代表国内集成电路从设计到生产完全自主的最高水平。龙芯 3B6600 属第五代微架构桌面 CPU，八核结构，集成双通道 DDR5、PCIe 4.0 与 GPGPU，官方目标单核同频性能较上代 3A6000 提升 20%—30%。该芯片已于 2026 年二季度流片、四季度回片，计划 2027 年正式上市。</p><div class="cmt"><b>💡 点评</b>84 分card。首次公开的是实物与性能指标，不是又一轮路线图，配合「设备绝大多数国产」这句表述，重点落在自主可控的制造链而非单纯跑分。仍要留意两个现实约束：LoongArch 与 x86 不兼容，Windows 应用需靠 LATM/LATA/LATX 二进制翻译，3A6000 目前只做到 Win7 可用、Win10 基本可用；3B6600 要到 2027 年上市，量产良率与生态适配尚无公开数据。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-科技/AI-103"><a class="thumb" href="https://www.ithome.com/1/050/945.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-04.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#2563eb">科技/AI · 103</div><h3><a href="https://www.ithome.com/1/050/945.htm" target="_blank" rel="noopener">马斯克、杨立昆罕见达成共识：没有任何 AI 大模型能实时控制机器人</a></h3><p>马斯克与杨立昆在美国时间 1 月 1 日围绕特斯拉第三代 Optimus 讨论技术架构时罕见达成共识：没有任何 AI 大模型能实时控制机器人，因为功耗与延迟压不到足够低。马斯克披露 Optimus 平均约每 55 毫秒执行一次动作、视觉处理延迟约 110 毫秒，底层并非大语言模型，而是「小得惊人」的模型：视频编码前端用卷积模块，高层用若干智能密度极高的小型 Transformer，智能主要集中在编码器一侧，解码只需极小模型。杨立昆则坚持机器人应由世界模型驱动，并猜测特斯拉采用底层卷积＋高层 Transformer 的组合，获马斯克确认。</p><div class="cmt"><b>💡 点评</b>82 分。这条的价值不在两位老对手难得的点头，而在马斯克给出了 55ms／110ms 的具体延迟口径和编码—解码分工，把「机器人不能用聊天大模型直接控」从立场之争落成了可讨论的工程架构。也说明 2027 年具身智能的瓶颈正从模型参数转向每秒 20 次的视频压缩与实时动作闭环，世界模型与小型专用模型的路线之争还会继续。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">101</span><a href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noopener">Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</a><span class="sc">84</span></li>
+<li class="row"><span class="no">104</span><a href="https://www.ithome.com/1/050/973.htm" target="_blank" rel="noopener">Anthropic 在美三州试点注册年龄核验，未满 18 岁无法使用 Claude</a><span class="sc">80</span></li>
+<li class="row"><span class="no">105</span><a href="https://www.ithome.com/1/050/958.htm" target="_blank" rel="noopener">恢复出厂设置不等于删干净：回收平台未清除旧手机数据禁止再卖，新国标 1 月 1 日实施</a><span class="sc">80</span></li>
+<li class="row"><span class="no">106</span><a href="https://www.ithome.com/1/050/930.htm" target="_blank" rel="noopener">线上业务被迫停摆、10 亿澳元销售额飞了！澳超市巨头伍尔沃思公布网络攻击损失</a><span class="sc">78</span></li>
+<li class="row"><span class="no">107</span><a href="https://www.ithome.com/1/050/935.htm" target="_blank" rel="noopener">砸千亿美元建数据中心还不够，印度首富阿达尼盯上 AI 模型和算力生意</a><span class="sc">74</span></li>
+<li class="row"><span class="no">108</span><a href="https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1" target="_blank" rel="noopener">Blood language: More sweat and tears than proper benchmarking</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-数码消费">数码消费<span>10 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-数码消费-201"><a class="thumb" href="https://www.ithome.com/1/050/954.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-05.jpg" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 201</div><h3><a href="https://www.ithome.com/1/050/954.htm" target="_blank" rel="noopener">英伟达 RTX 2070 Super 显卡成功开核，CUDA 核心数追平 RTX 2080 Super</a></h3><p>免费工具 nv-uefi-unlocker 继 RTX 40 系列和 GTX 1650 之后，又被玩家用于英伟达 RTX 2070 Super 开核。GitHub 用户 jmas1023-boop 于 2026 年 12 月 31 日宣布，一张索泰 RTX 2070 Super 用上满血 TU104 芯片，CUDA 核心从 2560 增至 3072，追平 RTX 2080 Super；默认 215W 下 Unigine Superposition 1080p 极限成绩从 6074 升至 6673（+9.9%），拉高至 240W 并调校后达 7189（+18.4%）。另一张微星卡未开 Resizable BAR，Time Spy 显卡分仍提升 10.5%，但第三张卡有一个单元缺陷，最多只能解出 2944 核。</p><div class="cmt"><b>💡 点评</b>82 分。它把「显卡开核」从极客炫技推进到可复现的批次验证：同型号三张卡两种结果，恰好说明屏蔽核的良率差异真实存在。风险也很硬——英伟达屏蔽这些核心本就有筛选原因，解锁后每次断电失效需重跑工具，240W 下 10 分钟 FurMark 烤机热点已达 95℃，长期可靠性没人担保，不建议当免费升级来用。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-202"><a class="thumb" href="https://www.ithome.com/1/050/889.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-06.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 202</div><h3><a href="https://www.ithome.com/1/050/889.htm" target="_blank" rel="noopener">谷歌 Pixel 11 系列手机调价：最高涨 350 美元，仅两个版本维持原价</a></h3><p>据 Droid Life 1 月 1 日报道，谷歌已上调 Pixel 11 系列售价，涉及美国、英国、德国、日本、新加坡和印度市场，且未官宣也未解释原因。调价后仅 Pixel 11 12GB+256GB（899 美元）与 Pixel 11 Pro XL 12GB+256GB（1299 美元）维持原价，其余版本普涨：Pixel 11 Pro 16GB+1TB 从 1449 涨至 1799 美元（+350 美元／24.2%），Pixel 11 Pro Fold 16GB+1TB 同样涨 350 美元至 2599 美元。谷歌设备与服务部门副总裁沙基尔·巴卡特 2026 年 7 月曾表示，公司一直难以消化不断上涨的内存成本。</p><div class="cmt"><b>💡 点评</b>78 分。涨价幅度与存储容量强相关，1TB 版本涨得最狠，和巴卡特此前提到的内存成本压力对得上，算是有据可查的因果链而非纯猜测。对消费者的实际影响是「大存储溢价」进一步拉开，256GB 起步款反而成了价格锚；谷歌不公告直接改价，也让已观望用户失去明确的决策时点。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-数码消费-203"><a class="thumb" href="https://www.ithome.com/1/050/967.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-07.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#0e7c86">数码消费 · 203</div><h3><a href="https://www.ithome.com/1/050/967.htm" target="_blank" rel="noopener">中国广电“新视界”流媒体电视开播：京冀江浙沪等九省试点，24 路频道免费看</a></h3><p>由国家广播电视总局指导、中国广电牵头建设运营的中国流媒体电视平台暨产品「新视界」，已于 1 月 1 日 7 时 35 分在北京、上海、江苏、浙江、广东、重庆、四川、新疆、河北 9 个省（区、市）的有线电视网络正式上线。试点地区双向智能终端用户通过机顶盒首页入口即可收看首批 24 路全国流媒体频道，无需额外付费，延续开机即看与轻松换台习惯，部分频道支持看全集、自由掌握进度。平台还将围绕重大活动、体育赛事和节日庆典推出「快闪式」直播频道。</p><div class="cmt"><b>💡 点评</b>78 分。它是一次真正落地到 9 省机顶盒的公共服务上线，而不是概念发布，免费加上「看全集」改的是传统有线电视最被诟病的回放体验。首批 24 路频道仍以垂类主题和经典内容为主，能否把用户从长视频 App 拉回电视端，要看后续直播赛事与快闪频道的排播密度。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">204</span><a href="https://www.ithome.com/1/050/936.htm" target="_blank" rel="noopener">口述即可开发应用：Khadas 公布氛围编程终端 VIM 5 Block</a><span class="sc">76</span></li>
+<li class="row"><span class="no">205</span><a href="https://www.ithome.com/1/050/964.htm" target="_blank" rel="noopener">通用汽车新专利主打“我的方向盘我做主”：可更换模块让油门、刹车都能用手控制</a><span class="sc">76</span></li>
+<li class="row"><span class="no">206</span><a href="https://www.ithome.com/1/050/956.htm" target="_blank" rel="noopener">旧手机再就业：数十部谷歌 Pixel 组成机架设备，整合 640GB 内存、80 颗 TPU</a><span class="sc">76</span></li>
+<li class="row"><span class="no">207</span><a href="https://www.ithome.com/1/050/943.htm" target="_blank" rel="noopener">一键生成专属歌单：代码显示苹果正计划为 iOS 27 Apple Music 引入 AI 荐歌功能</a><span class="sc">72</span></li>
+<li class="row"><span class="no">208</span><a href="https://www.ithome.com/1/050/938.htm" target="_blank" rel="noopener">艾利和推出 AK HC5 便携 USB-C 解码小尾巴：搭 AK4499EX DAC，3399 元</a><span class="sc">72</span></li>
+<li class="row"><span class="no">209</span><a href="https://www.ithome.com/1/050/951.htm" target="_blank" rel="noopener">中国电信香港开启实体电话卡线上转 eSIM 服务：支持港澳版苹果 iPhone 18/Duo、华为 Pura 80 Ultra 等手机</a><span class="sc">72</span></li>
+<li class="row"><span class="no">210</span><a href="https://www.ithome.com/1/050/971.htm" target="_blank" rel="noopener">十万美元：Caviar 推出苹果 iPhone 18 Pro/Max《胡桃夹子》高端定制机型，18K 实金版 99570 美元起</a><span class="sc">70</span></li>
+</ul>
+<h3 class="theme" id="t-国际时尚">国际时尚<span>4 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-国际时尚-301"><a class="thumb" href="https://www.vogue.com/slideshow/best-beauty-looks-of-the-week-january-2" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-08.jpg" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 301</div><h3><a href="https://www.vogue.com/slideshow/best-beauty-looks-of-the-week-january-2" target="_blank" rel="noopener">Vogue 本周最佳美妆造型：娃娃睫毛、雪刘海与霜冻眼影</a></h3><p>Vogue 1 月 2 日发布本周美妆造型盘点《Beauty Marks》，从凯莉·詹娜的娃娃感假睫毛到 Alix Earle 的「雪刘海」，再到足够撑过整个 1 月的霜冻眼影，梳理本周红毯与街拍中最具辨识度的妆发细节。这组图集把浓密睫毛细、冷调浅色眼影与短刘海并列，呈现 2027 年初从“干净裸妆”转向结构化、带冬日质感的趋势。</p><div class="cmt"><b>💡 点评</b>76 分。作为一周妆发精选，它的可核对性来自具体人名与可描述的技法（娃娃睫毛、雪刘海、霜冻眼影），不是泛泛的潮流口号。对读者最有用的部分是配色与刘海长度的搭配尺度，适合当作 1 月造型的参考清单；趋势判断仍属编辑视角，不必当成行业结论。</div><div class="src">Vogue · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-302"><a class="thumb" href="https://www.dazeddigital.com/fashion/article/71578/1/in-photos-best-dressed-club-nights-style-trends-2026?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=in-pictures-the-best-dressed-club-nights-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-09.jpg" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 302</div><h3><a href="https://www.dazeddigital.com/fashion/article/71578/1/in-photos-best-dressed-club-nights-style-trends-2026?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=in-pictures-the-best-dressed-club-nights-of-2026" target="_blank" rel="noopener">Dazed 2026 最佳舞池穿搭：从上海夜店到纽约酷儿派对</a></h3><p>Dazed 年度回顾《In pictures: The best dressed club nights of 2026》回看 2026 年最佳舞池穿搭，从上海夜店女孩到纽约酷儿派对，跨城市记录club 场景里的服装与造型表达。文章以现场图片为主，按不同城市的夜间社群梳理穿搭风格，呼应跨年夜的舞池氛围。</p><div class="cmt"><b>💡 点评</b>74 分。它提供的是一组可对照的地域样本——上海与纽约的舞池着装被放在同一面板里比较，比单看名人红毯更能看出亚文化穿搭的流动路径。作为图片回顾，文字论证不多，价值主要在视觉档案与造型灵感。</div><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-国际时尚-303"><a class="thumb" href="https://www.dazeddigital.com/beauty/article/71579/1/dykes-mosh-pits-and-bushes-the-9-most-viewed-beauty-photo-stories-of-2026?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=dykes-mosh-pits-and-bushes-the-9-most-viewed-beauty-photo-stories-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-10.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#b1456b">国际时尚 · 303</div><h3><a href="https://www.dazeddigital.com/beauty/article/71579/1/dykes-mosh-pits-and-bushes-the-9-most-viewed-beauty-photo-stories-of-2026?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=dykes-mosh-pits-and-bushes-the-9-most-viewed-beauty-photo-stories-of-2026" target="_blank" rel="noopener">Dazed 2026 最受关注美妆摄影故事：九组身体与身份影像</a></h3><p>Dazed 盘点 2026 年阅读量最高的 9 组美妆摄影专题，包括里约热内卢的跨性别舞厅场景、拉斯维加斯的长发比赛，以及墨尔本关于女性体毛的摄影企划。榜单以「身体与身份」为主线，回顾过去一年最能引发讨论的美容影像。</p><div class="cmt"><b>💡 点评</b>72 分。9 组专题覆盖巴西、美国与澳大利亚的不同社群，选题比常规美妆大片更偏向身体政治与亚文化记录，能与年报式的年度盘点区分开。榜单依据站内阅读量，反映的是读者兴趣而非编辑排名，适合当作回头补看旧专题的索引。</div><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">304</span><a href="https://www.vogue.com.tw/article/park-bo-young-kong-myung-dating-2027-first-couple" target="_blank" rel="noopener">朴寶英、孔明爆熱戀！《Dispatch》揭2027首對情侶低調交往內幕</a><span class="sc">72</span></li>
+</ul>
+<h3 class="theme" id="t-艺术与绘画">艺术与绘画<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-艺术与绘画-501"><a class="thumb" href="https://www.dazeddigital.com/music/article/71566/1/digital-blackface-ai-music-problem-let-babylon-burn-appropriation?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=ai-music-is-ushering-in-a-new-era-of-digital-blackface" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-11.jpg" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 501</div><h3><a href="https://www.dazeddigital.com/music/article/71566/1/digital-blackface-ai-music-problem-let-babylon-burn-appropriation?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=ai-music-is-ushering-in-a-new-era-of-digital-blackface" target="_blank" rel="noopener">Dazed：AI 音乐正在开启「数字黑脸」的新时代</a></h3><p>Dazed 刊文《AI music is ushering in a new era of ‘digital Blackface’》，指出音乐产业长期有挪用黑人艺术形式却不回报先行者的历史，而 AI 生成音乐可能把这一问题进一步放大。文章以 Let Babylon Burn 等案例切入，讨论合成嗓音、流派标签与训练数据来源如何使「数字黑脸」在自动化生产下变得更隐蔽、更难追责。</p><div class="cmt"><b>💡 点评</b>78 分。它把 AI 音乐的争议从「像不像人声」推进到「谁被抽取、谁被署名、谁拿收益」的版权与种族政治层面，和近期 AI 翻唱、合成说唱的密集出现直接相关。观点性较强，但文中对产业先例的梳理给出了可核对的历史对照；对关心创作伦理的读者比技术测评更值得读。</div><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-502"><a class="thumb" href="https://www.dazeddigital.com/film-tv/article/71590/1/tech-bro-cinema-film-tv-technocrat-social-reckoning-nathan-fielder-artificial?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=how-hollywood-mythologised-the-tech-bro" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-12.png" alt="" loading="lazy" decoding="async"><span class="score">76</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 502</div><h3><a href="https://www.dazeddigital.com/film-tv/article/71590/1/tech-bro-cinema-film-tv-technocrat-social-reckoning-nathan-fielder-artificial?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=how-hollywood-mythologised-the-tech-bro" target="_blank" rel="noopener">Dazed：好莱坞如何把「科技兄弟」拍成当代神话</a></h3><p>Dazed 影评《How Hollywood mythologised the tech bro》梳理 2026 年大银幕上的「科技巨头」形象，从《The Social Reckoning》《You Can See Everything》到《Artificial》《The Altruists》，认为这一年成为大型科技公司被搬上银幕的里程碑。文章比较这些影片如何把现实中的技术权力人物塑造成神话化或反讽化的银幕角色。</p><div class="cmt"><b>💡 点评</b>76 分。把四部同期作品并排看，能看出好莱坞叙事在 AI 与平台权力升温背景下的转向：从个人天才传记转向对系统性影响的审视。作为文化评论，它给的是解读框架而非单片打分，适合和现实中的 AI 治理新闻对照阅读。</div><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-艺术与绘画-503"><a class="thumb" href="https://www.dazeddigital.com/life-culture/article/71489/1/11-novels-that-everyone-will-be-reading-in-2027-books-new-literary-fiction?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=11-novels-that-everyone-will-be-reading-in-2027" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-13.png" alt="" loading="lazy" decoding="async"><span class="score">74</span></a><div class="body"><div class="kick" style="color:#7c3aed">艺术与绘画 · 503</div><h3><a href="https://www.dazeddigital.com/life-culture/article/71489/1/11-novels-that-everyone-will-be-reading-in-2027-books-new-literary-fiction?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=11-novels-that-everyone-will-be-reading-in-2027" target="_blank" rel="noopener">Dazed：2027 年人人都在等读的 11 本小说</a></h3><p>Dazed 列出 2027 年最值得期待的 11 部文学小说，涵盖 Ottessa Moshfegh 备受期待的第五部长篇，以及 Abaka Debrah 获 Merky Prize 的处女作。书单以新锐与成熟作者混编，聚焦明年即将出版、讨论度最高的文学 fiction 新作。</p><div class="cmt"><b>💡 点评</b>74 分。书单具体到书名、作者与奖项／出版节点，可以直接拿去查待读清单，比「年度必读」类泛荐更有操作性。11 部的篇幅兼顾了话题性与文学性，但口味仍由 Dazed 编辑决定，不宜当作全貌。</div><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-游戏">游戏<span>4 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-游戏-601"><a class="thumb" href="https://www.ithome.com/1/050/969.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-14.png" alt="" loading="lazy" decoding="async"><span class="score">82</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 601</div><h3><a href="https://www.ithome.com/1/050/969.htm" target="_blank" rel="noopener">游戏 UI 数据库遭抓取后 AI 重绘：原作者称 6 年心血被拿走，连站名都没改</a></h3><p>游戏 UI 数据库 Game UI Database 2.0 创建者 Edd Coates 指控，浏览器游戏平台 OpenGame 抓取其站点数月，用 AI 重绘截图后以几乎相同的站名上线「OpenGame Game UI Database」。原站自 2020 年 12 月运营，收录 2050 款游戏、81021 张界面截图并持有吉尼斯世界纪录；OpenGame 联合创始人 Rishi Prasad 回应称约 75% 图片来自 Steam、YouTube 等公开来源，约 24% 在架图片「看起来基于」原站截图、已移除，但拒绝改名。新版公告列出 11492 张截图与 1386 段视频，现增至 15112 张、1574 组，由 Nano Banana 2 与 Veo 3.1 生成。</p><div class="cmt"><b>💡 点评</b>82 分。双方说法都有具体数字可对照，争议核心不只是「有没有抓图」，更是同名导致的身份混淆与 AI 重绘能否规避署名。OpenGame 承认约 24% 截图源自原站却坚持不改名，这让「公共品」的说法站不太住；对游戏 UI／UX 设计者来说，原站的可检索真实索引与 AI 虚构样本库用途完全不同，值得分清。</div><div class="src">IT之家 · 原文 →</div></div></article>
+<article class="card" id="c-游戏-602"><a class="thumb" href="https://ghost.hack.build" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-15.webp" alt="" loading="lazy" decoding="async"><span class="score">80</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 602</div><h3><a href="https://ghost.hack.build" target="_blank" rel="noopener">《星际争霸：幽灵》2004 年 Xbox 版本基本复原可通关，HN 152 分</a></h3><p>Hacker News 当日帖子《StarCraft Ghost Full Game Restored (Mostly)》获 152 分、46 条评论，指向 ghost.hack.build 上由 hack.build 修复的《星际争霸：幽灵》2004 年 5 月 8 日 Xbox 构建版本，已可从开始画面一路玩到片尾字幕。项目坚持「忠实还原」：模型、贴图、动画、音效、配乐与过场全部来自 2004 年原盘，未从其他游戏取材也没有 AI 生成素材；原盘保留 7 个可运行关卡，缺失关卡的布局、场景与台词借助任务列表、简报、录音、过场文件及 2002／2003 年旧版程序重建，并用 AI 辅助补齐代码与文本，站内明确标注哪些是复原、哪些是新增。</p><div class="cmt"><b>💡 点评</b>80 分，HN 152 分／46 评是当日热度证据。它最有价值的不是「补完一款取消游戏」，而是把二进制解包与证据分级做成了公开档案：1403 个模型、1495 段动画、2361 张贴图、2605 个音效与 216 个过场脚本都逐项列出，新增内容单独标记，避免了修复项目常见的真伪混杂。对游戏考古与逆向工程爱好者，这是一份可以直接上手的可玩样本。</div><div class="src">Hacker News（hnrss） · 原文 →</div></div></article>
+<article class="card" id="c-游戏-603"><a class="thumb" href="https://www.ithome.com/1/050/890.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-16.png" alt="" loading="lazy" decoding="async"><span class="score">78</span></a><div class="body"><div class="kick" style="color:#4f46e5">游戏 · 603</div><h3><a href="https://www.ithome.com/1/050/890.htm" target="_blank" rel="noopener">叫上 5 个好友一起闯罪城，《GTA: VCS》民间 PC 版迎来免费联机 MOD</a></h3><p>《GTA：罪恶都市传奇（VCS）》玩家自制模组 VCS Multiplayer 于 2026 年 12 月 31 日登陆 GitHub（v0.1.0 测试版），支持 2 至 6 人在非官方 PC 移植版上联机通关全部剧情，并带回 PSP 独占的 10 种多人模式。玩家无需单独启动程序，在游戏菜单选择「多人游戏」即可，由房主存档决定进度，任务目标、车流、行人、天气与警察动向在所有玩家间同步；其他玩家还有 86 名角色可选，可通过邀请码、局域网或 Steam 邀请联机，无需 Hamachi 或端口转发。开发者提醒模组几乎未经真人联机测试，暂不支持语音聊天，发起任务权限仅限房主。</p><div class="cmt"><b>💡 点评</b>78 分。它补的是 2006 年 PSP 原作从未有过合作剧情的空白，且把联机做进游戏内菜单、省掉端口转发的做法相当务实。限制也写得清楚：只适配社区自制的 20 周年 PC 移植版、需各自持有游戏并装 1.01 补丁，仍是早期测试版，适合尝鲜不适合当稳定联机方案。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<ul class="rows">
+<li class="row"><span class="no">604</span><a href="https://www.ithome.com/1/050/947.htm" target="_blank" rel="noopener">唱跳 rap 打篮球：玩家将《NBA 2K》系列运球机制移植至《GTA6》游戏中</a><span class="sc">74</span></li>
+</ul>
+<h3 class="theme" id="t-旅行">旅行<span>1 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-旅行-701"><a class="thumb" href="https://www.ithome.com/1/050/929.htm" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-17.jpg" alt="" loading="lazy" decoding="async"><span class="score">84</span></a><div class="body"><div class="kick" style="color:#b45309">旅行 · 701</div><h3><a href="https://www.ithome.com/1/050/929.htm" target="_blank" rel="noopener">从国外系统到国产自研，中国航信自主可控离港平台在北京首都机场启用</a></h3><div class="bline"><span class="bhead">四维 76</span><span class="bp mul"><i>旅行</i><b>×1.1</b></span><span class="beq">= 84</span></div><p>据《中国民航报》，2027 年 1 月 1 日零时，中国航信配合北京首都国际机场将全部 40 家国内、地区及国际航空公司使用的离港平台，从原国外系统平稳切换至自主研发的国产化 ASCII 离港平台，切换过程航班保障正常、旅客出行无感。项目历时 4 个月，抽调 100 余名业务技术骨干集中办公，累计完成 600 多套前端软件、近 2500 套设备部署，并与 40 家航空公司逐一对接联调及打通机场各生产系统。这是继 2026 年 5 月广州白云机场整体启用后，国产离港平台在核心枢纽机场的又一次整体替换。</p><div class="cmt"><b>💡 点评</b>84 分（76×1.1）。对旅客而言「无感」正是这类系统迁移的最高评价，而 40 家航司、2500 套设备一次切换没有造成值机中断，工程完成度比宣传口径更有说服力。继白云机场之后落到首都机场，意味着民航离港这一关键基础设施的自主可控已从单点试点进入枢纽复制阶段。</div><div class="src">IT之家 · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-杂志">杂志<span>3 条</span></h3>
+<div class="grid tgrid">
+<article class="card" id="c-杂志-801"><a class="thumb" href="https://www.dazeddigital.com/beauty/article/71473/1/10-most-read-beauty-articles-2026-pubic-hair-pubes-nudism-death-tattoo?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=nudism-and-fascism-bangs-the-10-most-read-beauty-articles-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-18.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 801</div><h3><a href="https://www.dazeddigital.com/beauty/article/71473/1/10-most-read-beauty-articles-2026-pubic-hair-pubes-nudism-death-tattoo?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=nudism-and-fascism-bangs-the-10-most-read-beauty-articles-of-2026" target="_blank" rel="noopener">Dazed 2026 阅读量最高的 10 篇美妆文章</a></h3><p>Dazed 年度盘点《Nudism and fascism bangs: The 10 most read beauty articles of 2026》回顾 2026 年阅读量最高的 10 篇美妆文章，主题从关于身体与体毛的深度讨论，到女性「looksmaxxers」与纹身、发型等审美实践。榜单按站内阅读数据排序，呈现过去一年读者最关注的美容议题。</p><div class="cmt"><b>💡 点评</b>72 分。它的看点是议题跨度：从个人身体自主到审美极化的社群实践，比常规「年度最爱单品」更接近一份年度文化情绪切片。作为阅读榜，文中重复了部分 2025 年话题的表述，引用时以具体条目为准。</div><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-802"><a class="thumb" href="https://www.dazeddigital.com/music/article/71580/1/music-photo-stories-2026-taipei-bucharest-london-lost-nightclub-pokemon?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-10-best-music-photo-stories-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-19.jpg" alt="" loading="lazy" decoding="async"><span class="score">72</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 802</div><h3><a href="https://www.dazeddigital.com/music/article/71580/1/music-photo-stories-2026-taipei-bucharest-london-lost-nightclub-pokemon?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=the-10-best-music-photo-stories-of-2026" target="_blank" rel="noopener">Dazed 2026 最佳音乐摄影故事：从布加勒斯特塔楼到伦敦夜店终夜</a></h3><p>Dazed《The 10 best music photo stories of 2026》选出 2026 年最佳 10 组音乐摄影专题，涵盖布加勒斯特废弃塔楼里的隐秘地下派对、中国台湾地区寺庙电音派对，以及伦敦夜店 Lost 的「最后一夜」。选题横跨东欧、东亚与英国，聚焦现场音乐空间与社群影像。</p><div class="cmt"><b>💡 点评</b>72 分。三组地点差异极大，却共同记录了音乐场景在非常规空间里的生存状态，影像档案价值高于八卦性。作为年度图片榜，文字说明简短，适合按图索骥去看原专题。</div><div class="src">Dazed · 原文 →</div></div></article>
+<article class="card" id="c-杂志-803"><a class="thumb" href="https://www.dazeddigital.com/art-photography/article/71576/1/most-loved-photo-stories-2026-nude-selfies-photography-youth-culture?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=here-are-your-most-loved-photo-stories-of-2026" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-20.jpg" alt="" loading="lazy" decoding="async"><span class="score">70</span></a><div class="body"><div class="kick" style="color:#a15c1d">杂志 · 803</div><h3><a href="https://www.dazeddigital.com/art-photography/article/71576/1/most-loved-photo-stories-2026-nude-selfies-photography-youth-culture?utm_source=Link&amp;utm_medium=Link&amp;utm_campaign=RSSFeed&amp;utm_term=here-are-your-most-loved-photo-stories-of-2026" target="_blank" rel="noopener">Dazed 读者最爱的 10 组摄影故事</a></h3><p>Dazed 汇总读者最喜爱的 10 组摄影故事，包括飞机洗手间里的裸体自拍、战火中的青年肖像与女性气质探索等系列。这组榜单由站内阅读与互动数据筛出，侧重隐私、身体与成长环境的影像表达。</p><div class="cmt"><b>💡 点评</b>70 分。与编辑评选的年度榜相比，这份「读者最爱」更偏向高情绪密度的个人叙事，可作为观察 Dazed 读者审美取向的旁证。文字介绍较少，主要价值在专题索引。</div><div class="src">Dazed · 原文 →</div></div></article>
+</div>
+<h3 class="theme" id="t-开源热议">开源热议<span>3 条</span></h3>
+<p class="tnote">今日 GitHub Trending 总榜及 Python/TypeScript 语言榜共查池 41 仓，12 仓在 3 天池内 BLOCKED 不收；收 3 条，均带当日榜位／单日 star 增量证据，库龄校正与豁免逐条标注。</p>
+<div class="grid tgrid">
+<article class="card" id="c-开源热议-901"><a class="thumb" href="https://github.com/Kaos599/Maglev" target="_blank" rel="noopener"><img src="../assets/issue/wanbao/2027-01-02T1716-wb-21.png" alt="" loading="lazy" decoding="async"><span class="score">83</span></a><div class="body"><div class="kick" style="color:#15803d">开源热议 · 901</div><h3><a href="https://github.com/Kaos599/Maglev" target="_blank" rel="noopener">〔创建 62 天〕今日 +82★ Kaos599/Maglev：安卓开源 BT／下载／视频抓取一体工具，TS 榜第 10</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>62</b>天</span><span class="gain"><i>今日</i><b>+82</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 78</span><span class="bp adj"><i>库龄 62 天</i><b>+5</b></span><span class="beq">= 83</span></div><p>Kaos599/Maglev 是安卓端开源下载工具，把 BT 客户端、下载管理器与视频下载器合一，支持 YouTube、Instagram Reels、X 视频保存、断点续传、自动抓取字幕、50+ 源搜索与 RSS 自动下载，并内置无广告浏览器、无需账号；GPL-3.0 许可，累计约 2,272 stars。今日位列 GitHub Trending TypeScript 榜第 10，单日新增 82 stars，仓库创建于 2026 年 11 月 1 日（62 天），1 月 1 日仍有推送，按库龄 ≤90 天加 5 分。</p><div class="cmt"><b>💡 点评</b>83 分。今日的新动静是它挤进 TypeScript 日榜第 10 且在元旦当天继续推送，作为 62 天的新仓，能把「下载器＋BT＋视频抓取＋无广告浏览器」收进一个开源应用，切入的是 1DM、Seal 等老工具的用户迁移窗口。单日 +82★ 谈不上爆发，但库龄加分后已接近本场开源最高分； GPL-3.0 与 63 个未关 issue 也提醒成熟度还在打磨期。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-902"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">82</span>开源热议 · 902</div><h3><a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener">〔创建 1073 天〕今日 +362★ OpenBMB/MiniCPM-o：看听说与行动合一的开源全模态模型，Python 榜第 1</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>1073</b>天</span><span class="gain"><i>今日</i><b>+362</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 82</span><span class="bp waive"><i>库龄 1073 天 · Python 榜第 1 单日豁免</i></span><span class="beq">= 82</span></div><p>OpenBMB/MiniCPM-o 是面向「边看、边听、边说、边思考与行动」的开源多模态模型项目，Apache-2.0 许可，累计约 28,457 stars、2,237 forks。今日位列 GitHub Trending Python 榜第 1，单日新增 362 stars，仓库创建于 2024 年 1 月 29 日（1073 天），最近一次推送为 2026 年 12 月 31 日。首次进入本报 3 天池，凭当日语言榜第 1 豁免库龄减分。</p><div class="cmt"><b>💡 点评</b>82 分。今天的新动静很直接：这个 1073 天的老仓重新登上 Python 日榜第 1，单日 +362★，说明端侧全模态「看听说＋行动」方向在 2027 年初重新聚拢了开发者的注意力。库龄本应扣 5 分，按首次上榜＋当日榜前 10 规则豁免；它更偏模型与权重生态，个人用户要跑起来仍需核对硬件与推理框架要求。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+<article class="card" id="c-开源热议-903"><div class="body"><div class="kick" style="color:#15803d"><span class="sc-inl">82</span>开源热议 · 903</div><h3><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">〔创建 462 天〕今日 +444★ KeygraphHQ/shannon：会执行真实漏洞利用的 AI 渗透测试工具，TS 榜第 2</a></h3><div class="rmeta"><span class="age"><i>创建</i><b>462</b>天</span><span class="gain"><i>今日</i><b>+444</b><em>★</em></span></div><div class="bline"><span class="bhead">四维 82</span><span class="bp waive"><i>库龄 462 天 · TS 榜第 2 单日豁免</i></span><span class="beq">= 82</span></div><p>KeygraphHQ/shannon 是面向 Web 应用与 API 的 AI 渗透测试工具，会分析源码、识别攻击面并执行真实漏洞利用以在上生产前验证风险，AGPL-3.0 许可，累计约 56,599 stars、6,664 forks。今日位列 GitHub Trending TypeScript 榜第 2、总榜第 7，单日新增 444 stars，仓库创建于 2025 年 9 月 27 日（462 天），最近推送为 12 月 30 日。上次收录为 2026 年 12 月 15 日，已超 3 天池，本次凭当日榜前 10 豁免库龄减分。</p><div class="cmt"><b>💡 点评</b>82 分。今天的新动静是单日 +444★ 与 TS 榜第 2／总榜第 7 的双榜热度，在 AI 辅助攻击与防守同步升温的当口，这类「能真打一遍」的自动化 pentest 工具再度被集中关注。462 天老仓本应扣 5 分，按首次复出＋当日榜前 10 豁免；AGPL-3.0 与真实利用执行意味着必须只在授权环境里跑，别拿它当普通扫描器随手试。</div><div class="src">GitHub Trending · 原文 →</div></div></article>
+</div>
+<footer><details><summary>本次抓取报错源</summary>1 个源失败：空标题杂志源（HTTP 403，重试一次仍失败，已按站点侧永久失效自动跳过）。其余 wb 源正常，共 965 条。</details>
+<p>评分口径：四维（有用 / 能核对 / 合口味 / 新鲜不重复，各 25 分）之和为基数，命中偏好按<b>系数相乘</b>——建筑与设计、旅行 ×1.1，Tier A 人物/主题 ×1.1，Tier 0 ×1.15，跨源 ×1.05（多项命中相乘），<b>不封顶</b>；开源另按库龄加减 3/5 分。条目里的「四维 N ×… = 总分」就是明细；<b>没标就是没命中</b>。第 10 章「视野之外」用另一套独立四维（认知增量 / 能核对 / 有意思 / 拓宽视野，各 25 分）独立计分，<b>不乘任何系数、不加徽章</b>，不显示该明细行，只显示独立总分。</p>
+<p>想看哪条，直接报全局编号（0–9 章三位如 101，第 10 章「视野之外」四位如 1001），我把原文链接发给你。标题本身已可点。</p>
+<p>报头「入选 x/y」：x = 本场 ≥70 分入选条数，y = 本次浏览过的候选总数。本场浏览 66 条、入选 36 条。</p>
+<p>扫描/分享：整页自包含，图片已内嵌，离线也能看。</p></footer>
+</div><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/daily/sw.js")})}</script>
+</body></html>
